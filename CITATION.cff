@@ -2,8 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or data, please cite the paper below."
 title: "Code and data for: Is Explicit Phonetic Knowledge Worth It for Whisper? Cue Weighting and Knowledge Injection for the Korean Lenis-Aspirated-Fortis Contrast"
 version: "v1.0-arxiv"
-date-released: "YYYY-MM-DD"            # fill in at release
-doi: "10.5281/zenodo.XXXXXXX"           # fill in after the Zenodo release
+date-released: "2026-12-15"
 license: MIT
 authors:
   - family-names: Park
@@ -21,6 +20,3 @@ preferred-citation:
       given-names: Geonhwi
   year: 2026
   journal: "arXiv preprint"
-  identifiers:
-    - type: other
-      value: "arXiv:XXXX.XXXXX"         # fill in after arXiv announcement
