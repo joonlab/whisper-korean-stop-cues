@@ -4,6 +4,10 @@ Code, stored outputs, and analysis plans for the paper
 
 > Joon Park and Geonhwi Hwang. *Is Explicit Phonetic Knowledge Worth It for Whisper? Cue Weighting and Knowledge Injection for the Korean Lenis–Aspirated–Fortis Contrast.* arXiv:XXXX.XXXXX (2026).
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25226881.svg)](https://doi.org/10.5281/zenodo.25226881)
+
+Archived release: https://doi.org/10.5281/zenodo.25226881 (all versions: https://doi.org/10.5281/zenodo.25226880).
+
 The paper source is in `paper/` (XeLaTeX; figures in `figures/v2/`).
 
 ## Rebuild the numbers, tables, and figures

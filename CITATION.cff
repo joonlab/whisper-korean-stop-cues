@@ -3,6 +3,7 @@ message: "If you use this code or data, please cite the paper below."
 title: "Code and data for: Is Explicit Phonetic Knowledge Worth It for Whisper? Cue Weighting and Knowledge Injection for the Korean Lenis-Aspirated-Fortis Contrast"
 version: "v1.0-arxiv"
 date-released: "2026-12-15"
+doi: "10.5281/zenodo.25226881"
 license: MIT
 authors:
   - family-names: Park
