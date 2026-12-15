@@ -1,0 +1,16 @@
+% generated table; numbers are macros from numbers_v2.tex. Do not edit by hand.
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Model & $\beta_{\mathrm{VOT}}$ & $\beta_{\mathrm{F0}}$ & $w_{\mathrm{F0}}$ & Holm $p$ \\
+\midrule
+small & \TabThreeVotSmall{} [\TabThreeVotLoSmall, \TabThreeVotHiSmall] & \TabThreeFzSmall{} [\TabThreeFzLoSmall, \TabThreeFzHiSmall] & \WfZeroSmall{} [\WfZeroLoSmall, \WfZeroHiSmall] & \WfZeroHolmSmall \\
+large-v3 & \TabThreeVotLarge{} [\TabThreeVotLoLarge, \TabThreeVotHiLarge] & \TabThreeFzLarge{} [\TabThreeFzLoLarge, \TabThreeFzHiLarge] & \WfZeroLarge{} [\WfZeroLoLarge, \WfZeroHiLarge] & \WfZeroHolmLarge \\
+large-v3-turbo & \TabThreeVotTurbo{} [\TabThreeVotLoTurbo, \TabThreeVotHiTurbo] & \TabThreeFzTurbo{} [\TabThreeFzLoTurbo, \TabThreeFzHiTurbo] & \WfZeroTurbo{} [\WfZeroLoTurbo, \WfZeroHiTurbo] & \WfZeroHolmTurbo \\
+Ideal observer of productions & -- & -- & \WfZeroIdeal & -- \\
+\bottomrule
+\end{tabular}
+\caption{Cue weights of pretrained Whisper models for the lenis--aspirated choice (\RqThreeItems{} source items, \RqThreeStimuli{} stimuli per model). Coefficients are in log-odds per natural standard deviation of each cue, from a linear mixed model with item intercepts fitted to the forced-choice log-odds of the aspirated over the lenis spelling; $w_{\mathrm{F0}} = |\beta_{\mathrm{F0}}| / (|\beta_{\mathrm{VOT}}| + |\beta_{\mathrm{F0}}|)$. Holm $p$: one-sided item-bootstrap $p$ for $w_{\mathrm{F0}} > 0.5$, computed as $(k+1)/(B+1)$ with $B = 2{,}000$ resamples of the source items and adjusted over the three models; all three values are the smallest attainable after adjustment. Brackets: 95\% item-bootstrap CIs. Status: confirmatory; the ideal-observer row is a descriptive baseline that was not tested.} % num-ok: 0.5 is the tested threshold, 95% the CI level, B = 2,000 the pre-specified resample count, (k+1)/(B+1) the p formula
+\label{tab:rq3}
+\end{table*}

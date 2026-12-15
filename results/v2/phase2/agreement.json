@@ -1,0 +1,662 @@
+{
+ "n": 12257,
+ "excluded_rule": "§10.4 규칙 1~5(align_fail·spn·map_fail, no_burst·no_voicing, jitter_unstable, burst_at_edge, short_stop)를 적용한 뒤 AutoVOT 15 ms 와 A v2 가 둘 다 값이 있는 토큰. 두 값 차이로는 빼지 않는다.",
+ "autovot_setting": "AutoVOT 0.94.1 기본 모델, --min_vot_length 15",
+ "landmark": "A v2 (phase2_lib.landmark_a version=2, 03a29df 동결)",
+ "mae_ms": 14.31,
+ "pearson_r": 0.736,
+ "mean_diff_av_minus_a_ms": 6.97,
+ "bland_altman": {
+  "bias_ms": 6.97,
+  "loa_lo_ms": -31.42,
+  "loa_hi_ms": 45.35
+ },
+ "ci_speaker_boot": {
+  "mae_ms": {
+   "est": 14.3144,
+   "lo": 13.7135,
+   "hi": 14.9247,
+   "n_boot": 2000
+  },
+  "mean_diff_ms": {
+   "est": 6.9656,
+   "lo": 6.2289,
+   "hi": 7.7174,
+   "n_boot": 2000
+  },
+  "pearson_r": {
+   "est": 0.736,
+   "lo": 0.7125,
+   "hi": 0.7584,
+   "n_boot": 2000
+  }
+ },
+ "n_speakers": 102,
+ "by_category": {
+  "lenis": {
+   "n": 7831,
+   "n_speakers": 102,
+   "mae_ms": 16.21,
+   "mean_diff_av_minus_a_ms": 9.81,
+   "bland_altman": {
+    "bias_ms": 9.81,
+    "loa_lo_ms": -28.83,
+    "loa_hi_ms": 48.44
+   },
+   "pearson_r": 0.7154,
+   "share_absdiff_gt25ms": 0.162,
+   "ci_speaker_boot": {
+    "mae_ms": {
+     "est": 16.2131,
+     "lo": 15.5217,
+     "hi": 16.9037,
+     "n_boot": 2000
+    },
+    "mean_diff_ms": {
+     "est": 9.8064,
+     "lo": 8.869,
+     "hi": 10.6886,
+     "n_boot": 2000
+    },
+    "pearson_r": {
+     "est": 0.7154,
+     "lo": 0.6868,
+     "hi": 0.7439,
+     "n_boot": 2000
+    }
+   }
+  },
+  "aspirated": {
+   "n": 2377,
+   "n_speakers": 102,
+   "mae_ms": 12.25,
+   "mean_diff_av_minus_a_ms": 3.33,
+   "bland_altman": {
+    "bias_ms": 3.33,
+    "loa_lo_ms": -37.44,
+    "loa_hi_ms": 44.09
+   },
+   "pearson_r": 0.7048,
+   "share_absdiff_gt25ms": 0.1283,
+   "ci_speaker_boot": {
+    "mae_ms": {
+     "est": 12.2483,
+     "lo": 11.2341,
+     "hi": 13.2127,
+     "n_boot": 2000
+    },
+    "mean_diff_ms": {
+     "est": 3.3259,
+     "lo": 2.1071,
+     "hi": 4.5207,
+     "n_boot": 2000
+    },
+    "pearson_r": {
+     "est": 0.7048,
+     "lo": 0.6614,
+     "hi": 0.7509,
+     "n_boot": 2000
+    }
+   }
+  },
+  "fortis": {
+   "n": 2049,
+   "n_speakers": 101,
+   "mae_ms": 9.45,
+   "mean_diff_av_minus_a_ms": 0.33,
+   "bland_altman": {
+    "bias_ms": 0.33,
+    "loa_lo_ms": -28.58,
+    "loa_hi_ms": 29.24
+   },
+   "pearson_r": 0.6726,
+   "share_absdiff_gt25ms": 0.0644,
+   "ci_speaker_boot": {
+    "mae_ms": {
+     "est": 9.4548,
+     "lo": 8.9347,
+     "hi": 10.0264,
+     "n_boot": 2000
+    },
+    "mean_diff_ms": {
+     "est": 0.3305,
+     "lo": -0.5475,
+     "hi": 1.2513,
+     "n_boot": 2000
+    },
+    "pearson_r": {
+     "est": 0.6726,
+     "lo": 0.604,
+     "hi": 0.7383,
+     "n_boot": 2000
+    }
+   }
+  }
+ },
+ "by_position": {
+  "initial_after_pause": {
+   "n": 807,
+   "n_speakers": 102,
+   "mae_ms": 8.57,
+   "mean_diff_av_minus_a_ms": -1.03,
+   "bland_altman": {
+    "bias_ms": -1.03,
+    "loa_lo_ms": -28.96,
+    "loa_hi_ms": 26.91
+   },
+   "pearson_r": 0.8204,
+   "share_absdiff_gt25ms": 0.0694,
+   "ci_speaker_boot": {
+    "mae_ms": {
+     "est": 8.5689,
+     "lo": 7.6866,
+     "hi": 9.6383,
+     "n_boot": 2000
+    },
+    "mean_diff_ms": {
+     "est": -1.0261,
+     "lo": -2.2972,
+     "hi": 0.1563,
+     "n_boot": 2000
+    },
+    "pearson_r": {
+     "est": 0.8204,
+     "lo": 0.7618,
+     "hi": 0.8654,
+     "n_boot": 2000
+    }
+   }
+  },
+  "initial_no_pause": {
+   "n": 4169,
+   "n_speakers": 102,
+   "mae_ms": 16.19,
+   "mean_diff_av_minus_a_ms": 6.42,
+   "bland_altman": {
+    "bias_ms": 6.42,
+    "loa_lo_ms": -39.86,
+    "loa_hi_ms": 52.7
+   },
+   "pearson_r": 0.6963,
+   "share_absdiff_gt25ms": 0.1845,
+   "ci_speaker_boot": {
+    "mae_ms": {
+     "est": 16.1905,
+     "lo": 15.1729,
+     "hi": 17.1675,
+     "n_boot": 2000
+    },
+    "mean_diff_ms": {
+     "est": 6.4177,
+     "lo": 5.2304,
+     "hi": 7.634,
+     "n_boot": 2000
+    },
+    "pearson_r": {
+     "est": 0.6963,
+     "lo": 0.6599,
+     "hi": 0.7308,
+     "n_boot": 2000
+    }
+   }
+  },
+  "medial": {
+   "n": 7281,
+   "n_speakers": 102,
+   "mae_ms": 13.88,
+   "mean_diff_av_minus_a_ms": 8.17,
+   "bland_altman": {
+    "bias_ms": 8.17,
+    "loa_lo_ms": -25.52,
+    "loa_hi_ms": 41.85
+   },
+   "pearson_r": 0.6594,
+   "share_absdiff_gt25ms": 0.121,
+   "ci_speaker_boot": {
+    "mae_ms": {
+     "est": 13.877,
+     "lo": 13.2954,
+     "hi": 14.4349,
+     "n_boot": 2000
+    },
+    "mean_diff_ms": {
+     "est": 8.1651,
+     "lo": 7.3604,
+     "hi": 8.9364,
+     "n_boot": 2000
+    },
+    "pearson_r": {
+     "est": 0.6594,
+     "lo": 0.6276,
+     "hi": 0.6897,
+     "n_boot": 2000
+    }
+   }
+  }
+ },
+ "by_category_x_position": {
+  "lenis|initial_after_pause": {
+   "n": 611,
+   "n_speakers": 102,
+   "mae_ms": 8.96,
+   "mean_diff_av_minus_a_ms": -1.65,
+   "bland_altman": {
+    "bias_ms": -1.65,
+    "loa_lo_ms": -30.47,
+    "loa_hi_ms": 27.16
+   },
+   "pearson_r": 0.7729,
+   "share_absdiff_gt25ms": 0.0753,
+   "ci_speaker_boot": {
+    "mae_ms": {
+     "est": 8.9553,
+     "lo": 7.9918,
+     "hi": 10.0178,
+     "n_boot": 2000
+    },
+    "mean_diff_ms": {
+     "est": -1.6516,
+     "lo": -3.029,
+     "hi": -0.312,
+     "n_boot": 2000
+    },
+    "pearson_r": {
+     "est": 0.7729,
+     "lo": 0.7059,
+     "hi": 0.8293,
+     "n_boot": 2000
+    }
+   }
+  },
+  "lenis|initial_no_pause": {
+   "n": 2758,
+   "n_speakers": 102,
+   "mae_ms": 18.0,
+   "mean_diff_av_minus_a_ms": 7.96,
+   "bland_altman": {
+    "bias_ms": 7.96,
+    "loa_lo_ms": -40.75,
+    "loa_hi_ms": 56.67
+   },
+   "pearson_r": 0.6531,
+   "share_absdiff_gt25ms": 0.2154,
+   "ci_speaker_boot": {
+    "mae_ms": {
+     "est": 18.0007,
+     "lo": 16.8179,
+     "hi": 19.1447,
+     "n_boot": 2000
+    },
+    "mean_diff_ms": {
+     "est": 7.9562,
+     "lo": 6.4531,
+     "hi": 9.4127,
+     "n_boot": 2000
+    },
+    "pearson_r": {
+     "est": 0.6531,
+     "lo": 0.6078,
+     "hi": 0.6975,
+     "n_boot": 2000
+    }
+   }
+  },
+  "lenis|medial": {
+   "n": 4462,
+   "n_speakers": 102,
+   "mae_ms": 16.1,
+   "mean_diff_av_minus_a_ms": 12.52,
+   "bland_altman": {
+    "bias_ms": 12.52,
+    "loa_lo_ms": -18.05,
+    "loa_hi_ms": 43.09
+   },
+   "pearson_r": 0.3954,
+   "share_absdiff_gt25ms": 0.141,
+   "ci_speaker_boot": {
+    "mae_ms": {
+     "est": 16.1021,
+     "lo": 15.4242,
+     "hi": 16.7551,
+     "n_boot": 2000
+    },
+    "mean_diff_ms": {
+     "est": 12.5191,
+     "lo": 11.546,
+     "hi": 13.4458,
+     "n_boot": 2000
+    },
+    "pearson_r": {
+     "est": 0.3954,
+     "lo": 0.3392,
+     "hi": 0.4531,
+     "n_boot": 2000
+    }
+   }
+  },
+  "aspirated|initial_after_pause": {
+   "n": 145,
+   "n_speakers": 77,
+   "mae_ms": 7.18,
+   "mean_diff_av_minus_a_ms": 1.17,
+   "bland_altman": {
+    "bias_ms": 1.17,
+    "loa_lo_ms": -24.3,
+    "loa_hi_ms": 26.65
+   },
+   "pearson_r": 0.8655,
+   "share_absdiff_gt25ms": 0.0552,
+   "ci_speaker_boot": {
+    "mae_ms": {
+     "est": 7.1752,
+     "lo": 5.2531,
+     "hi": 9.6865,
+     "n_boot": 2000
+    },
+    "mean_diff_ms": {
+     "est": 1.1738,
+     "lo": -1.064,
+     "hi": 3.9762,
+     "n_boot": 2000
+    },
+    "pearson_r": {
+     "est": 0.8655,
+     "lo": 0.7503,
+     "hi": 0.9464,
+     "n_boot": 2000
+    }
+   }
+  },
+  "aspirated|initial_no_pause": {
+   "n": 842,
+   "n_speakers": 102,
+   "mae_ms": 14.59,
+   "mean_diff_av_minus_a_ms": 4.15,
+   "bland_altman": {
+    "bias_ms": 4.15,
+    "loa_lo_ms": -42.81,
+    "loa_hi_ms": 51.12
+   },
+   "pearson_r": 0.7043,
+   "share_absdiff_gt25ms": 0.1591,
+   "ci_speaker_boot": {
+    "mae_ms": {
+     "est": 14.5853,
+     "lo": 12.9568,
+     "hi": 16.0806,
+     "n_boot": 2000
+    },
+    "mean_diff_ms": {
+     "est": 4.1539,
+     "lo": 2.3182,
+     "hi": 6.0378,
+     "n_boot": 2000
+    },
+    "pearson_r": {
+     "est": 0.7043,
+     "lo": 0.6466,
+     "hi": 0.7615,
+     "n_boot": 2000
+    }
+   }
+  },
+  "aspirated|medial": {
+   "n": 1390,
+   "n_speakers": 101,
+   "mae_ms": 11.36,
+   "mean_diff_av_minus_a_ms": 3.05,
+   "bland_altman": {
+    "bias_ms": 3.05,
+    "loa_lo_ms": -34.84,
+    "loa_hi_ms": 40.94
+   },
+   "pearson_r": 0.6526,
+   "share_absdiff_gt25ms": 0.1173,
+   "ci_speaker_boot": {
+    "mae_ms": {
+     "est": 11.3618,
+     "lo": 10.3195,
+     "hi": 12.4564,
+     "n_boot": 2000
+    },
+    "mean_diff_ms": {
+     "est": 3.0488,
+     "lo": 1.6343,
+     "hi": 4.4794,
+     "n_boot": 2000
+    },
+    "pearson_r": {
+     "est": 0.6526,
+     "lo": 0.5883,
+     "hi": 0.7179,
+     "n_boot": 2000
+    }
+   }
+  },
+  "fortis|initial_after_pause": {
+   "n": 51,
+   "n_speakers": 39,
+   "mae_ms": 7.9,
+   "mean_diff_av_minus_a_ms": 0.21,
+   "bland_altman": {
+    "bias_ms": 0.21,
+    "loa_lo_ms": -22.16,
+    "loa_hi_ms": 22.58
+   },
+   "pearson_r": 0.8587,
+   "share_absdiff_gt25ms": 0.0392,
+   "ci_speaker_boot": {
+    "mae_ms": {
+     "est": 7.902,
+     "lo": 6.0477,
+     "hi": 9.838,
+     "n_boot": 2000
+    },
+    "mean_diff_ms": {
+     "est": 0.2118,
+     "lo": -3.0143,
+     "hi": 3.3922,
+     "n_boot": 2000
+    },
+    "pearson_r": {
+     "est": 0.8587,
+     "lo": 0.6402,
+     "hi": 0.9473,
+     "n_boot": 2000
+    }
+   }
+  },
+  "fortis|initial_no_pause": {
+   "n": 569,
+   "n_speakers": 100,
+   "mae_ms": 9.79,
+   "mean_diff_av_minus_a_ms": 2.31,
+   "bland_altman": {
+    "bias_ms": 2.31,
+    "loa_lo_ms": -25.87,
+    "loa_hi_ms": 30.49
+   },
+   "pearson_r": 0.7653,
+   "share_absdiff_gt25ms": 0.0721,
+   "ci_speaker_boot": {
+    "mae_ms": {
+     "est": 9.7917,
+     "lo": 8.9386,
+     "hi": 10.6398,
+     "n_boot": 2000
+    },
+    "mean_diff_ms": {
+     "est": 2.3102,
+     "lo": 1.0774,
+     "hi": 3.4837,
+     "n_boot": 2000
+    },
+    "pearson_r": {
+     "est": 0.7653,
+     "lo": 0.6913,
+     "hi": 0.8272,
+     "n_boot": 2000
+    }
+   }
+  },
+  "fortis|medial": {
+   "n": 1429,
+   "n_speakers": 101,
+   "mae_ms": 9.38,
+   "mean_diff_av_minus_a_ms": -0.45,
+   "bland_altman": {
+    "bias_ms": -0.45,
+    "loa_lo_ms": -29.73,
+    "loa_hi_ms": 28.82
+   },
+   "pearson_r": 0.6145,
+   "share_absdiff_gt25ms": 0.0623,
+   "ci_speaker_boot": {
+    "mae_ms": {
+     "est": 9.376,
+     "lo": 8.7202,
+     "hi": 10.0719,
+     "n_boot": 2000
+    },
+    "mean_diff_ms": {
+     "est": -0.4535,
+     "lo": -1.4729,
+     "hi": 0.6533,
+     "n_boot": 2000
+    },
+    "pearson_r": {
+     "est": 0.6145,
+     "lo": 0.5274,
+     "hi": 0.7035,
+     "n_boot": 2000
+    }
+   }
+  }
+ },
+ "without_autovot_floor": {
+  "n": 9990,
+  "n_speakers": 102,
+  "mae_ms": 14.81,
+  "mean_diff_av_minus_a_ms": 7.22,
+  "bland_altman": {
+   "bias_ms": 7.22,
+   "loa_lo_ms": -33.36,
+   "loa_hi_ms": 47.8
+  },
+  "pearson_r": 0.7168,
+  "share_absdiff_gt25ms": 0.1617,
+  "ci_speaker_boot": {
+   "mae_ms": {
+    "est": 14.8059,
+    "lo": 14.1031,
+    "hi": 15.4712,
+    "n_boot": 2000
+   },
+   "mean_diff_ms": {
+    "est": 7.218,
+    "lo": 6.3763,
+    "hi": 8.0611,
+    "n_boot": 2000
+   },
+   "pearson_r": {
+    "est": 0.7168,
+    "lo": 0.6914,
+    "hi": 0.7418,
+    "n_boot": 2000
+   }
+  }
+ },
+ "autovot5_vs_a": {
+  "all": {
+   "n": 12257,
+   "mae_ms": 12.31,
+   "mean_diff_ms": 2.53
+  },
+  "lenis": {
+   "n": 7831,
+   "mae_ms": 13.09,
+   "mean_diff_ms": 4.2
+  },
+  "aspirated": {
+   "n": 2377,
+   "mae_ms": 12.02,
+   "mean_diff_ms": 1.63
+  },
+  "fortis": {
+   "n": 2049,
+   "mae_ms": 9.68,
+   "mean_diff_ms": -2.78
+  }
+ },
+ "diff_by_mean_vot": {
+  "0-20": {
+   "n": 5092,
+   "mean_diff_av_minus_a_ms": 14.11
+  },
+  "20-40": {
+   "n": 3496,
+   "mean_diff_av_minus_a_ms": 6.82
+  },
+  "40-60": {
+   "n": 1942,
+   "mean_diff_av_minus_a_ms": -0.32
+  },
+  "60-80": {
+   "n": 1111,
+   "mean_diff_av_minus_a_ms": -4.96
+  },
+  "80-200": {
+   "n": 616,
+   "mean_diff_av_minus_a_ms": -6.78
+  }
+ },
+ "diff_vs_mean_slope": -0.2971,
+ "jitter_pm20ms_autovot15": [
+  {
+   "shift_start_ms": -20,
+   "shift_end_ms": -20,
+   "n": 13134,
+   "median_abs_change_ms": 6.0,
+   "share_change_gt5ms": 0.5109,
+   "n_lost": 7
+  },
+  {
+   "shift_start_ms": 20,
+   "shift_end_ms": 20,
+   "n": 13141,
+   "median_abs_change_ms": 4.0,
+   "share_change_gt5ms": 0.418,
+   "n_lost": 0
+  },
+  {
+   "shift_start_ms": -20,
+   "shift_end_ms": 20,
+   "n": 13141,
+   "median_abs_change_ms": 4.0,
+   "share_change_gt5ms": 0.4207,
+   "n_lost": 0
+  },
+  {
+   "shift_start_ms": 20,
+   "shift_end_ms": -20,
+   "n": 12957,
+   "median_abs_change_ms": 5.0,
+   "share_change_gt5ms": 0.495,
+   "n_lost": 184
+  }
+ ],
+ "autovot15_rerun_instability": {
+  "n": 19700,
+  "share_range_gt5ms": 0.0149,
+  "share_range_gt0": 0.0187,
+  "note": "같은 입력·같은 설정으로 3회 실행한 값의 범위(§10.7). vot_autovot_ms 는 3회 중앙값"
+ },
+ "jitter_a_unstable_tokens": 867,
+ "n_categories_ge100": {
+  "lenis": true,
+  "aspirated": true,
+  "fortis": true
+ },
+ "command": ".venv/bin/python scripts/v2/phase2_analyze.py",
+ "git_commit": "4f0177ddbc2b03d2543e4f00a81ebb4b4d428176"
+}

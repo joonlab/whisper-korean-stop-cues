@@ -1,0 +1,511 @@
+{
+ "secondary": {
+  "K1s": {
+   "A": "std",
+   "B": "aux",
+   "metric": [
+    "ser",
+    "opp_sp"
+   ],
+   "rate_A": 0.005981981981981983,
+   "rate_B": 0.006045045045045046,
+   "rel_reduction": -0.010542168674698704,
+   "descriptive_ci": [
+    -0.039549389857826564,
+    0.018465052508429152
+   ],
+   "boot95": [
+    -0.03561755785788431,
+    0.01703577512776822
+   ],
+   "jack95": [
+    -0.039549389857826564,
+    0.018465052508429152
+   ],
+   "n_clusters": 392,
+   "seeds_A": 3,
+   "seeds_B": 3,
+   "note": null
+  },
+  "K1c": {
+   "A": "std",
+   "B": "aux",
+   "metric": [
+    "coda_sub",
+    "opp_coda"
+   ],
+   "rate_A": 0.01656472986748216,
+   "rate_B": 0.016456912099113936,
+   "rel_reduction": 0.006508875739644759,
+   "descriptive_ci": [
+    -0.010228762919915722,
+    0.023315304907932568
+   ],
+   "boot95": [
+    -0.007981869816265585,
+    0.023315304907932568
+   ],
+   "jack95": [
+    -0.010228762919915722,
+    0.02324651439920524
+   ],
+   "n_clusters": 392,
+   "seeds_A": 3,
+   "seeds_B": 3,
+   "note": null
+  },
+  "K2s": {
+   "A": "std",
+   "B": "f0",
+   "metric": [
+    "ser",
+    "opp_sp"
+   ],
+   "rate_A": 0.005981981981981983,
+   "rate_B": 0.006279279279279279,
+   "rel_reduction": -0.04969879518072262,
+   "descriptive_ci": [
+    -0.13272163411565197,
+    0.029192316695725695
+   ],
+   "boot95": [
+    -0.13272163411565197,
+    0.021707584886536235
+   ],
+   "jack95": [
+    -0.12858990705717094,
+    0.029192316695725695
+   ],
+   "n_clusters": 392,
+   "seeds_A": 3,
+   "seeds_B": 3,
+   "note": null
+  },
+  "K2c": {
+   "A": "std",
+   "B": "f0",
+   "metric": [
+    "coda_sub",
+    "opp_coda"
+   ],
+   "rate_A": 0.01656472986748216,
+   "rate_B": 0.016505920175644943,
+   "rel_reduction": 0.0035502958579882726,
+   "descriptive_ci": [
+    -0.0374399952573314,
+    0.04454058697330795
+   ],
+   "boot95": [
+    -0.03336750110787286,
+    0.04060354405563194
+   ],
+   "jack95": [
+    -0.0374399952573314,
+    0.04454058697330795
+   ],
+   "n_clusters": 392,
+   "seeds_A": 3,
+   "seeds_B": 3,
+   "note": null
+  },
+  "K3s": {
+   "A": "aux_shuf",
+   "B": "aux",
+   "metric": [
+    "ser",
+    "opp_sp"
+   ],
+   "rate_A": 0.006009009009009008,
+   "rate_B": 0.006045045045045046,
+   "rel_reduction": -0.005997001499250532,
+   "descriptive_ci": [
+    -0.028959261141076796,
+    0.016965258142575733
+   ],
+   "boot95": [
+    -0.028833317252449597,
+    0.014164529008944512
+   ],
+   "jack95": [
+    -0.028959261141076796,
+    0.016965258142575733
+   ],
+   "n_clusters": 392,
+   "seeds_A": 3,
+   "seeds_B": 3,
+   "note": "K1 과 무관하게 계산한 기술값(확증에서는 K1 기각 때만 검정)"
+  },
+  "K3c": {
+   "A": "aux_shuf",
+   "B": "aux",
+   "metric": [
+    "coda_sub",
+    "opp_coda"
+   ],
+   "rate_A": 0.016456912099113936,
+   "rate_B": 0.016456912099113936,
+   "rel_reduction": 0.0,
+   "descriptive_ci": [
+    -0.015926551273356054,
+    0.015926551273356054
+   ],
+   "boot95": [
+    -0.013097852880363048,
+    0.01461168565161225
+   ],
+   "jack95": [
+    -0.015926551273356054,
+    0.015926551273356054
+   ],
+   "n_clusters": 392,
+   "seeds_A": 3,
+   "seeds_B": 3,
+   "note": "K1 과 무관하게 계산한 기술값(확증에서는 K1 기각 때만 검정)"
+  }
+ },
+ "size": "10h",
+ "split": "test",
+ "mechanism_runs": [
+  {
+   "run": "aux__10h__s0",
+   "condition": "aux",
+   "size": "10h",
+   "seed": 0,
+   "excluded": false,
+   "selected_step": 100,
+   "selected_ce": 0.16591,
+   "prior_ce": 0.49245,
+   "selected_ce_minus_prior": -0.32654,
+   "selected_recall": {
+    "lenis": 0.7599,
+    "aspirated": 0.6977,
+    "fortis": 0.4519,
+    "none": 0.9753
+   },
+   "selected_acc": 0.9419,
+   "majority_acc": 0.8581,
+   "last_ce": 0.13808,
+   "last_recall": {
+    "lenis": 0.8053,
+    "aspirated": 0.7581,
+    "fortis": 0.5577,
+    "none": 0.9786
+   },
+   "step0_ce": 1.63227
+  },
+  {
+   "run": "aux__10h__s1",
+   "condition": "aux",
+   "size": "10h",
+   "seed": 1,
+   "excluded": false,
+   "selected_step": 100,
+   "selected_ce": 0.16472,
+   "prior_ce": 0.49245,
+   "selected_ce_minus_prior": -0.32773,
+   "selected_recall": {
+    "lenis": 0.7599,
+    "aspirated": 0.676,
+    "fortis": 0.5192,
+    "none": 0.9754
+   },
+   "selected_acc": 0.9418,
+   "majority_acc": 0.8581,
+   "last_ce": 0.13889,
+   "last_recall": {
+    "lenis": 0.7956,
+    "aspirated": 0.7535,
+    "fortis": 0.5962,
+    "none": 0.9789
+   },
+   "step0_ce": 1.49861
+  },
+  {
+   "run": "aux__10h__s2",
+   "condition": "aux",
+   "size": "10h",
+   "seed": 2,
+   "excluded": false,
+   "selected_step": 100,
+   "selected_ce": 0.1673,
+   "prior_ce": 0.49245,
+   "selected_ce_minus_prior": -0.32515,
+   "selected_recall": {
+    "lenis": 0.7498,
+    "aspirated": 0.6698,
+    "fortis": 0.4904,
+    "none": 0.9757
+   },
+   "selected_acc": 0.9406,
+   "majority_acc": 0.8581,
+   "last_ce": 0.13913,
+   "last_recall": {
+    "lenis": 0.7984,
+    "aspirated": 0.7194,
+    "fortis": 0.5865,
+    "none": 0.9803
+   },
+   "step0_ce": 1.63651
+  },
+  {
+   "run": "aux__1h__s0",
+   "condition": "aux",
+   "size": "1h",
+   "seed": 0,
+   "excluded": false,
+   "selected_step": 100,
+   "selected_ce": 0.15824,
+   "prior_ce": 0.49177,
+   "selected_ce_minus_prior": -0.33353,
+   "selected_recall": {
+    "lenis": 0.7501,
+    "aspirated": 0.6882,
+    "fortis": 0.2796,
+    "none": 0.9786
+   },
+   "selected_acc": 0.9432,
+   "majority_acc": 0.8602,
+   "last_ce": 0.11716,
+   "last_recall": {
+    "lenis": 0.8077,
+    "aspirated": 0.7921,
+    "fortis": 0.5806,
+    "none": 0.984
+   },
+   "step0_ce": 1.61444
+  },
+  {
+   "run": "aux__1h__s1",
+   "condition": "aux",
+   "size": "1h",
+   "seed": 1,
+   "excluded": false,
+   "selected_step": 100,
+   "selected_ce": 0.15876,
+   "prior_ce": 0.49177,
+   "selected_ce_minus_prior": -0.33301,
+   "selected_recall": {
+    "lenis": 0.7405,
+    "aspirated": 0.6934,
+    "fortis": 0.3118,
+    "none": 0.98
+   },
+   "selected_acc": 0.9436,
+   "majority_acc": 0.8602,
+   "last_ce": 0.11924,
+   "last_recall": {
+    "lenis": 0.8219,
+    "aspirated": 0.7921,
+    "fortis": 0.4624,
+    "none": 0.9818
+   },
+   "step0_ce": 1.50495
+  },
+  {
+   "run": "aux__1h__s2",
+   "condition": "aux",
+   "size": "1h",
+   "seed": 2,
+   "excluded": false,
+   "selected_step": 100,
+   "selected_ce": 0.16111,
+   "prior_ce": 0.49177,
+   "selected_ce_minus_prior": -0.33066,
+   "selected_recall": {
+    "lenis": 0.7394,
+    "aspirated": 0.6868,
+    "fortis": 0.3333,
+    "none": 0.9771
+   },
+   "selected_acc": 0.9409,
+   "majority_acc": 0.8602,
+   "last_ce": 0.11942,
+   "last_recall": {
+    "lenis": 0.823,
+    "aspirated": 0.7789,
+    "fortis": 0.5484,
+    "none": 0.9823
+   },
+   "step0_ce": 1.62418
+  },
+  {
+   "run": "aux_shuf__10h__s0",
+   "condition": "aux_shuf",
+   "size": "10h",
+   "seed": 0,
+   "excluded": false,
+   "selected_step": 100,
+   "selected_ce": 0.4523,
+   "prior_ce": 0.4504,
+   "selected_ce_minus_prior": 0.0019,
+   "selected_recall": {
+    "lenis": 0.0008,
+    "aspirated": 0.0,
+    "fortis": 0.0,
+    "none": 0.9982
+   },
+   "selected_acc": 0.8751,
+   "majority_acc": 0.8766,
+   "last_ce": 0.44572,
+   "last_recall": {
+    "lenis": 0.0004,
+    "aspirated": 0.0,
+    "fortis": 0.0,
+    "none": 0.9994
+   },
+   "step0_ce": 1.62304
+  },
+  {
+   "run": "aux_shuf__10h__s1",
+   "condition": "aux_shuf",
+   "size": "10h",
+   "seed": 1,
+   "excluded": false,
+   "selected_step": 100,
+   "selected_ce": 0.45147,
+   "prior_ce": 0.4504,
+   "selected_ce_minus_prior": 0.00107,
+   "selected_recall": {
+    "lenis": 0.0,
+    "aspirated": 0.0,
+    "fortis": 0.0,
+    "none": 0.9984
+   },
+   "selected_acc": 0.8752,
+   "majority_acc": 0.8766,
+   "last_ce": 0.44715,
+   "last_recall": {
+    "lenis": 0.0004,
+    "aspirated": 0.0,
+    "fortis": 0.0,
+    "none": 0.9995
+   },
+   "step0_ce": 1.45788
+  },
+  {
+   "run": "aux_shuf__10h__s2",
+   "condition": "aux_shuf",
+   "size": "10h",
+   "seed": 2,
+   "excluded": false,
+   "selected_step": 100,
+   "selected_ce": 0.45258,
+   "prior_ce": 0.4504,
+   "selected_ce_minus_prior": 0.00218,
+   "selected_recall": {
+    "lenis": 0.0,
+    "aspirated": 0.0,
+    "fortis": 0.0,
+    "none": 0.9982
+   },
+   "selected_acc": 0.875,
+   "majority_acc": 0.8766,
+   "last_ce": 0.4445,
+   "last_recall": {
+    "lenis": 0.0,
+    "aspirated": 0.0,
+    "fortis": 0.0,
+    "none": 0.9996
+   },
+   "step0_ce": 1.62516
+  },
+  {
+   "run": "aux_shuf__1h__s0",
+   "condition": "aux_shuf",
+   "size": "1h",
+   "seed": 0,
+   "excluded": false,
+   "selected_step": 100,
+   "selected_ce": 0.4481,
+   "prior_ce": 0.45025,
+   "selected_ce_minus_prior": -0.00215,
+   "selected_recall": {
+    "lenis": 0.0004,
+    "aspirated": 0.0,
+    "fortis": 0.0,
+    "none": 0.999
+   },
+   "selected_acc": 0.8762,
+   "majority_acc": 0.877,
+   "last_ce": 0.44066,
+   "last_recall": {
+    "lenis": 0.0,
+    "aspirated": 0.0,
+    "fortis": 0.0,
+    "none": 0.9998
+   },
+   "step0_ce": 1.6211
+  },
+  {
+   "run": "aux_shuf__1h__s1",
+   "condition": "aux_shuf",
+   "size": "1h",
+   "seed": 1,
+   "excluded": false,
+   "selected_step": 100,
+   "selected_ce": 0.44781,
+   "prior_ce": 0.45025,
+   "selected_ce_minus_prior": -0.00244,
+   "selected_recall": {
+    "lenis": 0.0,
+    "aspirated": 0.0,
+    "fortis": 0.0,
+    "none": 0.9988
+   },
+   "selected_acc": 0.876,
+   "majority_acc": 0.877,
+   "last_ce": 0.44169,
+   "last_recall": {
+    "lenis": 0.0,
+    "aspirated": 0.0,
+    "fortis": 0.0,
+    "none": 0.9997
+   },
+   "step0_ce": 1.46531
+  },
+  {
+   "run": "aux_shuf__1h__s2",
+   "condition": "aux_shuf",
+   "size": "1h",
+   "seed": 2,
+   "excluded": false,
+   "selected_step": 100,
+   "selected_ce": 0.4489,
+   "prior_ce": 0.45025,
+   "selected_ce_minus_prior": -0.00135,
+   "selected_recall": {
+    "lenis": 0.0,
+    "aspirated": 0.0,
+    "fortis": 0.0,
+    "none": 0.999
+   },
+   "selected_acc": 0.8761,
+   "majority_acc": 0.877,
+   "last_ce": 0.44234,
+   "last_recall": {
+    "lenis": 0.0,
+    "aspirated": 0.0,
+    "fortis": 0.0,
+    "none": 0.9998
+   },
+   "step0_ce": 1.60681
+  }
+ ],
+ "mechanism_summary": {
+  "size": "10h",
+  "n_seeds": 3,
+  "by_seed": {
+   "aux__10h__s0": -0.32654,
+   "aux__10h__s1": -0.32773,
+   "aux__10h__s2": -0.32515
+  },
+  "seed_mean": -0.32647333333333334,
+  "selected_ce_seed_mean": 0.16597666666666666,
+  "prior_ce_seed_mean": 0.49245,
+  "trigger": false,
+  "rule": "amend_4 §2.1: 시드 평균 보조 CE > 사전분포 CE 면 K1 결과 문장에 «이 학습 일정에서 검출 안 됨»(K1 미기각) 또는 «범주 학습으로 설명할 근거 없음»(K1 기각)을 붙인다"
+ },
+ "scope": "amend_4 §2.2: 확증 크기·층 합산·K1~K3 6개·시드 평균만. p 값·그래프 절차·판정 문장 없음. 판정어를 붙이지 않는다",
+ "command": "scripts/v2/rq4_secondary.py",
+ "git_commit": "c6d24edf1d9d85ed7757276fa77432f5a14a2c2f"
+}

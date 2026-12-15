@@ -1,0 +1,32 @@
+\section{RQ2: What does text-only correction fix?}
+\label{sec:rq2}
+
+A text-only corrector can repair a series confusion only when the wrong output is implausible as text.
+We measured this in a correction experiment on the same test set, run with its own analysis plan before the other analyses of this paper (\cref{app:earlier}).
+Apart from the count of fixed confusions (secondary), the analyses below were defined after the test CERs of that experiment were known and are post hoc (\cref{tab:status}).
+An LLM corrector received each transcript with a fixed prompt (\cref{app:prompts}) and returned a corrected transcript.
+Full correction sent every utterance-layer to the corrector; the routed conditions sent \TabTwoCallRate\% of them, ranked by Whisper's token log-probabilities (log-prob routing), by the scores of a judge model (judge routing), or by the judge scores combined with a numeral-and-unit rule flag (rule-plus-judge routing).
+LLM correction of recognizer output \citep{yang2023generative,chen2023hyporadise,ma2025asr}, cost-aware routing \citep{ong2025routellm,chen2024frugalgpt,aggarwal2024automix}, and judge-based escalation \citep{jung2025trust,li2026jev,dorosario2026jev} have been studied before; here the experiment measures what text alone can repair.
+
+\paragraph{Series confusions.}
+Full correction with the stronger corrector fixed \RqTwoSerFixedFullStrong{} of the \RqTwoSerTotal{} series confusions and introduced \RqTwoSerNewFullStrong{} (net \RqTwoSerNetFullStrong); the cheaper corrector fixed \RqTwoSerFixedFullCheap{} and introduced \RqTwoSerNewFullCheap{} (net \RqTwoSerNetFullCheap).
+With the stronger corrector, \RqTwoNonwordFixed{} of \RqTwoNonwordN{} confusions that the Kiwi analyzer \citep{lee2026kiwi} classified as producing a non-word were fixed, against \RqTwoRealFixed{} of \RqTwoRealN{} that produced a real word; of the remaining \RqTwoUnclassN, \RqTwoNumPropN{} were numerals or proper nouns (\RqTwoNumPropFixed{} fixed) and \RqTwoParticleN{} a particle.
+A real-word confusion yields a valid word, so only the sentence context can expose it; these were the largest group.
+The judge model was asked whether a word appeared to be a similar-sounding real word, the question closest to these confusions, but the routers did not use that question (\cref{app:prompts}).
+
+\paragraph{Cost.}
+With the stronger corrector, the CER difference between rule-plus-judge routing and random routing was \RqTwoRateMatchedDiff{} percentage points at the same call rate and \RqTwoCostMatchedDiff{} [\RqTwoCostMatchedLo, \RqTwoCostMatchedHi] at the same total cost, judge calls included.
+Full correction had the lowest CER, \TabTwoCerFullStrong\% against \TabTwoCerRuleJudgeStrong\%, at a higher cost (no interval was computed for this gap; \cref{tab:rq2}).
+With the cheaper corrector, judge calls made up \RqTwoJevShareCheap\% of the cost of rule-plus-judge routing, its CER difference from log-prob routing was \RqTwoLogprobDiffCheap{} percentage points [\RqTwoLogprobLoCheap, \RqTwoLogprobHiCheap] (unrounded CERs), and log-prob routing cost \RqTwoLogprobCostDiffCheap{} USD less (\cref{fig:rq2}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/v2/v7_F5_cost_cer_pareto.pdf}
+\caption{Test CER against total API cost per 1,000 utterances in each layer. Open markers: corrector cost only; filled markers: cost including judge calls. The error-count oracle ranks utterances by their true number of errors and is not deployable. Status: descriptive.}
+\label{fig:rq2}
+\end{figure*}
+
+\paragraph{Trailing hallucinations and decoding.}
+Whisper sometimes appended text after the end of speech, mostly with large-v3 on clean audio.
+Deleting this text accounted for \TailSharePooledStrong\% of the net character edits gained by full correction with the stronger corrector (\TailSharePooledCheap\% with the cheaper one) and for \TailEditsStrongClean{} of \GainEditsStrongClean{} edits (\TailShareStrongClean\%) in the large-v3 clean layer.
+Re-decoding with the library's default fallback settings, or with a voice-activity trim selected on development data, changed the pooled gain of full correction with the cheaper corrector by \DecOneGainDiff{} [\DecOneGainLo, \DecOneGainHi] and \DecTwoGainDiff{} [\DecTwoGainLo, \DecTwoGainHi] percentage points; single layers changed more (\cref{tab:decoding}).

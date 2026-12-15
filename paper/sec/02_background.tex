@@ -1,0 +1,43 @@
+\section{Background}
+\label{sec:background}
+
+\subsection{The Korean lenis--aspirated--fortis contrast}
+\label{sec:bg-phonetics}
+
+Korean has lenis (\kr{ㄱ} \ipa{/k/} \rom{k}), aspirated (\kr{ㅋ} \ipa{/kʰ/} \rom{kh}), and fortis (\kr{ㄲ} \ipa{/k͈/} \rom{kk}) stops and affricates.
+Word-initially all three are voiceless, so the contrast is laryngeal and not one of voicing \citep{cho2002acoustic,lisker1964cross}.
+Lenis stops are voiced between voiced sounds, and phrase-medially VOT, including voicing during closure, separates lenis from aspirated stops \citep{choi2020apparent}.
+
+In phrase-initial position the cues have been changing.
+The VOT difference between lenis and aspirated stops has decreased, in some speakers to complete overlap, while words beginning with a lenis stop have a lower F0 \citep{silva2006acoustic,kang2014vot}.
+In an apparent-time corpus study, the primary cue shifts from VOT to F0 \citep{bang2018emergence}; under focus, the reduced role of VOT is led by young female speakers \citep{choi2020apparent}.
+Heritage speakers in Toronto show the same VOT change \citep{kang2016vot}.
+Perception shows the same shift.
+Seoul listeners rely primarily on F0 for lenis responses, and listeners of Kyungsang Korean, a dialect with lexical pitch, give F0 less weight in both lenis and aspirated responses \citep{lee2013speakers}.
+In 21 young Seoul listeners, F0 best separated lenis from aspirated responses, with VOT and closure duration as secondary cues \citep{schertz2015individual}.
+Because the models and scales differ, we compare only the order of the cue weights with these results (\cref{sec:rq3}).
+
+\subsection{Phonetic knowledge in large recognizers}
+\label{sec:bg-models}
+
+Self-supervised speech models acquire phonetic information without phonetic labels.
+Their representations correlate with articulatory trajectories \citep{cho2023evidence}, encode lexical tone and stress most strongly in the middle layers \citep{delafuente2024layer}, and separate word-initial stop contrasts, including aspiration, in early layers \citep{martin2023probing}; their representational spaces have also been compared with the perceptual spaces of listeners \citep{millet2022self}.
+These studies probe internal representations.
+Phonetic categorization experiments have also been run on neural models, each with a single continuum: on an /l/--/r/ continuum, wav2vec 2.0 models showed a phonotactic bias like that of listeners \citep{deheerkloots2024human}, and the free transcriptions of whisper-small on an English VOT continuum depended on the voicing of the source token as well as on the manipulated VOT \citep{jang2026testing}.
+We measure the output preferences of a supervised recognizer on a grid of two cues.
+
+Knowledge has been injected into recognizers in two ways.
+Through the output unit, Korean models with syllable or sub-word units outperformed models with jamo (letter) units \citep{wang2020korean,kim2022kwav2vec}.
+Through additional training signals, articulatory auxiliary tasks and attribute constraints improved recognition, most when target data were scarce \citep{attia2025articulatory,lee2023embedding,li2020universal}; for example, an articulatory auxiliary task reduced the word error rate by more than 25\% relative in low-resource LibriSpeech settings \citep{attia2025articulatory}.
+Pitch and probability-of-voicing features improved recognition of tonal and non-tonal languages \citep{ghahremani2014pitch}.
+Our auxiliary head and F0 adapter (\cref{sec:rq4}) follow the second route.
+In spontaneous Korean speech, 23--41\% of Whisper's coda errors were phonologically motivated \citep{yoon2026whisper}.
+
+\subsection{F0 in the input representation}
+\label{sec:bg-frequency}
+
+Whisper takes a log-magnitude Mel spectrogram and outputs text tokens \citep{radford2023robust}; the released configurations specify 80 Mel channels for whisper-small and 128 for large-v3 and large-v3-turbo.
+The Mel scale follows perceived pitch \citep{stevens1937scale} and sets the spacing of the frequency channels; F0 appears in the spectrogram as the lowest harmonic and as the spacing of the harmonics.
+Speech-band definitions in acoustic design, such as 300--3400~Hz for passive hearing protection \citep{hwang2026causal}, exclude the fundamental of most adult voices, which is then available only through the spacing of the harmonics.
+Whisper's spectrogram includes the fundamental, and the model receives F0 only through the spectrogram.
+\Cref{sec:rq3} measures how much weight the models give F0 in the lenis--aspirated choice, and \cref{sec:rq4} tests whether an F0 input helps.

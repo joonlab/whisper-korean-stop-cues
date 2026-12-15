@@ -1,0 +1,318 @@
+{
+ "command": "./.venv/bin/python ./scripts/v2/v7_stats.py a",
+ "git_commit": "52c472b23dd122122523613f1342d62a1771089f",
+ "analysis_status": "post_hoc",
+ "plan_commit": "4840162f70ebc4334d62ea035391f76dbb177cf2",
+ "created": "2026-11-30T02:10:26+0900",
+ "inputs_sha256": {
+  "results/cost_total.json": "8b73df540dd742ae129beb8911d059aa051a700224730d50610c5648cabb935a",
+  "results/stats_synth.json": "a352bb734ae6848ca3f9f7ee56b508113ea37307489d883a42c8022978c0fc9b",
+  "results/stats_primary.json": "8d2ba91ec62adf5fe1831ea9d2d062bd8fae6d86d273bfc0dfa677514a804b20"
+ },
+ "defined_after_test_seen": true,
+ "definition": "예산 = 층마다 C6 총비용(Gemini+Jev). B_cm = min(1, 예산 / 그 층 C2 Gemini 비용). 무작위 기댓값 e = (1−B)·e_C0 + B·e_C2 (옛 EC3 와 같은 식, B 만 다름). 시드 200 모의는 확인용.",
+ "assumption_check": {
+  "g38f": {
+   "wl3_clean": {
+    "n": 839,
+    "guard_rejected": 0,
+    "status_failed": 0,
+    "parse_fail": 0,
+    "llm_called": 839
+   },
+   "wl3_noisy": {
+    "n": 839,
+    "guard_rejected": 3,
+    "status_failed": 0,
+    "parse_fail": 4,
+    "llm_called": 839
+   },
+   "wl3t_clean": {
+    "n": 839,
+    "guard_rejected": 0,
+    "status_failed": 0,
+    "parse_fail": 2,
+    "llm_called": 839
+   },
+   "wl3t_noisy": {
+    "n": 839,
+    "guard_rejected": 2,
+    "status_failed": 0,
+    "parse_fail": 2,
+    "llm_called": 839
+   }
+  },
+  "g35fl": {
+   "wl3_clean": {
+    "n": 839,
+    "guard_rejected": 1,
+    "status_failed": 0,
+    "parse_fail": 0,
+    "llm_called": 839
+   },
+   "wl3_noisy": {
+    "n": 839,
+    "guard_rejected": 2,
+    "status_failed": 0,
+    "parse_fail": 4,
+    "llm_called": 839
+   },
+   "wl3t_clean": {
+    "n": 839,
+    "guard_rejected": 5,
+    "status_failed": 0,
+    "parse_fail": 1,
+    "llm_called": 839
+   },
+   "wl3t_noisy": {
+    "n": 839,
+    "guard_rejected": 7,
+    "status_failed": 0,
+    "parse_fail": 2,
+    "llm_called": 839
+   }
+  }
+ },
+ "by_llm": {
+  "g38f": {
+   "by_layer": {
+    "wl3_clean": {
+     "budget_usd": 0.8169,
+     "c2_gemini_usd": 1.031804,
+     "B_cm": 0.7917201328934566,
+     "B_C6_call_rate": 0.599523241954708,
+     "B_cm_capped_at_1": false,
+     "cer_C0": 0.07427910435429233,
+     "cer_C2": 0.06721474014707098,
+     "cer_C6": 0.06742130050400727,
+     "E_cer_random_costmatched": 0.06868610498534328
+    },
+    "wl3_noisy": {
+     "budget_usd": 1.158807,
+     "c2_gemini_usd": 1.420209,
+     "B_cm": 0.8159411748552501,
+     "B_C6_call_rate": 0.599523241954708,
+     "B_cm_capped_at_1": false,
+     "cer_C0": 0.12550607287449392,
+     "cer_C2": 0.10278443361150127,
+     "cer_C6": 0.10315624225398662,
+     "E_cer_random_costmatched": 0.10696655183961053
+    },
+    "wl3t_clean": {
+     "budget_usd": 0.708468,
+     "c2_gemini_usd": 0.974498,
+     "B_cm": 0.7270081621511794,
+     "B_C6_call_rate": 0.5005959475566151,
+     "B_cm_capped_at_1": false,
+     "cer_C0": 0.06118317772453111,
+     "cer_C2": 0.05382962901759894,
+     "cer_C6": 0.05380897298190531,
+     "E_cer_random_costmatched": 0.055837087793815174
+    },
+    "wl3t_noisy": {
+     "budget_usd": 1.2422309999999999,
+     "c2_gemini_usd": 1.536046,
+     "B_cm": 0.8087199211481947,
+     "B_C6_call_rate": 0.599523241954708,
+     "B_cm_capped_at_1": false,
+     "cer_C0": 0.13106254647608032,
+     "cer_C2": 0.10164835164835165,
+     "cer_C6": 0.10485003718086425,
+     "E_cer_random_costmatched": 0.10727470115436194
+    }
+   },
+   "simulation_200_seeds": {
+    "seeds": 200,
+    "by_layer": {
+     "wl3_clean": {
+      "k": 664,
+      "mean": 0.06869371230273486,
+      "min": 0.06791704536065438,
+      "max": 0.06965215235891928
+     },
+     "wl3_noisy": {
+      "k": 685,
+      "mean": 0.10693867223002561,
+      "min": 0.1055110303230604,
+      "max": 0.108155002891845
+     },
+     "wl3t_clean": {
+      "k": 610,
+      "mean": 0.05581105924151038,
+      "min": 0.05513095926629761,
+      "max": 0.056452945550689915
+     },
+     "wl3t_noisy": {
+      "k": 679,
+      "mean": 0.1072866231512848,
+      "min": 0.10592415103693299,
+      "max": 0.10887796414112204
+     }
+    }
+   },
+   "pooled": {
+    "E_cer_random_costmatched": 0.08469111144328273,
+    "cer_C6": 0.08230913823019086,
+    "E_cer_random_callrate_matched_EC3": 0.08821446248465077
+   },
+   "C6_minus_random_costmatched": {
+    "CL280": {
+     "delta": -0.002381973213091866,
+     "ci95": [
+      -0.0032501426383951845,
+      -0.0014552987894882446
+     ],
+     "n_units": 280
+    },
+    "A2": {
+     "delta": -0.002381973213091866,
+     "ci95": [
+      -0.0030784577634157114,
+      -0.001715824112753423
+     ],
+     "n_units": 727
+    }
+   },
+   "C6_minus_EC3_callrate_matched": {
+    "CL280": {
+     "delta": -0.005905324254459905,
+     "ci95": [
+      -0.007164048835922632,
+      -0.004369399318833052
+     ],
+     "n_units": 280
+    },
+    "A2": {
+     "delta": -0.005905324254459907,
+     "ci95": [
+      -0.006750566610735333,
+      -0.005102072715264385
+     ],
+     "n_units": 727
+    },
+    "old_stats_primary_T1_delta": -0.005905324254459907
+   }
+  },
+  "g35fl": {
+   "by_layer": {
+    "wl3_clean": {
+     "budget_usd": 0.165128,
+     "c2_gemini_usd": 0.118791,
+     "B_cm": 1.0,
+     "B_C6_call_rate": 0.599523241954708,
+     "B_cm_capped_at_1": true,
+     "cer_C0": 0.07427910435429233,
+     "cer_C2": 0.07355614310501528,
+     "cer_C6": 0.07376270346195159,
+     "E_cer_random_costmatched": 0.07355614310501528
+    },
+    "wl3_noisy": {
+     "budget_usd": 0.165129,
+     "c2_gemini_usd": 0.118275,
+     "B_cm": 1.0,
+     "B_C6_call_rate": 0.599523241954708,
+     "B_cm_capped_at_1": true,
+     "cer_C0": 0.12550607287449392,
+     "cer_C2": 0.12114764934313807,
+     "cer_C6": 0.12166405023547881,
+     "E_cer_random_costmatched": 0.12114764934313807
+    },
+    "wl3t_clean": {
+     "budget_usd": 0.153,
+     "c2_gemini_usd": 0.117523,
+     "B_cm": 1.0,
+     "B_C6_call_rate": 0.5005959475566151,
+     "B_cm_capped_at_1": true,
+     "cer_C0": 0.06118317772453111,
+     "cer_C2": 0.060646120796496734,
+     "cer_C6": 0.06056349665372222,
+     "E_cer_random_costmatched": 0.060646120796496734
+    },
+    "wl3t_noisy": {
+     "budget_usd": 0.165685,
+     "c2_gemini_usd": 0.118971,
+     "B_cm": 1.0,
+     "B_C6_call_rate": 0.599523241954708,
+     "B_cm_capped_at_1": true,
+     "cer_C0": 0.13106254647608032,
+     "cer_C2": 0.12389490209039081,
+     "cer_C6": 0.12348178137651822,
+     "E_cer_random_costmatched": 0.12389490209039081
+    }
+   },
+   "simulation_200_seeds": {
+    "seeds": 200,
+    "by_layer": {
+     "wl3_clean": {
+      "k": 839,
+      "mean": 0.07355614310501526,
+      "min": 0.07355614310501528,
+      "max": 0.07355614310501528
+     },
+     "wl3_noisy": {
+      "k": 839,
+      "mean": 0.12114764934313806,
+      "min": 0.12114764934313807,
+      "max": 0.12114764934313807
+     },
+     "wl3t_clean": {
+      "k": 839,
+      "mean": 0.06064612079649675,
+      "min": 0.060646120796496734,
+      "max": 0.060646120796496734
+     },
+     "wl3t_noisy": {
+      "k": 839,
+      "mean": 0.1238949020903908,
+      "min": 0.12389490209039081,
+      "max": 0.12389490209039081
+     }
+    }
+   },
+   "pooled": {
+    "E_cer_random_costmatched": 0.09481120383376022,
+    "cer_C6": 0.0948680079319177,
+    "E_cer_random_callrate_matched_EC3": 0.09610461880775627
+   },
+   "C6_minus_random_costmatched": {
+    "CL280": {
+     "delta": 5.6804098157481614e-05,
+     "ci95": [
+      -0.000618080189186284,
+      0.0005905869525713247
+     ],
+     "n_units": 280
+    },
+    "A2": {
+     "delta": 5.6804098157481614e-05,
+     "ci95": [
+      -0.0005708117981609482,
+      0.000678119349005425
+     ],
+     "n_units": 727
+    }
+   },
+   "C6_minus_EC3_callrate_matched": {
+    "CL280": {
+     "delta": -0.0012366108758385635,
+     "ci95": [
+      -0.0020380973681708523,
+      -0.0003503552104993962
+     ],
+     "n_units": 280
+    },
+    "A2": {
+     "delta": -0.0012366108758385635,
+     "ci95": [
+      -0.0019345190638401027,
+      -0.0004918890323579725
+     ],
+     "n_units": 727
+    },
+    "old_stats_primary_T1_delta": -0.0012366108758385635
+   }
+  }
+ },
+ "note_g35fl": "g35fl 은 네 층 모두 C6 총비용 ≥ C2 비용이라 B_cm = 1: 같은 돈이면 전체 교정을 할 수 있다(위 by_layer.B_cm_capped_at_1).",
+ "assumption_note": "합성은 호출된 발화에 C2 runs 의 out 을 쓴다. 가드 거부·실패·파싱 실패 행의 out 은 이미 C0 원문이라 «호출했지만 C0 와 같은 출력»으로 들어간다. 이 행은 C2 비용(시도 비용)도 그대로 진다."
+}

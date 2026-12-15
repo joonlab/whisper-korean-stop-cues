@@ -1,0 +1,182 @@
+{
+ "command": "./.venv/bin/python ./scripts/v2/v7_stats.py rq34",
+ "git_commit": "68c937dfdc4583aa8af01750b32afb2de90cc08d",
+ "analysis_status": "confirmatory",
+ "plan_commit": "4840162f70ebc4334d62ea035391f76dbb177cf2",
+ "created": "2026-11-30T05:17:23+0900",
+ "inputs_sha256": {
+  "results/v2/phase3/cue_weights.json": "999c23564905e66d78f31fa5fb55ccbcfa5635fbfa177afa320274cb994443ab",
+  "results/v2/phase3/ft/rq3_ft_cue_weights.json": "8ddded6f404c7c53ffc8c91c7dd5ce70bd3dd2ff59e1551caa9a4e6331cbf20e"
+ },
+ "source": "results/v2/phase3/cue_weights.json",
+ "models": {
+  "whisper-small": {
+   "stage": "mixed_intercept",
+   "n_items": 141,
+   "n_stimuli": 4573,
+   "vot_coef": 0.5627,
+   "vot_ci": [
+    0.4881,
+    0.6424
+   ],
+   "f0_coef": 0.8967,
+   "f0_ci": [
+    0.8156,
+    0.9808
+   ],
+   "w_f0": 0.6145,
+   "w_f0_ci": [
+    0.5835,
+    0.6454
+   ],
+   "p_onesided": 0.0005,
+   "holm_p": 0.0015,
+   "H3a": "사전 기준 충족(방향)",
+   "H3b": "사전 기준 충족(방향)",
+   "H3c": "사전 기준 충족(방향)",
+   "saturation": {
+    "central_grid": {
+     "ok": true,
+     "n_stimuli": 2061,
+     "w_f0": 0.6887,
+     "beta": {
+      "vot_n": 0.5532,
+      "f0_n": 1.224
+     },
+     "diff_from_main": 0.0742,
+     "flag_statement": false
+    },
+    "fractional_glm": {
+     "ok": true,
+     "beta": {
+      "vot_n": 0.7562248570940369,
+      "f0_n": 1.0675980044137168
+     },
+     "w_f0": 0.5854,
+     "share_p_below_001_or_above_099": 0.7883
+    }
+   }
+  },
+  "whisper-large-v3": {
+   "stage": "mixed_intercept",
+   "n_items": 141,
+   "n_stimuli": 4573,
+   "vot_coef": 0.4603,
+   "vot_ci": [
+    0.3839,
+    0.5424
+   ],
+   "f0_coef": 0.7147,
+   "f0_ci": [
+    0.6353,
+    0.7962
+   ],
+   "w_f0": 0.6082,
+   "w_f0_ci": [
+    0.571,
+    0.6494
+   ],
+   "p_onesided": 0.0005,
+   "holm_p": 0.0015,
+   "H3a": "사전 기준 충족(방향)",
+   "H3b": "사전 기준 충족(방향)",
+   "H3c": "사전 기준 충족(방향)",
+   "saturation": {
+    "central_grid": {
+     "ok": true,
+     "n_stimuli": 2061,
+     "w_f0": 0.6853,
+     "beta": {
+      "vot_n": 0.4895,
+      "f0_n": 1.0657
+     },
+     "diff_from_main": 0.0771,
+     "flag_statement": false
+    },
+    "fractional_glm": {
+     "ok": true,
+     "beta": {
+      "vot_n": 0.5472030220834186,
+      "f0_n": 0.9250290459160375
+     },
+     "w_f0": 0.6283,
+     "share_p_below_001_or_above_099": 0.8872
+    }
+   }
+  },
+  "whisper-large-v3-turbo": {
+   "stage": "mixed_intercept",
+   "n_items": 141,
+   "n_stimuli": 4573,
+   "vot_coef": 0.3691,
+   "vot_ci": [
+    0.2819,
+    0.4527
+   ],
+   "f0_coef": 0.7231,
+   "f0_ci": [
+    0.6243,
+    0.8243
+   ],
+   "w_f0": 0.662,
+   "w_f0_ci": [
+    0.6154,
+    0.7143
+   ],
+   "p_onesided": 0.0005,
+   "holm_p": 0.0015,
+   "H3a": "사전 기준 충족(방향)",
+   "H3b": "사전 기준 충족(방향)",
+   "H3c": "사전 기준 충족(방향)",
+   "saturation": {
+    "central_grid": {
+     "ok": true,
+     "n_stimuli": 2061,
+     "w_f0": 0.7312,
+     "beta": {
+      "vot_n": 0.3925,
+      "f0_n": 1.0678
+     },
+     "diff_from_main": 0.0692,
+     "flag_statement": false
+    },
+    "fractional_glm": {
+     "ok": true,
+     "beta": {
+      "vot_n": 0.5591452914222912,
+      "f0_n": 0.836811221267914
+     },
+     "w_f0": 0.5995,
+     "share_p_below_001_or_above_099": 0.8819
+    }
+   }
+  }
+ },
+ "between_model_w_f0": {
+  "large-v3 − small": {
+   "point": -0.0062,
+   "ci": [
+    -0.0456,
+    0.0321
+   ],
+   "n_boot": 2000
+  },
+  "turbo − large-v3": {
+   "point": 0.0538,
+   "ci": [
+    0.0101,
+    0.1017
+   ],
+   "n_boot": 2000
+  }
+ },
+ "holm_family": [
+  "whisper-small",
+  "whisper-large-v3",
+  "whisper-large-v3-turbo"
+ ],
+ "ideal_observer_w_f0": 0.862,
+ "finetune_files": [
+  "results/v2/phase3/ft/rq3_ft_cue_weights.json"
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "normalization": {
+  "function": "src/textnorm.py:normalize (PREREG M3)",
+  "sha256": "e0d4fb15bdd6b97dbdd7025d1e4c6f1d3dccf466dcdc909662c733b56b4f7db4",
+  "sha256_matches_prereg_values": true,
+  "remove_all_spaces": true,
+  "number_to_hangul": false
+ },
+ "zeroth_test_exact": {
+  "n_utt": 457,
+  "hit_utts": 456,
+  "hit_unique_sentences": 422
+ },
+ "fleurs_test_exact": {
+  "n_utt": 382,
+  "hit_utts": 0
+ },
+ "ngram_n": 8,
+ "ngram_threshold": 0.5,
+ "ngram_pair_score": "max(|A∩B|/|A|, |A∩B|/|B|), 상대는 train 고유 문장 하나",
+ "ngram_hits": {
+  "zeroth_test": 456,
+  "fleurs_test": 0,
+  "zeroth_dev": 200,
+  "fleurs_dev": 0
+ },
+ "threshold_sensitivity": {
+  "0.3": {
+   "zeroth_test_hit_utts": 456,
+   "fleurs_test_hit_utts": 0,
+   "fleurs_test_ngram_only_utts": 0,
+   "train_sentences_flagged_exact": 422,
+   "train_sentences_flagged_ngram_only": 0,
+   "train_utts_excluded": 3030
+  },
+  "0.5": {
+   "zeroth_test_hit_utts": 456,
+   "fleurs_test_hit_utts": 0,
+   "fleurs_test_ngram_only_utts": 0,
+   "train_sentences_flagged_exact": 422,
+   "train_sentences_flagged_ngram_only": 0,
+   "train_utts_excluded": 3030
+  },
+  "0.7": {
+   "zeroth_test_hit_utts": 456,
+   "fleurs_test_hit_utts": 0,
+   "fleurs_test_ngram_only_utts": 0,
+   "train_sentences_flagged_exact": 422,
+   "train_sentences_flagged_ngram_only": 0,
+   "train_utts_excluded": 3030
+  }
+ },
+ "speaker_overlap": {
+  "zeroth_train_test": [],
+  "fleurs": "화자 ID 없음 — 로컬 데이터로 확인 불가(FLEURS 논문: test 화자는 train/dev 와 분리)"
+ },
+ "train_exclusion": {
+  "path": "results/v2/overlap/train_exclusion_ids.txt",
+  "n": 9127,
+  "by_reason": {
+   "1_exact_test_sentence": 3030,
+   "3_v1_dev_speaker": 3137,
+   "4_v1_babble_source_utt": 1671,
+   "5_v1_dev_sentence": 1289
+  }
+ },
+ "train_pool": {
+  "path": "results/v2/overlap/train_pool_ids.txt",
+  "n_utt": 13136,
+  "hours": 30.503
+ },
+ "dev_overlap_before_step5": {
+  "zeroth_dev_utts_with_sentence_in_pool": 200,
+  "pool_utts_with_dev_sentence": 1289,
+  "pool_utts_with_dev_sentence_exact": 1283,
+  "pool_unique_sentences_shared_with_dev": 201,
+  "fleurs_dev_utts_with_sentence_in_pool": 0
+ },
+ "pool_recheck": {
+  "note": "확정 풀 ↔ test·dev 를 처음부터 다시 비교(D-V0-2). 방법: exact·8-gram≥0.5·CER≤0.15·부분 문자열",
+  "cer_threshold": 0.15,
+  "test_hits_by_method": {},
+  "test_hit_ids": [],
+  "dev_hits_by_method": {},
+  "dev_hit_ids": [],
+  "positive_control_full_train": {
+   "zeroth_test_hit_utts": 456,
+   "fleurs_test_hit_utts": 0,
+   "by_method": {
+    "exact": 456,
+    "ngram": 456,
+    "cer": 456,
+    "substring": 456
+   }
+  },
+  "number_to_hangul_recheck": {
+   "test_hits_by_method": {},
+   "test_hit_ids": [],
+   "test_min_cer_min": 0.63,
+   "test_max_ngram_max": 0.15
+  },
+  "test_min_cer_min": 0.63,
+  "test_max_ngram_max": 0.15,
+  "max_ngram_hist": {
+   "fleurs:0.0": 380,
+   "fleurs:0.1": 2,
+   "zeroth:0.0": 456,
+   "zeroth:0.1": 1
+  }
+ },
+ "nonoverlap_eval_ids": "results/v2/overlap/nonoverlap_eval_ids.txt",
+ "nonoverlap_basis": "확정 학습 풀과 4가지 방법 모두에서 걸리지 않음을 재계산으로 확인한 test ID만(D-V0-2)",
+ "nonoverlap_counts": {
+  "zeroth_test": 457,
+  "fleurs_test": 382
+ },
+ "command": ".venv/bin/python scripts/v2/sentence_overlap.py",
+ "git_commit": "054c55224ef966c57d7ebcf82f2517c425dfa7cc"
+}

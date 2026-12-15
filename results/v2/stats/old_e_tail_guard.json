@@ -1,0 +1,584 @@
+{
+ "command": "./.venv/bin/python ./scripts/v2/v7_stats.py e",
+ "git_commit": "52c472b23dd122122523613f1342d62a1771089f",
+ "analysis_status": "post_hoc",
+ "plan_commit": "4840162f70ebc4334d62ea035391f76dbb177cf2",
+ "created": "2026-11-30T02:12:04+0900",
+ "inputs_sha256": {
+  "results/llm_logs/correct_e5_test_v1.jsonl": "8ebf038d17f6578bbc418cfed829cd4601567835164e7ce66fb83f86eef1a10c",
+  "results/llm_logs/correct_e5_devc2_v1.jsonl": "e674e06c73abaa4ac2f5ffbb6f05a8ab5af628b952db4984051bfc7cf82d450b",
+  "results/stats_sens.json": "b7c112802a0132378a7b4e7812dcb5c71c2d1a8f275b382541d28f37f79b98c0"
+ },
+ "defined_after_test_seen": true,
+ "definition": "reports/phase5_plan.md 부록 B (커밋 c1189c6)",
+ "by_llm": {
+  "g38f": {
+   "layers": {
+    "wl3_clean": {
+     "n_am1_target": 129,
+     "n_am1_c0prime_affected": 129,
+     "n_th_tail_target_C0": 114,
+     "C2_AM1": {
+      "G_edits": 342.0,
+      "tail_deletion": 67.0,
+      "target_rest": 13.0,
+      "outside_target": 262.0,
+      "tail_share_of_G": 0.195906432748538,
+      "n_target": 129,
+      "n_target_tail_deleted": 26
+     },
+     "C2_TH": {
+      "G_edits": 312.0,
+      "tail_deletion": 44.0,
+      "target_rest": 20.0,
+      "outside_target": 248.0,
+      "tail_share_of_G": 0.14102564102564102,
+      "n_target": 114,
+      "n_target_tail_deleted": 9
+     },
+     "C6_AM1": {
+      "G_edits": 332.0,
+      "tail_deletion": 50.0,
+      "target_rest": 23.0,
+      "outside_target": 259.0,
+      "tail_share_of_G": 0.15060240963855423,
+      "n_target": 129,
+      "n_target_tail_deleted": 23
+     },
+     "C6_TH": {
+      "G_edits": 310.0,
+      "tail_deletion": 30.0,
+      "target_rest": 31.0,
+      "outside_target": 249.0,
+      "tail_share_of_G": 0.0967741935483871,
+      "n_target": 114,
+      "n_target_tail_deleted": 6
+     }
+    },
+    "wl3_noisy": {
+     "n_am1_target": 4,
+     "n_am1_c0prime_affected": 4,
+     "n_th_tail_target_C0": 7,
+     "C2_AM1": {
+      "G_edits": 1100.0,
+      "tail_deletion": 7.0,
+      "target_rest": -3.0,
+      "outside_target": 1096.0,
+      "tail_share_of_G": 0.006363636363636364,
+      "n_target": 4,
+      "n_target_tail_deleted": 3
+     },
+     "C2_TH": {
+      "G_edits": 1028.0,
+      "tail_deletion": 0.0,
+      "target_rest": 17.0,
+      "outside_target": 1011.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 7,
+      "n_target_tail_deleted": 0
+     },
+     "C6_AM1": {
+      "G_edits": 1082.0,
+      "tail_deletion": 7.0,
+      "target_rest": 2.0,
+      "outside_target": 1073.0,
+      "tail_share_of_G": 0.006469500924214418,
+      "n_target": 4,
+      "n_target_tail_deleted": 3
+     },
+     "C6_TH": {
+      "G_edits": 1006.0,
+      "tail_deletion": 0.0,
+      "target_rest": 16.0,
+      "outside_target": 990.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 7,
+      "n_target_tail_deleted": 0
+     }
+    },
+    "wl3t_clean": {
+     "n_am1_target": 0,
+     "n_am1_c0prime_affected": 0,
+     "n_th_tail_target_C0": 2,
+     "C2_AM1": {
+      "G_edits": 356.0,
+      "tail_deletion": 0.0,
+      "target_rest": 0.0,
+      "outside_target": 356.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 0,
+      "n_target_tail_deleted": 0
+     },
+     "C2_TH": {
+      "G_edits": 327.0,
+      "tail_deletion": 0.0,
+      "target_rest": 0.0,
+      "outside_target": 327.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 2,
+      "n_target_tail_deleted": 0
+     },
+     "C6_AM1": {
+      "G_edits": 357.0,
+      "tail_deletion": 0.0,
+      "target_rest": 0.0,
+      "outside_target": 357.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 0,
+      "n_target_tail_deleted": 0
+     },
+     "C6_TH": {
+      "G_edits": 337.0,
+      "tail_deletion": 0.0,
+      "target_rest": 0.0,
+      "outside_target": 337.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 2,
+      "n_target_tail_deleted": 0
+     }
+    },
+    "wl3t_noisy": {
+     "n_am1_target": 0,
+     "n_am1_c0prime_affected": 0,
+     "n_th_tail_target_C0": 14,
+     "C2_AM1": {
+      "G_edits": 1424.0,
+      "tail_deletion": 0.0,
+      "target_rest": 0.0,
+      "outside_target": 1424.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 0,
+      "n_target_tail_deleted": 0
+     },
+     "C2_TH": {
+      "G_edits": 1340.0,
+      "tail_deletion": 0.0,
+      "target_rest": 17.0,
+      "outside_target": 1323.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 14,
+      "n_target_tail_deleted": 0
+     },
+     "C6_AM1": {
+      "G_edits": 1269.0,
+      "tail_deletion": 0.0,
+      "target_rest": 0.0,
+      "outside_target": 1269.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 0,
+      "n_target_tail_deleted": 0
+     },
+     "C6_TH": {
+      "G_edits": 1197.0,
+      "tail_deletion": 0.0,
+      "target_rest": 18.0,
+      "outside_target": 1179.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 14,
+      "n_target_tail_deleted": 0
+     }
+    }
+   },
+   "pooled": {
+    "C2_AM1": {
+     "G_edits": 3222.0,
+     "tail_deletion": 74.0,
+     "target_rest": 10.0,
+     "outside_target": 3138.0,
+     "n_target": 133,
+     "n_target_tail_deleted": 29,
+     "tail_share_of_G": 0.022967101179391682
+    },
+    "C6_AM1": {
+     "G_edits": 3040.0,
+     "tail_deletion": 57.0,
+     "target_rest": 25.0,
+     "outside_target": 2958.0,
+     "n_target": 133,
+     "n_target_tail_deleted": 26,
+     "tail_share_of_G": 0.01875
+    },
+    "C2_TH": {
+     "G_edits": 3007.0,
+     "tail_deletion": 44.0,
+     "target_rest": 54.0,
+     "outside_target": 2909.0,
+     "n_target": 137,
+     "n_target_tail_deleted": 9,
+     "tail_share_of_G": 0.014632524110409046
+    },
+    "C6_TH": {
+     "G_edits": 2850.0,
+     "tail_deletion": 30.0,
+     "target_rest": 65.0,
+     "outside_target": 2755.0,
+     "n_target": 137,
+     "n_target_tail_deleted": 6,
+     "tail_share_of_G": 0.010526315789473684
+    }
+   }
+  },
+  "g35fl": {
+   "layers": {
+    "wl3_clean": {
+     "n_am1_target": 129,
+     "n_am1_c0prime_affected": 129,
+     "n_th_tail_target_C0": 114,
+     "C2_AM1": {
+      "G_edits": 35.0,
+      "tail_deletion": 37.0,
+      "target_rest": -24.0,
+      "outside_target": 22.0,
+      "tail_share_of_G": 1.0571428571428572,
+      "n_target": 129,
+      "n_target_tail_deleted": 21
+     },
+     "C2_TH": {
+      "G_edits": 7.0,
+      "tail_deletion": 19.0,
+      "target_rest": -9.0,
+      "outside_target": -3.0,
+      "tail_share_of_G": 2.7142857142857144,
+      "n_target": 114,
+      "n_target_tail_deleted": 4
+     },
+     "C6_AM1": {
+      "G_edits": 25.0,
+      "tail_deletion": 49.0,
+      "target_rest": -43.0,
+      "outside_target": 19.0,
+      "tail_share_of_G": 1.96,
+      "n_target": 129,
+      "n_target_tail_deleted": 23
+     },
+     "C6_TH": {
+      "G_edits": 14.0,
+      "tail_deletion": 29.0,
+      "target_rest": -20.0,
+      "outside_target": 5.0,
+      "tail_share_of_G": 2.0714285714285716,
+      "n_target": 114,
+      "n_target_tail_deleted": 6
+     }
+    },
+    "wl3_noisy": {
+     "n_am1_target": 4,
+     "n_am1_c0prime_affected": 4,
+     "n_th_tail_target_C0": 7,
+     "C2_AM1": {
+      "G_edits": 211.0,
+      "tail_deletion": 7.0,
+      "target_rest": -6.0,
+      "outside_target": 210.0,
+      "tail_share_of_G": 0.03317535545023697,
+      "n_target": 4,
+      "n_target_tail_deleted": 3
+     },
+     "C2_TH": {
+      "G_edits": 187.0,
+      "tail_deletion": 0.0,
+      "target_rest": 4.0,
+      "outside_target": 183.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 7,
+      "n_target_tail_deleted": 0
+     },
+     "C6_AM1": {
+      "G_edits": 186.0,
+      "tail_deletion": 7.0,
+      "target_rest": -6.0,
+      "outside_target": 185.0,
+      "tail_share_of_G": 0.03763440860215054,
+      "n_target": 4,
+      "n_target_tail_deleted": 3
+     },
+     "C6_TH": {
+      "G_edits": 170.0,
+      "tail_deletion": 0.0,
+      "target_rest": 0.0,
+      "outside_target": 170.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 7,
+      "n_target_tail_deleted": 0
+     }
+    },
+    "wl3t_clean": {
+     "n_am1_target": 0,
+     "n_am1_c0prime_affected": 0,
+     "n_th_tail_target_C0": 2,
+     "C2_AM1": {
+      "G_edits": 26.0,
+      "tail_deletion": 0.0,
+      "target_rest": 0.0,
+      "outside_target": 26.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 0,
+      "n_target_tail_deleted": 0
+     },
+     "C2_TH": {
+      "G_edits": -4.0,
+      "tail_deletion": 0.0,
+      "target_rest": -5.0,
+      "outside_target": 1.0,
+      "tail_share_of_G": -0.0,
+      "n_target": 2,
+      "n_target_tail_deleted": 0
+     },
+     "C6_AM1": {
+      "G_edits": 30.0,
+      "tail_deletion": 0.0,
+      "target_rest": 0.0,
+      "outside_target": 30.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 0,
+      "n_target_tail_deleted": 0
+     },
+     "C6_TH": {
+      "G_edits": -4.0,
+      "tail_deletion": 0.0,
+      "target_rest": -4.0,
+      "outside_target": 0.0,
+      "tail_share_of_G": -0.0,
+      "n_target": 2,
+      "n_target_tail_deleted": 0
+     }
+    },
+    "wl3t_noisy": {
+     "n_am1_target": 0,
+     "n_am1_c0prime_affected": 0,
+     "n_th_tail_target_C0": 14,
+     "C2_AM1": {
+      "G_edits": 347.0,
+      "tail_deletion": 0.0,
+      "target_rest": 0.0,
+      "outside_target": 347.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 0,
+      "n_target_tail_deleted": 0
+     },
+     "C2_TH": {
+      "G_edits": 313.0,
+      "tail_deletion": 0.0,
+      "target_rest": 18.0,
+      "outside_target": 295.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 14,
+      "n_target_tail_deleted": 0
+     },
+     "C6_AM1": {
+      "G_edits": 367.0,
+      "tail_deletion": 0.0,
+      "target_rest": 0.0,
+      "outside_target": 367.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 0,
+      "n_target_tail_deleted": 0
+     },
+     "C6_TH": {
+      "G_edits": 352.0,
+      "tail_deletion": 0.0,
+      "target_rest": 15.0,
+      "outside_target": 337.0,
+      "tail_share_of_G": 0.0,
+      "n_target": 14,
+      "n_target_tail_deleted": 0
+     }
+    }
+   },
+   "pooled": {
+    "C2_AM1": {
+     "G_edits": 619.0,
+     "tail_deletion": 44.0,
+     "target_rest": -30.0,
+     "outside_target": 605.0,
+     "n_target": 133,
+     "n_target_tail_deleted": 24,
+     "tail_share_of_G": 0.07108239095315025
+    },
+    "C6_AM1": {
+     "G_edits": 608.0,
+     "tail_deletion": 56.0,
+     "target_rest": -49.0,
+     "outside_target": 601.0,
+     "n_target": 133,
+     "n_target_tail_deleted": 26,
+     "tail_share_of_G": 0.09210526315789473
+    },
+    "C2_TH": {
+     "G_edits": 503.0,
+     "tail_deletion": 19.0,
+     "target_rest": 8.0,
+     "outside_target": 476.0,
+     "n_target": 137,
+     "n_target_tail_deleted": 4,
+     "tail_share_of_G": 0.03777335984095427
+    },
+    "C6_TH": {
+     "G_edits": 532.0,
+     "tail_deletion": 29.0,
+     "target_rest": -9.0,
+     "outside_target": 512.0,
+     "n_target": 137,
+     "n_target_tail_deleted": 6,
+     "tail_share_of_G": 0.05451127819548872
+    }
+   }
+  }
+ },
+ "guard": {
+  "g38f": {
+   "test/C2_llm_all": {
+    "n_items": 3356,
+    "cer_guard": 0.08136928860613071,
+    "cer_noguard": 0.08105428406180286,
+    "noguard_minus_guard": {
+     "delta": -0.0003150045443278526,
+     "ci95": [
+      -0.0005399359790196305,
+      -6.456914768725053e-05
+     ],
+     "n_units": 280
+    },
+    "n_guard_rejected": 5,
+    "n_rejected_in_am1_target": 0,
+    "n_rejected_where_raw_output_deleted_tail": 0
+   },
+   "test/C6_route_ling_jev": {
+    "n_items": 3356,
+    "cer_guard": 0.08230913823019086,
+    "cer_noguard": 0.08192183756093531,
+    "noguard_minus_guard": {
+     "delta": -0.0003873006692555565,
+     "ci95": [
+      -0.0008693709445545324,
+      0.0
+     ],
+     "n_units": 280
+    },
+    "n_guard_rejected": 7,
+    "n_rejected_in_am1_target": 0,
+    "n_rejected_where_raw_output_deleted_tail": 0
+   },
+   "dev/C2_llm_all": {
+    "n_items": 1704,
+    "cer_guard": 0.06569721611417666,
+    "cer_noguard": 0.06630917313197528,
+    "noguard_minus_guard": {
+     "delta": 0.0006119570177986142,
+     "ci95": [
+      -0.0006582851209019433,
+      0.002535799522673031
+     ],
+     "n_units": 149
+    },
+    "n_guard_rejected": 5,
+    "n_rejected_in_am1_target": 0,
+    "n_rejected_where_raw_output_deleted_tail": 0
+   }
+  },
+  "g35fl": {
+   "test/C2_llm_all": {
+    "n_items": 3356,
+    "cer_guard": 0.09481120383376022,
+    "cer_noguard": 0.0956994133685863,
+    "noguard_minus_guard": {
+     "delta": 0.0008882095348260762,
+     "ci95": [
+      -0.0013093303124333021,
+      0.0037988092194177593
+     ],
+     "n_units": 280
+    },
+    "n_guard_rejected": 15,
+    "n_rejected_in_am1_target": 2,
+    "n_rejected_where_raw_output_deleted_tail": 2
+   },
+   "test/C6_route_ling_jev": {
+    "n_items": 3356,
+    "cer_guard": 0.0948680079319177,
+    "cer_noguard": 0.09401078245063207,
+    "noguard_minus_guard": {
+     "delta": -0.0008572254812856317,
+     "ci95": [
+      -0.002476433935133408,
+      0.0006065651760228354
+     ],
+     "n_units": 280
+    },
+    "n_guard_rejected": 10,
+    "n_rejected_in_am1_target": 2,
+    "n_rejected_where_raw_output_deleted_tail": 2
+   },
+   "dev/C2_llm_all": {
+    "n_items": 1704,
+    "cer_guard": 0.07958552877235199,
+    "cer_noguard": 0.08027009086005892,
+    "noguard_minus_guard": {
+     "delta": 0.0006845620877069244,
+     "ci95": [
+      2.078051618802211e-05,
+      0.0015149602322939023
+     ],
+     "n_units": 149
+    },
+    "n_guard_rejected": 6,
+    "n_rejected_in_am1_target": 1,
+    "n_rejected_where_raw_output_deleted_tail": 0
+   }
+  }
+ },
+ "examples": [
+  {
+   "split": "test",
+   "llm": "g35fl",
+   "cond": "C2_llm_all",
+   "layer": "wl3_clean",
+   "id": "zeroth_121_003_0982",
+   "change_rate": 0.35,
+   "c0_tail": " 도움이 되셨다면 구독과 좋아요 부탁드립니다",
+   "rejected_output_tail": "적용해 삼억 원 정도의 배상 액수를 정했지요",
+   "ref_len": 67,
+   "c0_len": 100,
+   "out_len": 65
+  },
+  {
+   "split": "test",
+   "llm": "g35fl",
+   "cond": "C2_llm_all",
+   "layer": "wl3_noisy",
+   "id": "zeroth_118_003_0063",
+   "change_rate": 0.7241379310344828,
+   "c0_tail": " 동료들과 동료들과 동료들과 동료들과 동료들",
+   "rejected_output_tail": "게 늘자 이에 따른 택배 쓰레기들과 대책들이",
+   "ref_len": 66,
+   "c0_len": 203,
+   "out_len": 59
+  },
+  {
+   "split": "test",
+   "llm": "g35fl",
+   "cond": "C6_route_ling_jev",
+   "layer": "wl3_clean",
+   "id": "zeroth_121_003_0982",
+   "change_rate": 0.35,
+   "c0_tail": " 도움이 되셨다면 구독과 좋아요 부탁드립니다",
+   "rejected_output_tail": "적용해 삼억 원 정도의 배상 액수를 정했지요",
+   "ref_len": 67,
+   "c0_len": 100,
+   "out_len": 65
+  },
+  {
+   "split": "test",
+   "llm": "g35fl",
+   "cond": "C6_route_ling_jev",
+   "layer": "wl3_noisy",
+   "id": "zeroth_118_003_0063",
+   "change_rate": 0.7192118226600985,
+   "c0_tail": " 동료들과 동료들과 동료들과 동료들과 동료들",
+   "rejected_output_tail": " 이에 따른 택배 쓰레기들과 대책들이 늘었다",
+   "ref_len": 66,
+   "c0_len": 203,
+   "out_len": 63
+  }
+ ]
+}

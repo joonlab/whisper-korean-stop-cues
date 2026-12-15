@@ -1,0 +1,179 @@
+{
+ "command": ".venv/bin/python scripts/v2/natural_scale.py",
+ "git_commit": "22711316077e290fa9d168c8a2133990bf2af822",
+ "source": "results/v2/phase2/cachefix_ext/tokens.csv (dev+train, 캐시 수정 재측정)",
+ "n_tokens": 868,
+ "n_speakers": 102,
+ "n_by_category": {
+  "lenis": 714,
+  "aspirated": 154
+ },
+ "measures": {
+  "VOT": {
+   "lenis": {
+    "n": 714,
+    "median": 58.05,
+    "q05": 25.825,
+    "q25": 44.525,
+    "q75": 72.125,
+    "q95": 93.4,
+    "sd": 22.083,
+    "mad_sd": 20.46
+   },
+   "aspirated": {
+    "n": 154,
+    "median": 66.7,
+    "q05": 16.91,
+    "q25": 43.525,
+    "q75": 80.675,
+    "q95": 97.555,
+    "sd": 25.881,
+    "mad_sd": 26.613
+   },
+   "median_diff_asp_minus_len": 8.65,
+   "median_diff_ci95": [
+    0.35,
+    12.9
+   ],
+   "pooled_within_sd": 22.8,
+   "pooled_within_sd_ci95": [
+    21.386,
+    24.113
+   ],
+   "ratio_diff_over_within_sd": 0.379
+  },
+  "F0c": {
+   "lenis": {
+    "n": 714,
+    "median": 0.241,
+    "q05": -2.043,
+    "q25": -0.636,
+    "q75": 1.117,
+    "q95": 2.44,
+    "sd": 1.35,
+    "mad_sd": 1.301
+   },
+   "aspirated": {
+    "n": 154,
+    "median": 4.609,
+    "q05": -4.77,
+    "q25": 3.428,
+    "q75": 5.682,
+    "q95": 6.781,
+    "sd": 3.284,
+    "mad_sd": 1.659
+   },
+   "median_diff_asp_minus_len": 4.368,
+   "median_diff_ci95": [
+    4.044,
+    4.891
+   ],
+   "pooled_within_sd": 1.846,
+   "pooled_within_sd_ci95": [
+    1.623,
+    2.041
+   ],
+   "ratio_diff_over_within_sd": 2.367
+  },
+  "F0tok": {
+   "lenis": {
+    "n": 701,
+    "median": 0.0,
+    "q05": -0.873,
+    "q25": -0.159,
+    "q75": 0.203,
+    "q95": 0.906,
+    "sd": 0.588,
+    "mad_sd": 0.263
+   },
+   "aspirated": {
+    "n": 154,
+    "median": 0.012,
+    "q05": -0.604,
+    "q25": -0.064,
+    "q75": 0.137,
+    "q95": 0.89,
+    "sd": 2.868,
+    "mad_sd": 0.166
+   },
+   "median_diff_asp_minus_len": 0.012,
+   "median_diff_ci95": [
+    -0.001,
+    0.037
+   ],
+   "pooled_within_sd": 1.326,
+   "pooled_within_sd_ci95": [
+    0.971,
+    1.639
+   ],
+   "ratio_diff_over_within_sd": 0.009
+  }
+ },
+ "grid_rule": "VOT 7단계 = 평 q05 ~ 격 q95 7등분(5 ms 반올림) · F0 ±G, ±G/2, 0, G = ceil_0.5(격−평 중앙값 차 + 범주 안 합동 SD) (F0c 기준)",
+ "grid": {
+  "vot_ms": [
+   25,
+   40,
+   50,
+   60,
+   75,
+   85,
+   100
+  ],
+  "f0_shift_st": [
+   -6.5,
+   -3.25,
+   0.0,
+   3.25,
+   6.5
+  ],
+  "G": 6.5
+ },
+ "old_grid": {
+  "vot_ms": [
+   10,
+   25,
+   40,
+   55,
+   70,
+   85,
+   100
+  ],
+  "f0_shift_st": [
+   -3,
+   -1.5,
+   0,
+   1.5,
+   3
+  ]
+ },
+ "old_grid_covers": {
+  "vot": true,
+  "f0": false,
+  "note": "F0: 평음 항목을 +3 반음 옮겨 격음 중앙값 위치에 닿는가(격−평 중앙값 차 ≤ 3) / VOT: 10~100 ms 가 평 q05~격 q95 를 덮는가"
+ },
+ "scale_units": {
+  "VOT_ms_per_unit": 22.8,
+  "F0_st_per_unit": 1.846,
+  "name": "범주 안 자연 SD 1단위(dev+train 휴지 뒤 어두 평·격, 합동 SD)",
+  "rejected_alternative": {
+   "name": "격−평 중앙값 차 1단위",
+   "VOT_ms": 8.65,
+   "VOT_ci95": [
+    0.35,
+    12.9
+   ],
+   "F0_st": 4.368
+  }
+ },
+ "ideal_observer_w_f0": {
+  "value": 0.862,
+  "d_prime_VOT": 0.379,
+  "d_prime_F0c": 2.367,
+  "rule": "d′ = 격−평 중앙값 차 / 범주 안 합동 SD. 등분산 정규 가정의 선형 판별에서 자연 SD 단위 가중치 ∝ d′"
+ },
+ "f0_level_vs_contour": {
+  "F0tok_median_diff": 0.012,
+  "note": "토큰 안 (시작부 − 모음 중간) 반음 차의 범주 차가 0 에 가깝다 → 범주 차는 모음 전체의 높이 차. 조작은 모음 전체를 고르게 옮긴다"
+ }
+}

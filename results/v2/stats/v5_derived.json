@@ -1,0 +1,233 @@
+{
+ "command": ".venv/bin/python scripts/v2/v5_derived.py",
+ "git_commit": "8371a84d12b86f96edf12a39f76b155fa019bdc0",
+ "analysis_status": "reexpression",
+ "created_by": "scripts/v2/v5_derived.py",
+ "note": "건휘 v5 원고의 새 숫자 중 합·평균·집계인 값. 원자료 읽기만, 새 추정 없음. 방향 집계(dir_*)는 개정 중 사후 계산.",
+ "inputs_sha256": {
+  "results/v2/phase1/summary.json": "5fde54baf4cd49a55017bf1746e48f180cb8ddcb057305833f531bca75b6dfd2",
+  "results/v2/phase1/confusions.csv": "7627182986d3463c279670ecc8c91c9c1d3a1244e5acccf60140986a350d296a",
+  "results/v2/overlap/train_pool_ids.txt": "faf582e2e77ff3eb8b026a9a98d1834772d98a56cee944c1d453942550ef694a",
+  "results/v2/phase5_pilot/subsets.json": "a3d813e09b1cf3ba2345ab845879658eb6f8aeb431c186c7328d870e60f75939",
+  "results/v2/overlap/sentence_overlap.json": "2edc58732ddac55fcc7f4fd2d5dab17ba14278e87d7c59b3349b598d88ce848f",
+  "results/v2/finetune/runs/std__10h__s0/metrics.json": "f37d7fa2ae18767eed67a08707168454f858c1a3bc6e0fa4228d182b44312861",
+  "results/v2/finetune/runs/std__10h__s1/metrics.json": "b86290d83b7a63d2376bc1753a3745c014f9b26eb053af9b85b7c11664156155",
+  "results/v2/finetune/runs/std__10h__s2/metrics.json": "482054b517d46c7310315b9592c57ee22845bd473631b502a20c5021efb40c73"
+ },
+ "pool_sents": {
+  "value": 2372,
+  "op": "sentence_overlap.summarize(load_train() rows whose id is in results/v2/overlap/train_pool_ids.txt) -> n_unique_sentences",
+  "orig_source": "data/raw/kresnik__zeroth_korean/data/train-*.parquet + results/v2/overlap/train_pool_ids.txt"
+ },
+ "pool_readings": {
+  "value": 5.537942664418212,
+  "op": "n_utt / n_unique_sentences (summarize() rounds the same ratio to 2 decimals: 5.54)",
+  "orig_source": "same as pool_sents"
+ },
+ "rq1_asp_n": {
+  "value": 57,
+  "op": "sum of num over 4 test layers",
+  "orig_source": "results/v2/phase1/summary.json",
+  "orig_keys": [
+   "by_layer.wl3|clean|test.all.rate|spelling|aspirated|all",
+   "by_layer.wl3|noisy|test.all.rate|spelling|aspirated|all",
+   "by_layer.wl3t|clean|test.all.rate|spelling|aspirated|all",
+   "by_layer.wl3t|noisy|test.all.rate|spelling|aspirated|all"
+  ]
+ },
+ "rq1_asp_opp": {
+  "value": 8656,
+  "op": "sum of den over 4 test layers",
+  "orig_source": "results/v2/phase1/summary.json",
+  "orig_keys": [
+   "by_layer.wl3|clean|test.all.rate|spelling|aspirated|all",
+   "by_layer.wl3|noisy|test.all.rate|spelling|aspirated|all",
+   "by_layer.wl3t|clean|test.all.rate|spelling|aspirated|all",
+   "by_layer.wl3t|noisy|test.all.rate|spelling|aspirated|all"
+  ]
+ },
+ "rq1_asp_rate": {
+  "value": 0.006585027726432532,
+  "op": "pooled num / pooled den",
+  "orig_source": "results/v2/phase1/summary.json",
+  "orig_keys": [
+   "by_layer.wl3|clean|test.all.rate|spelling|aspirated|all",
+   "by_layer.wl3|noisy|test.all.rate|spelling|aspirated|all",
+   "by_layer.wl3t|clean|test.all.rate|spelling|aspirated|all",
+   "by_layer.wl3t|noisy|test.all.rate|spelling|aspirated|all"
+  ]
+ },
+ "rq1_len_n": {
+  "value": 48,
+  "op": "sum of num over 4 test layers",
+  "orig_source": "results/v2/phase1/summary.json",
+  "orig_keys": [
+   "by_layer.wl3|clean|test.all.rate|spelling|lenis|all",
+   "by_layer.wl3|noisy|test.all.rate|spelling|lenis|all",
+   "by_layer.wl3t|clean|test.all.rate|spelling|lenis|all",
+   "by_layer.wl3t|noisy|test.all.rate|spelling|lenis|all"
+  ]
+ },
+ "rq1_len_opp": {
+  "value": 62944,
+  "op": "sum of den over 4 test layers",
+  "orig_source": "results/v2/phase1/summary.json",
+  "orig_keys": [
+   "by_layer.wl3|clean|test.all.rate|spelling|lenis|all",
+   "by_layer.wl3|noisy|test.all.rate|spelling|lenis|all",
+   "by_layer.wl3t|clean|test.all.rate|spelling|lenis|all",
+   "by_layer.wl3t|noisy|test.all.rate|spelling|lenis|all"
+  ]
+ },
+ "rq1_len_rate": {
+  "value": 0.000762582613116421,
+  "op": "pooled num / pooled den",
+  "orig_source": "results/v2/phase1/summary.json",
+  "orig_keys": [
+   "by_layer.wl3|clean|test.all.rate|spelling|lenis|all",
+   "by_layer.wl3|noisy|test.all.rate|spelling|lenis|all",
+   "by_layer.wl3t|clean|test.all.rate|spelling|lenis|all",
+   "by_layer.wl3t|noisy|test.all.rate|spelling|lenis|all"
+  ]
+ },
+ "rq1_for_n": {
+  "value": 52,
+  "op": "sum of num over 4 test layers",
+  "orig_source": "results/v2/phase1/summary.json",
+  "orig_keys": [
+   "by_layer.wl3|clean|test.all.rate|spelling|fortis|all",
+   "by_layer.wl3|noisy|test.all.rate|spelling|fortis|all",
+   "by_layer.wl3t|clean|test.all.rate|spelling|fortis|all",
+   "by_layer.wl3t|noisy|test.all.rate|spelling|fortis|all"
+  ]
+ },
+ "rq1_for_opp": {
+  "value": 2400,
+  "op": "sum of den over 4 test layers",
+  "orig_source": "results/v2/phase1/summary.json",
+  "orig_keys": [
+   "by_layer.wl3|clean|test.all.rate|spelling|fortis|all",
+   "by_layer.wl3|noisy|test.all.rate|spelling|fortis|all",
+   "by_layer.wl3t|clean|test.all.rate|spelling|fortis|all",
+   "by_layer.wl3t|noisy|test.all.rate|spelling|fortis|all"
+  ]
+ },
+ "rq1_for_rate": {
+  "value": 0.021666666666666667,
+  "op": "pooled num / pooled den",
+  "orig_source": "results/v2/phase1/summary.json",
+  "orig_keys": [
+   "by_layer.wl3|clean|test.all.rate|spelling|fortis|all",
+   "by_layer.wl3|noisy|test.all.rate|spelling|fortis|all",
+   "by_layer.wl3t|clean|test.all.rate|spelling|fortis|all",
+   "by_layer.wl3t|noisy|test.all.rate|spelling|fortis|all"
+  ]
+ },
+ "rq1_forsurf_n": {
+  "value": 45,
+  "op": "sum of num over 4 test layers",
+  "orig_source": "results/v2/phase1/summary.json",
+  "orig_keys": [
+   "by_layer.wl3|clean|test.all.rate|surface|fortis|all",
+   "by_layer.wl3|noisy|test.all.rate|surface|fortis|all",
+   "by_layer.wl3t|clean|test.all.rate|surface|fortis|all",
+   "by_layer.wl3t|noisy|test.all.rate|surface|fortis|all"
+  ]
+ },
+ "rq1_forsurf_opp": {
+  "value": 10956,
+  "op": "sum of den over 4 test layers",
+  "orig_source": "results/v2/phase1/summary.json",
+  "orig_keys": [
+   "by_layer.wl3|clean|test.all.rate|surface|fortis|all",
+   "by_layer.wl3|noisy|test.all.rate|surface|fortis|all",
+   "by_layer.wl3t|clean|test.all.rate|surface|fortis|all",
+   "by_layer.wl3t|noisy|test.all.rate|surface|fortis|all"
+  ]
+ },
+ "rq1_forsurf_rate": {
+  "value": 0.004107338444687842,
+  "op": "pooled num / pooled den",
+  "orig_source": "results/v2/phase1/summary.json",
+  "orig_keys": [
+   "by_layer.wl3|clean|test.all.rate|surface|fortis|all",
+   "by_layer.wl3|noisy|test.all.rate|surface|fortis|all",
+   "by_layer.wl3t|clean|test.all.rate|surface|fortis|all",
+   "by_layer.wl3t|noisy|test.all.rate|surface|fortis|all"
+  ]
+ },
+ "rq1_for_surf_ratio": {
+  "value": 4.565,
+  "op": "surface fortis opportunities / spelled fortis opportunities (4 test layers pooled)",
+  "orig_source": "results/v2/phase1/summary.json"
+ },
+ "rq1_initial_n": {
+  "value": 64,
+  "op": "sum over 3 categories x 4 test layers of rate|spelling|<cat>|initial num",
+  "orig_source": "results/v2/phase1/summary.json"
+ },
+ "rq1_initial_opp": {
+  "value": 29804,
+  "op": "same, den",
+  "orig_source": "results/v2/phase1/summary.json"
+ },
+ "rq1_initial_rate": {
+  "value": 0.0021473627700979736,
+  "op": "pooled num / pooled den",
+  "orig_source": "results/v2/phase1/summary.json"
+ },
+ "rq1_medial_n": {
+  "value": 93,
+  "op": "sum over 3 categories x 4 test layers of rate|spelling|<cat>|medial num",
+  "orig_source": "results/v2/phase1/summary.json"
+ },
+ "rq1_medial_opp": {
+  "value": 44196,
+  "op": "same, den",
+  "orig_source": "results/v2/phase1/summary.json"
+ },
+ "rq1_medial_rate": {
+  "value": 0.0021042628292153136,
+  "op": "pooled num / pooled den",
+  "orig_source": "results/v2/phase1/summary.json"
+ },
+ "rq1_pos_rate_each": {
+  "value": 0.0021473627700979736,
+  "op": "word-initial pooled rate; word-medial rate rounds to the same 2 decimals in % (asserted): 0.2147% vs 0.2104%",
+  "orig_source": "results/v2/phase1/summary.json"
+ },
+ "rq1_asp_gt_len_every_layer": {
+  "value": true,
+  "op": "per test layer: aspirated spelling rate > lenis spelling rate",
+  "orig_source": "results/v2/phase1/summary.json"
+ },
+ "dir_total": {
+  "value": 157,
+  "op": "count of test rows with error_class in {series_onset, series_onset+coda} (157)",
+  "orig_source": "results/v2/phase1/confusions.csv"
+ },
+ "dir_to_lenis": {
+  "value": 101,
+  "op": "hyp_category == lenis among test rows with error_class in {series_onset, series_onset+coda} (157)",
+  "orig_source": "results/v2/phase1/confusions.csv"
+ },
+ "dir_asp_to_lenis": {
+  "value": 54,
+  "op": "ref_category == aspirated and hyp_category == lenis among test rows with error_class in {series_onset, series_onset+coda} (157)",
+  "orig_source": "results/v2/phase1/confusions.csv"
+ },
+ "dir_for_to_lenis": {
+  "value": 47,
+  "op": "ref_category == fortis and hyp_category == lenis among test rows with error_class in {series_onset, series_onset+coda} (157)",
+  "orig_source": "results/v2/phase1/confusions.csv"
+ },
+ "ft_std_cer_mean": {
+  "value": 0.17201657991131677,
+  "op": "mean of cer over 3 seeds",
+  "orig_source": [
+   "results/v2/finetune/runs/std__10h__s0/metrics.json",
+   "results/v2/finetune/runs/std__10h__s1/metrics.json",
+   "results/v2/finetune/runs/std__10h__s2/metrics.json"
+  ]
+ }
+}

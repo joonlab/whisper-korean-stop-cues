@@ -1,0 +1,118 @@
+% Compile with XeLaTeX. Style: acl-org/acl-style-files. Numbers are defined in numbers_v2.tex.
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+\usepackage{microtype}
+\usepackage[english]{babel}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+% Hangul and IPA fonts: the first available font in each list is used.
+% arXiv (TeX Live, file-name lookup) -> macOS system font -> Linux system font.
+\IfFontExistsTF{UnBatang.ttf}{\newfontfamily\krfont{UnBatang.ttf}}{%
+  \IfFontExistsTF{AppleMyungjo}{\newfontfamily\krfont{AppleMyungjo}}{%
+    \newfontfamily\krfont{Noto Serif CJK KR}}}
+\IfFontExistsTF{CharisSIL-Regular.ttf}{\newfontfamily\ipafont{CharisSIL-Regular.ttf}}{%
+  \IfFontExistsTF{Times New Roman}{\newfontfamily\ipafont{Times New Roman}}{%
+    \newfontfamily\ipafont{Inter}}}
+\newcommand{\kr}[1]{{\krfont #1}}
+\newcommand{\ipa}[1]{{\ipafont #1}}
+\newcommand{\rom}[1]{\textit{#1}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage{placeins}
+\newenvironment{promptquote}{\begin{quote}\small\raggedright}{\end{quote}}
+\raggedbottom
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\raggedright}
+
+% Public repository with code, stimulus lists, and analysis plans.
+% Set the URL before submission, e.g. \def\CodeURL{https://github.com/...}.
+% While it is empty, the availability sentence in the Introduction is not printed.
+\def\CodeURL{}
+
+\input{numbers_v2}
+
+\title{Is Explicit Phonetic Knowledge Worth It for Whisper? Cue Weighting and Knowledge Injection for the Korean Lenis--Aspirated--Fortis Contrast}
+
+\author{Joon Park \\
+  \And
+  Geonhwi Hwang\thanks{Correspondence: \texttt{theprex2@eis.hokudai.ac.jp}} \\
+  Department of Applied Physics \\
+  Graduate School of Engineering \\
+  Hokkaido University \\
+  Sapporo 060-8628, Japan} % num-ok: postal code
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Large speech recognizers are trained without explicit phonetic knowledge.
+We test whether such knowledge adds to what Whisper has learned from data, using the Korean lenis--aspirated--fortis contrast in read speech.
+In Seoul Korean, the lenis--aspirated distinction is shifting from voice onset time (VOT), the cue that separates stop categories in many languages, to the fundamental frequency (F0) of the following vowel.
+Confusions within this series made up at most \RqOneShareWlThreeTurboNoisy\% of Whisper's character errors, so correcting all of them would lower the character error rate by at most \RqOneCeilingWlThreeTurboNoisy{} percentage points.
+A large language model that corrects the transcript without the audio fixed about half of them.
+In a forced-choice task on resynthesized speech, three pretrained Whisper models gave F0 more weight than VOT, the order reported for Seoul listeners.
+Supplying the category as an auxiliary task or F0 as an input in fine-tuning whisper-small on 10 hours of speech did not detectably lower the targeted error rates; in three training runs per condition, the decision intervals excluded relative reductions above \RqFourKTwoCHi\%, and thus the 20\% reduction set in advance as the smallest effect of interest.
+Forced-choice scoring needs no training and no listeners; applied to any recognizer that assigns probabilities to transcripts, it measures how much weight the recognizer gives a cue before the cue is supplied as knowledge.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+In speech recognition, statistical and then deep-learning methods, which use more computation and less human knowledge of phonemes and the vocal tract, have outperformed methods built on such knowledge \citep{sutton2019bitter}.
+Whisper maps a log-Mel spectrogram to text without a pronunciation lexicon or phonetic units, and the original Whisper models were trained on 680,000 hours of weakly supervised transcripts \citep{radford2023robust}. % num-ok: cited value, Radford et al. 2023 training hours (results/v2/stats/final_derived.json cited)
+Whether explicit phonetic knowledge adds anything to such a model is an open question.
+If the model already uses what phoneticians know, the knowledge has little to add; if it does not, the knowledge may help on rare or ambiguous input.
+
+The Korean laryngeal contrast is a test case for this question.
+Korean contrasts lenis, aspirated, and fortis stops \citep{cho2002acoustic}, for example \kr{달} \ipa{/tal/} \rom{tal} `moon', \kr{탈} \ipa{/tʰal/} \rom{thal} `mask', and \kr{딸} \ipa{/t͈al/} \rom{ttal} `daughter' (Hangul, IPA, Yale romanization, gloss).
+VOT separates stop categories in many languages, English among them \citep{lisker1964cross}; in Seoul Korean, the primary cue to the lenis--aspirated distinction in phrase-initial position is shifting from VOT to F0 \citep{silva2006acoustic,bang2018emergence}.
+Seoul listeners rely primarily on F0 for lenis responses, and listeners of Kyungsang Korean, a dialect with lexical pitch, give F0 less weight \citep{lee2013speakers}.
+Korean speech recognition makes up \WhisperKoHours{} of the 680,000 training hours (\WhisperKoSharePct\%), and English speech recognition about two thirds \citep{radford2023robust}. % num-ok: cited value, Radford et al. 2023 training hours (results/v2/stats/final_derived.json cited)
+Hangul spelling marks the three categories with different letters, and Whisper's input has no separate F0 channel, so a recognizer that writes these letters correctly must recover the contrast from acoustic cues or from context.
+Whether Whisper weights F0 above VOT therefore shows whether it has learned from data the cue weighting that phonetics would supply as knowledge.
+
+Earlier categorization experiments on neural recognizers presented a single continuum between two categories and read the transcription or the output probabilities as the response \citep{deheerkloots2024human,jang2026testing}.
+We vary VOT and F0 together and score both spellings, which gives the relative weight of the two cues.
+
+In this paper, we answer four research questions (RQs):
+\begin{itemize}
+\item[RQ1] How many of Whisper's Korean errors are confusions within the lenis--aspirated--fortis series, and where are they?
+\item[RQ2] How many of these confusions does a text-only large language model (LLM) corrector fix?
+\item[RQ3] How much weight do pretrained Whisper models give to VOT and to F0 when choosing between a lenis and an aspirated onset?
+\item[RQ4] Does a stop-category auxiliary task or an F0 input during fine-tuning lower targeted error rates, and at what cost?
+\end{itemize}
+
+We find the following.
+Series confusions made up \RqOneShareWlThreeClean--\RqOneShareWlThreeTurboNoisy\% of character errors in four engine and noise conditions, which bounds the gain from fixing them at \RqOneCeilingWlThreeTurboNoisy{} percentage points of CER (\cref{sec:rq1}).
+A text-only corrector fixed \RqTwoSerFixedFullStrong{} of \RqTwoSerTotal{} confusions; in post hoc counts, it introduced \RqTwoSerNewFullStrong{} and fixed a larger share of the confusions that produced a non-word than of those that produced a real word, which only the sentence context can expose (\cref{sec:rq2}).
+In confirmatory tests, all three pretrained Whisper models gave F0 more weight than VOT, with F0 weights of \WfZeroSmall, \WfZeroLarge, and \WfZeroTurbo{} (\cref{sec:rq3}).
+Neither form of explicit knowledge detectably lowered the targeted error rates; in three training runs per condition, all decision intervals excluded relative reductions above \RqFourKTwoCHi\%, and thus the 20\% reduction set in advance as the smallest effect of interest (\cref{sec:rq4}).
+The forced-choice method of \cref{sec:rq3} requires no training and no listeners, and it can be applied to any recognizer that assigns probabilities to transcripts.
+\ifx\CodeURL\empty\else
+Code, stimulus lists, and analysis plans are available at \expandafter\url\expandafter{\CodeURL}.
+\fi
+
+\input{sec/02_background}
+\input{sec/03_data}
+\input{sec/04_rq1}
+\input{sec/05_rq2}
+\input{sec/06_rq3}
+\input{sec/07_rq4}
+\input{sec/08_discussion}
+
+\FloatBarrier
+
+\section*{Acknowledgments}
+This work was supported by JST SPRING, Grant Number JPMJSP2119.
+We used AI assistants (Claude, Anthropic) for code development, analysis, and manuscript preparation; the authors take full responsibility for the content.
+
+\bibliography{refs}
+
+\input{sec/A_appendix}
+
+\end{document}

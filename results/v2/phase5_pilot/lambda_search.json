@@ -1,0 +1,583 @@
+{
+ "rule": "§4 λ: aux 1h 시드 0, dev CER 최저, 동점 0.05 pp 면 작은 λ. 체크포인트는 최대 250·인내 2·간격 50 의 dev 손실 최저",
+ "fixed": {
+  "lr": "3e-06",
+  "max_steps": 250,
+  "patience": 2,
+  "interval": 50,
+  "micro_batch": "4x4"
+ },
+ "std_reference": {
+  "lr": "3e-06",
+  "chosen_step": 100,
+  "cer_all": 9.2727,
+  "cer_zeroth": 8.7475,
+  "cer_fleurs": 9.6824
+ },
+ "runs": {
+  "0.1": {
+   "status": "ok",
+   "chosen_step": 50,
+   "stop_step": 150,
+   "determined": true,
+   "dev_loss": 0.43485,
+   "cer_all": 9.364,
+   "cer_zeroth": 9.5617,
+   "cer_fleurs": 9.2097,
+   "aux_learning": {
+    "step0": {
+     "ce": 1.61444,
+     "prior_entropy_ce": 0.49177,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.1511,
+      "aspirated": 0.2487,
+      "fortis": 0.3763,
+      "none": 0.2183
+     },
+     "acc": 0.2125,
+     "majority_acc": 0.8602,
+     "n_frames": 26214,
+     "class_frames": [
+      2813,
+      760,
+      93,
+      22548
+     ]
+    },
+    "at_chosen": {
+     "ce": 1.07676,
+     "prior_entropy_ce": 0.49177,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.1465,
+      "aspirated": 0.1645,
+      "fortis": 0.1075,
+      "none": 0.636
+     },
+     "acc": 0.5679,
+     "majority_acc": 0.8602,
+     "n_frames": 26214,
+     "class_frames": [
+      2813,
+      760,
+      93,
+      22548
+     ]
+    },
+    "last": {
+     "ce": 0.28423,
+     "prior_entropy_ce": 0.49177,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.4948,
+      "aspirated": 0.0895,
+      "fortis": 0.0,
+      "none": 0.9852
+     },
+     "acc": 0.9031,
+     "majority_acc": 0.8602,
+     "n_frames": 26214,
+     "class_frames": [
+      2813,
+      760,
+      93,
+      22548
+     ]
+    },
+    "train_aux_loss_by_interval": [
+     [
+      50,
+      1.42699
+     ],
+     [
+      100,
+      0.77551
+     ],
+     [
+      150,
+      0.50953
+     ],
+     [
+      200,
+      0.40377
+     ],
+     [
+      250,
+      0.32503
+     ]
+    ],
+    "ce_drop_step0_to_last": 1.33021,
+    "below_prior_entropy": true,
+    "note": "ce 가 prior_entropy_ce(범주 비율만 맞히는 예측의 CE)보다 낮아야 «음향에서 범주를 배웠다»고 말할 수 있다"
+   },
+   "curve": [
+    {
+     "step": 50,
+     "dev_loss": 0.43485,
+     "cer": 9.364,
+     "aux_ce": 1.07676,
+     "recall": {
+      "lenis": 0.1465,
+      "aspirated": 0.1645,
+      "fortis": 0.1075,
+      "none": 0.636
+     },
+     "acc": 0.5679
+    },
+    {
+     "step": 100,
+     "dev_loss": 0.437292,
+     "cer": 9.4843,
+     "aux_ce": 0.57896,
+     "recall": {
+      "lenis": 0.0821,
+      "aspirated": 0.0263,
+      "fortis": 0.0,
+      "none": 0.9585
+     },
+     "acc": 0.834
+    },
+    {
+     "step": 150,
+     "dev_loss": 0.463156,
+     "cer": 9.3557,
+     "aux_ce": 0.441,
+     "recall": {
+      "lenis": 0.1319,
+      "aspirated": 0.0105,
+      "fortis": 0.0,
+      "none": 0.9834
+     },
+     "acc": 0.8603
+    },
+    {
+     "step": 200,
+     "dev_loss": 0.488469,
+     "cer": 9.5922,
+     "aux_ce": 0.35408,
+     "recall": {
+      "lenis": 0.3093,
+      "aspirated": 0.0237,
+      "fortis": 0.0,
+      "none": 0.9854
+     },
+     "acc": 0.8815
+    },
+    {
+     "step": 250,
+     "dev_loss": 0.513537,
+     "cer": 9.6751,
+     "aux_ce": 0.28423,
+     "recall": {
+      "lenis": 0.4948,
+      "aspirated": 0.0895,
+      "fortis": 0.0,
+      "none": 0.9852
+     },
+     "acc": 0.9031
+    }
+   ],
+   "timing": {
+    "guard_rc": 0,
+    "elapsed_h": 1.122,
+    "wired_base_gb": 11.22,
+    "wired_peak_gb": 24.32,
+    "sec_per_step_mean": 11.573
+   }
+  },
+  "0.3": {
+   "status": "ok",
+   "chosen_step": 50,
+   "stop_step": 150,
+   "determined": true,
+   "dev_loss": 0.437304,
+   "cer_all": 9.4345,
+   "cer_zeroth": 9.7037,
+   "cer_fleurs": 9.2245,
+   "aux_learning": {
+    "step0": {
+     "ce": 1.61444,
+     "prior_entropy_ce": 0.49177,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.1511,
+      "aspirated": 0.2487,
+      "fortis": 0.3763,
+      "none": 0.2183
+     },
+     "acc": 0.2125,
+     "majority_acc": 0.8602,
+     "n_frames": 26214,
+     "class_frames": [
+      2813,
+      760,
+      93,
+      22548
+     ]
+    },
+    "at_chosen": {
+     "ce": 0.80621,
+     "prior_entropy_ce": 0.49177,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.117,
+      "aspirated": 0.0882,
+      "fortis": 0.0108,
+      "none": 0.8477
+     },
+     "acc": 0.7443,
+     "majority_acc": 0.8602,
+     "n_frames": 26214,
+     "class_frames": [
+      2813,
+      760,
+      93,
+      22548
+     ]
+    },
+    "last": {
+     "ce": 0.16877,
+     "prior_entropy_ce": 0.49177,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.7501,
+      "aspirated": 0.6105,
+      "fortis": 0.0,
+      "none": 0.9862
+     },
+     "acc": 0.9464,
+     "majority_acc": 0.8602,
+     "n_frames": 26214,
+     "class_frames": [
+      2813,
+      760,
+      93,
+      22548
+     ]
+    },
+    "train_aux_loss_by_interval": [
+     [
+      50,
+      1.30891
+     ],
+     [
+      100,
+      0.56126
+     ],
+     [
+      150,
+      0.36985
+     ],
+     [
+      200,
+      0.27466
+     ],
+     [
+      250,
+      0.20599
+     ]
+    ],
+    "ce_drop_step0_to_last": 1.44567,
+    "below_prior_entropy": true,
+    "note": "ce 가 prior_entropy_ce(범주 비율만 맞히는 예측의 CE)보다 낮아야 «음향에서 범주를 배웠다»고 말할 수 있다"
+   },
+   "curve": [
+    {
+     "step": 50,
+     "dev_loss": 0.437304,
+     "cer": 9.4345,
+     "aux_ce": 0.80621,
+     "recall": {
+      "lenis": 0.117,
+      "aspirated": 0.0882,
+      "fortis": 0.0108,
+      "none": 0.8477
+     },
+     "acc": 0.7443
+    },
+    {
+     "step": 100,
+     "dev_loss": 0.442406,
+     "cer": 9.4013,
+     "aux_ce": 0.42374,
+     "recall": {
+      "lenis": 0.1358,
+      "aspirated": 0.0092,
+      "fortis": 0.0,
+      "none": 0.9865
+     },
+     "acc": 0.8634
+    },
+    {
+     "step": 150,
+     "dev_loss": 0.471433,
+     "cer": 9.5216,
+     "aux_ce": 0.30813,
+     "recall": {
+      "lenis": 0.4124,
+      "aspirated": 0.0434,
+      "fortis": 0.0,
+      "none": 0.9863
+     },
+     "acc": 0.8938
+    },
+    {
+     "step": 200,
+     "dev_loss": 0.502318,
+     "cer": 9.6254,
+     "aux_ce": 0.22791,
+     "recall": {
+      "lenis": 0.6271,
+      "aspirated": 0.2934,
+      "fortis": 0.0,
+      "none": 0.986
+     },
+     "acc": 0.9239
+    },
+    {
+     "step": 250,
+     "dev_loss": 0.52918,
+     "cer": 10.0983,
+     "aux_ce": 0.16877,
+     "recall": {
+      "lenis": 0.7501,
+      "aspirated": 0.6105,
+      "fortis": 0.0,
+      "none": 0.9862
+     },
+     "acc": 0.9464
+    }
+   ],
+   "timing": {
+    "guard_rc": 0,
+    "elapsed_h": 1.104,
+    "wired_base_gb": 10.83,
+    "wired_peak_gb": 24.42,
+    "sec_per_step_mean": 11.457
+   }
+  },
+  "1.0": {
+   "status": "ok",
+   "chosen_step": 50,
+   "stop_step": 150,
+   "determined": true,
+   "dev_loss": 0.442741,
+   "cer_all": 9.4553,
+   "cer_zeroth": 9.751,
+   "cer_fleurs": 9.2245,
+   "aux_learning": {
+    "step0": {
+     "ce": 1.61444,
+     "prior_entropy_ce": 0.49177,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.1511,
+      "aspirated": 0.2487,
+      "fortis": 0.3763,
+      "none": 0.2183
+     },
+     "acc": 0.2125,
+     "majority_acc": 0.8602,
+     "n_frames": 26214,
+     "class_frames": [
+      2813,
+      760,
+      93,
+      22548
+     ]
+    },
+    "at_chosen": {
+     "ce": 0.63316,
+     "prior_entropy_ce": 0.49177,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.0938,
+      "aspirated": 0.0395,
+      "fortis": 0.0,
+      "none": 0.9406
+     },
+     "acc": 0.8203,
+     "majority_acc": 0.8602,
+     "n_frames": 26214,
+     "class_frames": [
+      2813,
+      760,
+      93,
+      22548
+     ]
+    },
+    "last": {
+     "ce": 0.10984,
+     "prior_entropy_ce": 0.49177,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.8429,
+      "aspirated": 0.8289,
+      "fortis": 0.0215,
+      "none": 0.9848
+     },
+     "acc": 0.9617,
+     "majority_acc": 0.8602,
+     "n_frames": 26214,
+     "class_frames": [
+      2813,
+      760,
+      93,
+      22548
+     ]
+    },
+    "train_aux_loss_by_interval": [
+     [
+      50,
+      1.2231
+     ],
+     [
+      100,
+      0.42365
+     ],
+     [
+      150,
+      0.24233
+     ],
+     [
+      200,
+      0.1663
+     ],
+     [
+      250,
+      0.13219
+     ]
+    ],
+    "ce_drop_step0_to_last": 1.5046,
+    "below_prior_entropy": true,
+    "note": "ce 가 prior_entropy_ce(범주 비율만 맞히는 예측의 CE)보다 낮아야 «음향에서 범주를 배웠다»고 말할 수 있다"
+   },
+   "curve": [
+    {
+     "step": 50,
+     "dev_loss": 0.442741,
+     "cer": 9.4553,
+     "aux_ce": 0.63316,
+     "recall": {
+      "lenis": 0.0938,
+      "aspirated": 0.0395,
+      "fortis": 0.0,
+      "none": 0.9406
+     },
+     "acc": 0.8203
+    },
+    {
+     "step": 100,
+     "dev_loss": 0.455821,
+     "cer": 9.8452,
+     "aux_ce": 0.2957,
+     "recall": {
+      "lenis": 0.4515,
+      "aspirated": 0.0553,
+      "fortis": 0.0,
+      "none": 0.9863
+     },
+     "acc": 0.8984
+    },
+    {
+     "step": 150,
+     "dev_loss": 0.492169,
+     "cer": 10.0817,
+     "aux_ce": 0.18307,
+     "recall": {
+      "lenis": 0.7213,
+      "aspirated": 0.5605,
+      "fortis": 0.0,
+      "none": 0.9848
+     },
+     "acc": 0.9408
+    },
+    {
+     "step": 200,
+     "dev_loss": 0.525458,
+     "cer": 10.2643,
+     "aux_ce": 0.1371,
+     "recall": {
+      "lenis": 0.8159,
+      "aspirated": 0.7395,
+      "fortis": 0.0,
+      "none": 0.9823
+     },
+     "acc": 0.9539
+    },
+    {
+     "step": 250,
+     "dev_loss": 0.552647,
+     "cer": 10.6211,
+     "aux_ce": 0.10984,
+     "recall": {
+      "lenis": 0.8429,
+      "aspirated": 0.8289,
+      "fortis": 0.0215,
+      "none": 0.9848
+     },
+     "acc": 0.9617
+    }
+   ],
+   "timing": {
+    "guard_rc": 0,
+    "elapsed_h": 1.024,
+    "wired_base_gb": 11.19,
+    "wired_peak_gb": 20.95,
+    "sec_per_step_mean": 10.735
+   }
+  }
+ },
+ "command": ".venv/bin/python scripts/v2/rq4_lambda_select.py",
+ "git_commit": "399e0bb9aa383fef22250ecbdfe7ac5d80f7ae4c",
+ "selected_lambda": "0.1",
+ "tied": [
+  {
+   "lam": "0.1",
+   "cer": 9.364
+  }
+ ],
+ "cer_spread_pp": 0.0913,
+ "dev_ci_descriptive": {
+  "aux_selected_vs_std": {
+   "diff_pp": 0.0913,
+   "utt_boot95": [
+    -0.228,
+    0.417
+   ],
+   "cluster_boot95": [
+    -0.2758,
+    0.4463
+   ],
+   "n_clusters": 246,
+   "B": 2000,
+   "seed": 20261126,
+   "a": "results/v2/phase5_pilot/lr_runs/lr3e-06_i50/dev_hyp/dev_step100.jsonl",
+   "b": "results/v2/phase5_pilot/lam_runs/lam0.1/dev_hyp/dev_step50.jsonl",
+   "dataset": "all",
+   "n_utts": 426,
+   "note": "기술용. dev 426, 시드 0 실행 하나, 같은 dev 로 체크포인트·하이퍼파라미터를 고른 뒤의 값이라 낙관 쪽으로 치우친다(선택 편향). 군집 CI 를 주로 본다"
+  },
+  "aux_selected_vs_zeroshot": {
+   "diff_pp": -0.2697,
+   "utt_boot95": [
+    -0.999,
+    0.3876
+   ],
+   "cluster_boot95": [
+    -1.0032,
+    0.5891
+   ],
+   "n_clusters": 246,
+   "B": 2000,
+   "seed": 20261126,
+   "a": "results/v2/phase5_pilot/lr_runs/zeroshot/dev_hyp/dev_step0.jsonl",
+   "b": "results/v2/phase5_pilot/lam_runs/lam0.1/dev_hyp/dev_step50.jsonl",
+   "dataset": "all",
+   "n_utts": 426,
+   "note": "기술용. dev 426, 시드 0 실행 하나, 같은 dev 로 체크포인트·하이퍼파라미터를 고른 뒤의 값이라 낙관 쪽으로 치우친다(선택 편향). 군집 CI 를 주로 본다"
+  },
+  "label": "dev 426, 시드 1개, 선택용 값 — 확증 아님"
+ }
+}

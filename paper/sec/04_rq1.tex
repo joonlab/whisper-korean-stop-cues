@@ -1,0 +1,29 @@
+\section{RQ1: How often does Whisper confuse the three categories?}
+\label{sec:rq1}
+
+We aligned each uncorrected transcript with its reference syllable by syllable and counted a series confusion when the onset of a syllable was replaced by another member of its lenis--aspirated--fortis series with the vowel unchanged, for example \kr{달} \ipa{/tal/} \rom{tal} `moon' written for \kr{탈} \ipa{/tʰal/} \rom{thal} `mask'.
+Each confusion was also labelled with the surface pronunciation of the reference, which accounts for tensification and other alternations.
+We report the share of all character edits in the CER alignment and the rate per opportunity, that is, per onset of the series in the reference spelling (\cref{tab:rq1}).
+Before the test-set evaluation, we fixed a decision rule: if the share stayed below 2\% in every layer, correcting these confusions would lower CER by less than 2\% of its value, and the study would centre on RQ3 (\cref{app:plans} lists the test values seen before the rule was fixed). % num-ok: design constant, decision-rule 2% (same as the 2% threshold)
+
+\input{tables_v2/t1_rq1}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/v2/v7_F1_confusion_share.pdf}
+\caption{Series confusions on the test set: share of all character errors (left) and confusions per reference onset of the series (right), with 95\% CIs over \ClusterN{} clusters. The vertical line marks the 2\% level of the decision rule. Status: secondary.}
+\label{fig:rq1}
+\end{figure*}
+
+Series confusions were rare (\cref{fig:rq1}).
+Their share ranged from \RqOneShareWlThreeClean\% (large-v3, clean) to \RqOneShareWlThreeTurboNoisy\% (large-v3-turbo, babble), with no upper confidence limit above \RqOneShareHiWlThreeTurboNoisy\%, and \RqOneOppWlThreeClean--\RqOneOppWlThreeTurboNoisy\% of series onsets were confused.
+Both rates were higher in babble than in clean audio for both engines; we did not estimate these differences.
+Correcting every series confusion would lower CER by \RqOneCeilingWlThreeClean--\RqOneCeilingWlThreeTurboNoisy{} percentage points.
+Coda substitutions, the target of the second RQ4 metric, were more frequent in every layer (\RqOneCodaSubWlThreeClean--\RqOneCodaSubWlThreeTurboNoisy\% of character errors; post hoc).
+By the decision rule, RQ3 is the centre of the study, and RQ4 uses targeted error rates instead of CER.
+
+The confusions concentrated on the two less frequent categories.
+Pooled over layers, aspirated onsets were confused in \RqOneAspN{} of \RqOneAspOpp{} opportunities (\RqOneAspRate\%) and lenis onsets in \RqOneLenN{} of \RqOneLenOpp{} (\RqOneLenRate\%), and the aspirated rate was higher in every layer.
+Fortis onsets had a spelling-based rate of \RqOneForRate\% (\RqOneForN{} of \RqOneForOpp); tensification makes the surface fortis category \RqOneForSurfRatio{} times larger than the spelled one, and per surface opportunity, counting only confusions that also change the surface onset, the rate was \RqOneForSurfRate\% (\RqOneForSurfN{} of \RqOneForSurfOpp).
+Word-initial and word-medial onsets were confused at nearly the same rate (\RqOneInitN{} of \RqOneInitOpp{} and \RqOneMedN{} of \RqOneMedOpp; \RqOnePosRate\% each); phrase-initial onsets, where the F0 cue operates, were not counted separately.
+Of the \RqTwoSerTotal{} confusions, \RqOneDirLen{} wrote a lenis onset, including \RqOneDirAspLen{} of the \RqOneAspN{} aspirated and \RqOneDirForLen{} of the \RqOneForN{} fortis confusions (post hoc), so the errors moved toward the most frequent category.

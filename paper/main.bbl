@@ -1,0 +1,337 @@
+\begin{thebibliography}{46}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Aggarwal et~al.(2024)Aggarwal, Madaan, Anand, Potharaju, Mishra,
+  Zhou, Gupta, Rajagopal, Kappaganthu, Yang, Upadhyay, Faruqui, and
+  Mausam}]{aggarwal2024automix}
+Pranjal Aggarwal, Aman Madaan, Ankit Anand, Srividya~Pranavi Potharaju, Swaroop
+  Mishra, Pei Zhou, Aditya Gupta, Dheeraj Rajagopal, Karthik Kappaganthu,
+  Yiming Yang, Shyam Upadhyay, Manaal Faruqui, and Mausam. 2024.
+\newblock \href {https://doi.org/10.52202/079017-4164} {{AutoMix: Automatically
+  Mixing Language Models}}.
+\newblock In \emph{Advances in Neural Information Processing Systems 37
+  (NeurIPS 2024)}.
+
+\bibitem[{Attia et~al.(2025)Attia, Liu, and
+  Espy-Wilson}]{attia2025articulatory}
+Ahmed~Adel Attia, Jing Liu, and Carol Espy-Wilson. 2025.
+\newblock {Articulation-Informed ASR: Integrating Articulatory Features into
+  ASR via Auxiliary Speech Inversion and Cross-Attention Fusion}.
+\newblock \emph{arXiv preprint arXiv:2510.08585}.
+
+\bibitem[{Bang et~al.(2018)Bang, Sonderegger, Kang, Clayards, and
+  Yoon}]{bang2018emergence}
+Hye-Young Bang, Morgan Sonderegger, Yoonjung Kang, Meghan Clayards, and Tae-Jin
+  Yoon. 2018.
+\newblock \href {https://doi.org/10.1016/j.wocn.2017.09.005} {{The emergence,
+  progress, and impact of sound change in progress in Seoul Korean:
+  Implications for mechanisms of tonogenesis}}.
+\newblock \emph{Journal of Phonetics}, 66:120--144.
+
+\bibitem[{Bisani and Ney(2004)}]{bisani2004bootstrap}
+M.~Bisani and H.~Ney. 2004.
+\newblock \href {https://doi.org/10.1109/ICASSP.2004.1326009} {{Bootstrap
+  estimates for confidence intervals in ASR performance evaluation}}.
+\newblock In \emph{IEEE International Conference on Acoustics, Speech and
+  Signal Processing (ICASSP) 2004}.
+
+\bibitem[{Boersma and Weenink(2021)}]{boersma2021praat}
+Paul Boersma and David Weenink. 2021.
+\newblock {Praat: Doing Phonetics by Computer}.
+\newblock \url{https://www.praat.org}.
+\newblock Computer program, version 6.1.38.
+
+\bibitem[{Bretz et~al.(2009)Bretz, Maurer, Brannath, and
+  Posch}]{bretz2009graphical}
+Frank Bretz, Willi Maurer, Werner Brannath, and Martin Posch. 2009.
+\newblock \href {https://doi.org/10.1002/sim.3495} {{A graphical approach to
+  sequentially rejective multiple test procedures}}.
+\newblock \emph{Statistics in Medicine}, 28(4):586--604.
+
+\bibitem[{Chen et~al.(2023)Chen, Hu, Yang, Siniscalchi, Chen, and
+  Chng}]{chen2023hyporadise}
+Chen Chen, Yuchen Hu, Chao-Han~Huck Yang, Sabato~Marco Siniscalchi, Pin-Yu
+  Chen, and Eng~Siong Chng. 2023.
+\newblock \href {https://doi.org/10.52202/075280-1375} {{HyPoradise: An Open
+  Baseline for Generative Speech Recognition with Large Language Models}}.
+\newblock In \emph{Advances in Neural Information Processing Systems 36
+  (NeurIPS 2023), Datasets and Benchmarks Track}.
+
+\bibitem[{Chen et~al.(2024)Chen, Zaharia, and Zou}]{chen2024frugalgpt}
+Lingjiao Chen, Matei Zaharia, and James Zou. 2024.
+\newblock {FrugalGPT: How to Use Large Language Models While Reducing Cost and
+  Improving Performance}.
+\newblock \emph{Transactions on Machine Learning Research}.
+
+\bibitem[{Cho et~al.(2023)Cho, Wu, Mohamed, and
+  Anumanchipalli}]{cho2023evidence}
+Cheol~Jun Cho, Peter Wu, Abdelrahman Mohamed, and Gopala~K. Anumanchipalli.
+  2023.
+\newblock \href {https://doi.org/10.1109/ICASSP49357.2023.10094711} {{Evidence
+  of Vocal Tract Articulation in Self-Supervised Learning of Speech}}.
+\newblock In \emph{IEEE International Conference on Acoustics, Speech and
+  Signal Processing (ICASSP) 2023}.
+
+\bibitem[{Cho et~al.(2002)Cho, Jun, and Ladefoged}]{cho2002acoustic}
+Taehong Cho, Sun-Ah Jun, and Peter Ladefoged. 2002.
+\newblock \href {https://doi.org/10.1006/jpho.2001.0153} {{Acoustic and
+  aerodynamic correlates of Korean stops and fricatives}}.
+\newblock \emph{Journal of Phonetics}, 30(2):193--228.
+
+\bibitem[{Choi et~al.(2020)Choi, Kim, and Cho}]{choi2020apparent}
+Jiyoun Choi, Sahyang Kim, and Taehong Cho. 2020.
+\newblock \href {https://doi.org/10.1371/journal.pone.0240682} {{An
+  apparent-time study of an ongoing sound change in Seoul Korean: A prosodic
+  account}}.
+\newblock \emph{PLOS ONE}, 15(10):e0240682.
+
+\bibitem[{Conneau et~al.(2022)Conneau, Ma, Khanuja, Zhang, Axelrod, Dalmia,
+  Riesa, Rivera, and Bapna}]{conneau2022fleurs}
+Alexis Conneau, Min Ma, Simran Khanuja, Yu~Zhang, Vera Axelrod, Siddharth
+  Dalmia, Jason Riesa, Clara Rivera, and Ankur Bapna. 2022.
+\newblock \href {https://doi.org/10.1109/SLT54892.2023.10023141} {{FLEURS:
+  Few-Shot Learning Evaluation of Universal Representations of Speech}}.
+\newblock In \emph{2022 IEEE Spoken Language Technology Workshop (SLT)}, pages
+  798--805.
+
+\bibitem[{de~Heer~Kloots and Zuidema(2024)}]{deheerkloots2024human}
+Marianne de~Heer~Kloots and Willem Zuidema. 2024.
+\newblock \href {https://doi.org/10.21437/Interspeech.2024-2490} {{Human-like
+  Linguistic Biases in Neural Speech Models: Phonetic Categorization and
+  Phonotactic Constraints in Wav2Vec2.0}}.
+\newblock In \emph{Proc. Interspeech 2024}, pages 4593--4597.
+
+\bibitem[{de~la Fuente and Jurafsky(2024)}]{delafuente2024layer}
+Antón de~la Fuente and Dan Jurafsky. 2024.
+\newblock \href {https://doi.org/10.21437/interspeech.2024-2341} {{A layer-wise
+  analysis of Mandarin and English suprasegmentals in SSL speech models}}.
+\newblock In \emph{Proc. Interspeech 2024}.
+
+\bibitem[{Do~Rosario and Atef(2026)}]{dorosario2026jev}
+Alden Do~Rosario and Kirollos Atef. 2026.
+\newblock {Jev-as-a-Judge for RAG Claim Verification: Confidence-Gated
+  Cascading Between a Non-Generative Verifier and a Frontier LLM}.
+\newblock \emph{arXiv preprint arXiv:2610.20634}.
+
+\bibitem[{Ghahremani et~al.(2014)Ghahremani, BabaAli, Povey, Riedhammer, Trmal,
+  and Khudanpur}]{ghahremani2014pitch}
+Pegah Ghahremani, Bagher BabaAli, Daniel Povey, Korbinian Riedhammer, Jan
+  Trmal, and Sanjeev Khudanpur. 2014.
+\newblock \href {https://doi.org/10.1109/ICASSP.2014.6854049} {{A pitch
+  extraction algorithm tuned for automatic speech recognition}}.
+\newblock In \emph{2014 IEEE International Conference on Acoustics, Speech and
+  Signal Processing (ICASSP)}, pages 2494--2498.
+
+\bibitem[{Holm(1979)}]{holm1979simple}
+Sture Holm. 1979.
+\newblock \href {https://doi.org/10.2307/4615733} {{A Simple Sequentially
+  Rejective Multiple Test Procedure}}.
+\newblock \emph{Scandinavian Journal of Statistics}, 6:65--70.
+
+\bibitem[{Hwang et~al.(2026)Hwang, Lee, Kim, and Na}]{hwang2026causal}
+Geonhwi Hwang, Jaewoo Lee, Hyunjun Kim, and Hyeonwoo Na. 2026.
+\newblock {Causal limits and optimal allocation for passive frequency-selective
+  hearing protection}.
+\newblock \emph{arXiv preprint arXiv:2609.22395}.
+
+\bibitem[{Jadoul et~al.(2018)Jadoul, Thompson, and
+  de~Boer}]{jadoul2018parselmouth}
+Yannick Jadoul, Bill Thompson, and Bart de~Boer. 2018.
+\newblock \href {https://doi.org/10.1016/j.wocn.2018.07.001} {{Introducing
+  Parselmouth: A Python interface to Praat}}.
+\newblock \emph{Journal of Phonetics}, 71:1--15.
+
+\bibitem[{Jang and Hatcher(2026)}]{jang2026testing}
+Jiyoung Jang and Richard Hatcher. 2026.
+\newblock \href {https://doi.org/10.13064/KSSS.2026.18.1.065} {{Testing
+  prosodic boundary-induced phonetic categorization in AI-based automatic
+  speech recognition}}.
+\newblock \emph{Phonetics and Speech Sciences}, 18(1):65--73.
+
+\bibitem[{Jung et~al.(2025)Jung, Brahman, and Choi}]{jung2025trust}
+Jaehun Jung, Faeze Brahman, and Yejin Choi. 2025.
+\newblock {Trust or Escalate: LLM Judges with Provable Guarantees for Human
+  Agreement}.
+\newblock In \emph{International Conference on Learning Representations (ICLR
+  2025)}.
+
+\bibitem[{Kang(2014)}]{kang2014vot}
+Yoonjung Kang. 2014.
+\newblock \href {https://doi.org/10.1016/j.wocn.2014.03.005} {{Voice Onset Time
+  merger and development of tonal contrast in Seoul Korean stops: A corpus
+  study}}.
+\newblock \emph{Journal of Phonetics}, 45:76--90.
+
+\bibitem[{Kang and Nagy(2016)}]{kang2016vot}
+Yoonjung Kang and Naomi Nagy. 2016.
+\newblock \href {https://doi.org/10.1017/s095439451600003x} {{VOT merger in
+  Heritage Korean in Toronto}}.
+\newblock \emph{Language Variation and Change}, 28(2):249--272.
+
+\bibitem[{Kim and Kang(2022)}]{kim2022kwav2vec}
+Jounghee Kim and Pilsung Kang. 2022.
+\newblock \href {https://doi.org/10.21437/interspeech.2022-547} {{K-Wav2vec
+  2.0: Automatic Speech Recognition based on Joint Decoding of Graphemes and
+  Syllables}}.
+\newblock In \emph{Proc. Interspeech 2022}.
+
+\bibitem[{Lee et~al.(2013)Lee, Politzer-Ahles, and Jongman}]{lee2013speakers}
+Hyunjung Lee, Stephen Politzer-Ahles, and Allard Jongman. 2013.
+\newblock \href {https://doi.org/10.1016/j.wocn.2012.12.002} {{Speakers of
+  tonal and non-tonal Korean dialects use different cue weightings in the
+  perception of the three-way laryngeal stop contrast}}.
+\newblock \emph{Journal of Phonetics}, 41(2):117--132.
+
+\bibitem[{Lee et~al.(2023)Lee, Mimura, and Kawahara}]{lee2023embedding}
+Jaeyoung Lee, Masato Mimura, and Tatsuya Kawahara. 2023.
+\newblock \href {https://doi.org/10.21437/interspeech.2023-1437} {{Embedding
+  Articulatory Constraints for Low-resource Speech Recognition Based on Large
+  Pre-trained Model}}.
+\newblock In \emph{Proc. Interspeech 2023}.
+
+\bibitem[{Lee(2026)}]{lee2026kiwi}
+Minchul Lee. 2026.
+\newblock {Kiwi: Korean Intelligent Word Identifier}.
+\newblock \url{https://github.com/bab2min/Kiwi}.
+\newblock Software, kiwipiepy version 0.24.1.
+
+\bibitem[{Li et~al.(2020)Li, Dalmia, Li, Lee, Littell, Yao, Anastasopoulos,
+  Mortensen, Neubig, Black, and Metze}]{li2020universal}
+Xinjian Li, Siddharth Dalmia, Juncheng Li, Matthew Lee, Patrick Littell, Jiali
+  Yao, Antonios Anastasopoulos, David~R. Mortensen, Graham Neubig, Alan~W.
+  Black, and Florian Metze. 2020.
+\newblock \href {https://doi.org/10.1109/ICASSP40776.2020.9054362} {{Universal
+  Phone Recognition with a Multilingual Allophone System}}.
+\newblock In \emph{IEEE International Conference on Acoustics, Speech and
+  Signal Processing (ICASSP) 2020}.
+
+\bibitem[{Li et~al.(2026)Li, Miao, Krishnan, and Padman}]{li2026jev}
+Yubo Li, Yidi Miao, Ramayya Krishnan, and Rema Padman. 2026.
+\newblock {JEV-as-a-Judge: Accept When Confident, Escalate When Unsure}.
+\newblock \emph{arXiv preprint arXiv:2609.26550}.
+
+\bibitem[{Lisker and Abramson(1964)}]{lisker1964cross}
+Leigh Lisker and Arthur~S. Abramson. 1964.
+\newblock \href {https://doi.org/10.1080/00437956.1964.11659830} {{A
+  Cross-Language Study of Voicing in Initial Stops: Acoustical Measurements}}.
+\newblock \emph{WORD}, 20(3):384--422.
+
+\bibitem[{Ma et~al.(2025)Ma, Qian, Gales, and Knill}]{ma2025asr}
+Rao Ma, Mengjie Qian, Mark Gales, and Kate Knill. 2025.
+\newblock \href {https://doi.org/10.1109/taslpro.2025.3551083} {{ASR Error
+  Correction Using Large Language Models}}.
+\newblock \emph{IEEE Transactions on Audio, Speech and Language Processing},
+  33:1389--1401.
+
+\bibitem[{Martin et~al.(2023)Martin, Gauthier, Breiss, and
+  Levy}]{martin2023probing}
+Kinan Martin, Jon Gauthier, Canaan Breiss, and Roger Levy. 2023.
+\newblock \href {https://doi.org/10.21437/interspeech.2023-2359} {{Probing
+  Self-supervised Speech Models for Phonetic and Phonemic Information: A Case
+  Study in Aspiration}}.
+\newblock In \emph{Proc. Interspeech 2023}.
+
+\bibitem[{McAuliffe et~al.(2017)McAuliffe, Socolof, Mihuc, Wagner, and
+  Sonderegger}]{mcauliffe2017montreal}
+Michael McAuliffe, Michaela Socolof, Sarah Mihuc, Michael Wagner, and Morgan
+  Sonderegger. 2017.
+\newblock \href {https://doi.org/10.21437/Interspeech.2017-1386} {{Montreal
+  Forced Aligner: Trainable Text-Speech Alignment Using Kaldi}}.
+\newblock In \emph{Proc. Interspeech 2017}.
+
+\bibitem[{Millet and Dunbar(2022)}]{millet2022self}
+Juliette Millet and Ewan Dunbar. 2022.
+\newblock \href {https://doi.org/10.18653/v1/2022.acl-long.523} {{Do
+  self-supervised speech models develop human-like perception biases?}}
+\newblock In \emph{Proceedings of the 60th Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}.
+
+\bibitem[{Moulines and Charpentier(1990)}]{moulines1990pitch}
+Eric Moulines and Francis Charpentier. 1990.
+\newblock \href {https://doi.org/10.1016/0167-6393(90)90021-Z}
+  {{Pitch-synchronous waveform processing techniques for text-to-speech
+  synthesis using diphones}}.
+\newblock \emph{Speech Communication}, 9:453--467.
+
+\bibitem[{Ong et~al.(2025)Ong, Almahairi, Wu, Chiang, Wu, Gonzalez, Kadous, and
+  Stoica}]{ong2025routellm}
+Isaac Ong, Amjad Almahairi, Vincent Wu, Wei-Lin Chiang, Tianhao Wu, Joseph~E.
+  Gonzalez, M~Waleed Kadous, and Ion Stoica. 2025.
+\newblock {RouteLLM: Learning to Route LLMs with Preference Data}.
+\newblock In \emph{International Conference on Learning Representations (ICLR
+  2025)}.
+
+\bibitem[{Radford et~al.(2023)Radford, Kim, Xu, Brockman, McLeavey, and
+  Sutskever}]{radford2023robust}
+Alec Radford, Jong~Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey, and
+  Ilya Sutskever. 2023.
+\newblock \href {https://proceedings.mlr.press/v202/radford23a.html} {{Robust
+  Speech Recognition via Large-Scale Weak Supervision}}.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine
+  Learning (ICML)}, volume 202 of \emph{PMLR}, pages 28492--28518.
+
+\bibitem[{Schertz et~al.(2015)Schertz, Cho, Lotto, and
+  Warner}]{schertz2015individual}
+Jessamyn Schertz, Taehong Cho, Andrew Lotto, and Natasha Warner. 2015.
+\newblock \href {https://doi.org/10.1016/j.wocn.2015.07.003} {{Individual
+  differences in phonetic cue use in production and perception of a non-native
+  sound contrast}}.
+\newblock \emph{Journal of Phonetics}, 52:183--204.
+
+\bibitem[{Silva(2006)}]{silva2006acoustic}
+David~J. Silva. 2006.
+\newblock \href {https://doi.org/10.1017/s0952675706000911} {{Acoustic evidence
+  for the emergence of tonal contrast in contemporary Korean}}.
+\newblock \emph{Phonology}, 23(2):287--308.
+
+\bibitem[{Sonderegger and Keshet(2012)}]{sonderegger2012automatic}
+Morgan Sonderegger and Joseph Keshet. 2012.
+\newblock \href {https://doi.org/10.1121/1.4763995} {{Automatic measurement of
+  voice onset time using discriminative structured prediction}}.
+\newblock \emph{Journal of the Acoustical Society of America},
+  132(6):3965--3979.
+
+\bibitem[{Stevens et~al.(1937)Stevens, Volkmann, and Newman}]{stevens1937scale}
+S.~S. Stevens, J.~Volkmann, and E.~B. Newman. 1937.
+\newblock \href {https://doi.org/10.1121/1.1915893} {{A Scale for the
+  Measurement of the Psychological Magnitude Pitch}}.
+\newblock \emph{Journal of the Acoustical Society of America}, 8(3):185--190.
+
+\bibitem[{Sutton(2019)}]{sutton2019bitter}
+Rich Sutton. 2019.
+\newblock {The Bitter Lesson}.
+\newblock \url{http://www.incompleteideas.net/IncIdeas/BitterLesson.html}.
+\newblock Blog post.
+
+\bibitem[{Wang et~al.(2020)Wang, Kim, Kim, and Lee}]{wang2020korean}
+Jisung Wang, Jihwan Kim, Sangki Kim, and Yeha Lee. 2020.
+\newblock \href {https://doi.org/10.21437/interspeech.2020-2440} {{Exploring
+  Lexicon-Free Modeling Units for End-to-End Korean and Korean-English
+  Code-Switching Speech Recognition}}.
+\newblock In \emph{Proc. Interspeech 2020}.
+
+\bibitem[{Yang et~al.(2023)Yang, Gu, Liu, Ghosh, Bulyko, and
+  Stolcke}]{yang2023generative}
+Chao-Han~Huck Yang, Yile Gu, Yi-Chieh Liu, Shalini Ghosh, Ivan Bulyko, and
+  Andreas Stolcke. 2023.
+\newblock \href {https://doi.org/10.1109/asru57964.2023.10389673} {{Generative
+  Speech Recognition Error Correction With Large Language Models and
+  Task-Activating Prompting}}.
+\newblock In \emph{IEEE Automatic Speech Recognition and Understanding Workshop
+  (ASRU) 2023}.
+
+\bibitem[{Yoon et~al.(2026)Yoon, Kwon, and Han}]{yoon2026whisper}
+Tae-Jin Yoon, Soohyun Kwon, and Jeong-Im Han. 2026.
+\newblock \href {https://doi.org/10.13064/ksss.2026.18.1.055} {{Whisper
+  automatic speech recognition errors in Korean complex coda recognition:
+  Syllable coda phonotactics and dialectal variation}}.
+\newblock \emph{Phonetics and Speech Sciences}, 18(1):55--63.
+
+\bibitem[{{Zeroth Project}(n.d.)}]{zeroth2018openslr}
+{Zeroth Project}. n.d.
+\newblock {Zeroth-Korean: Korean Open-Source Speech Corpus for Speech
+  Recognition}.
+\newblock \url{https://www.openslr.org/40/}.
+\newblock OpenSLR resource 40, CC BY 4.0.
+
+\end{thebibliography}

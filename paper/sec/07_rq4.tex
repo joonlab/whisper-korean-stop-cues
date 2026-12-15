@@ -1,0 +1,52 @@
+\section{RQ4: Does explicit knowledge help fine-tuning?}
+\label{sec:rq4}
+
+\subsection{Setup}
+\label{sec:rq4-setup}
+
+We fine-tuned whisper-small on nested subsets of the training pool with \RqFourTrainHOne{} and \RqFourTrainHTen{} hours of speech; the 10-hour size is confirmatory, because the pre-specified budget rule (72 hours of computation) excluded the full pool, projected at \PfFullH{} hours.
+Four conditions were trained with three seeds each and the same data, steps, and backbone learning rate:
+(i) standard fine-tuning;
+(ii) an auxiliary head, a linear classifier on the encoder frames that predicts lenis, aspirated, fortis, or none from forced-alignment labels, added to the loss and removed at inference;
+(iii) an F0 adapter, which adds two F0 features per frame to the encoder input through a zero-initialized linear layer; and
+(iv) a shuffled-label head, trained on a fixed permutation of the head's labels, which separates the category information from the extra objective.
+Training ran for \FtMaxSteps{} updates of \FtEffBatch{} utterances, and the checkpoint with the lowest development loss was used; in every run it was the checkpoint at step \FtSelStep, which had seen \FtSeenShare\% of the 10-hour subset.
+The new modules had their own learning rate, chosen on development data before any test output was computed (\cref{app:finetune}).
+
+The targeted metrics are the rates of series confusions and of coda substitutions per opportunity, pooled over clean and babble audio of the test set.
+They were chosen after the test-set diagnosis of \cref{sec:rq1} (\cref{app:plans}); no test output of whisper-small or of a fine-tuned model was computed before the plan was committed.
+Six one-sided hypotheses state that a condition lowers a targeted rate: the auxiliary head and the F0 adapter against standard fine-tuning, and the auxiliary head against the shuffled-label head, each for both metrics; the last two start with weight zero.
+The test for each hypothesis is a sign-flip test over clusters, the ten Zeroth-Korean test speakers and the \FleursTestUtts{} FLEURS test utterances, which have no speaker labels.
+The decision interval for the relative reduction is the wider of a cluster bootstrap and a grouped jackknife interval (95\%, not adjusted for multiplicity), and the smallest effect of interest is a 20\% relative reduction.
+As fixed in the plan, error counts were averaged over seeds and the three runs per condition were treated as fixed, so the intervals exclude variation between training runs.
+CER was compared outside this family with a non-inferiority margin of \RqFourMargin{} percentage points.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/v2/v7_F7_rq4_contrasts.pdf}
+\caption{Relative reduction of the targeted error rates at 10 hours (three seeds, test set) with decision intervals; positive values mean fewer errors with the knowledge condition. Dashed line: smallest effect of interest. Open grey markers: contrasts not tested. Status: confirmatory.}
+\label{fig:rq4}
+\end{figure}
+
+\subsection{Results}
+\label{sec:rq4-results}
+
+None of the four tested hypotheses was rejected (\cref{fig:rq4}).
+The upper decision bounds ranged from \RqFourKOneSHi\% to \RqFourKTwoCHi\%, so all four excluded the effect of interest.
+For series confusions, the estimates went the other way: with the F0 adapter the rate was \RqFourFzRateSer\% against \RqFourStdRateSer\% for standard fine-tuning (relative reduction \RqFourKTwoSRel\%, interval \RqFourKTwoSLo{} to \RqFourKTwoSHi\%), higher in each seed, and with the auxiliary head the relative reduction was \RqFourKOneSRel\%; the one-sided tests do not assess this direction.
+For coda substitutions, the seed-wise estimates changed sign across seeds for both knowledge conditions and for the shuffled-label contrast.
+The shuffled-label contrasts, which were not tested, were \RqFourKThreeSRel\% (series) and \RqFourKThreeCRel\% (coda; seeds \PfSeedRateLoKThreeC\% to \PfSeedRateHiKThreeC\%).
+The pre-specified sensitivity analyses and the last checkpoint gave estimates of similar size (\cref{tab:rq4sens}).
+CER non-inferiority to standard fine-tuning was not shown: the differences were \RqFourKOneCerDiff{} percentage points for the auxiliary head and \RqFourKTwoCerDiff{} for the F0 adapter, with upper bounds of \RqFourKOneCerHi{} and \RqFourKTwoCerHi.
+
+Standard fine-tuning lowered the CER of whisper-small from \FtZeroShotCer\% to \FtStdCer\% (seed mean), while no fine-tuned condition had a lower series-confusion rate than the zero-shot model (lowest \FtMinSerRate\% against \ZeroShotSerRate\%, without an interval; see Limitations).
+
+The auxiliary head fitted its training labels: at the selected checkpoint, it predicted the stop categories of 64 training utterances with a cross-entropy of \RqFourMechCe{} nats against \RqFourMechPrior{} for the class prior, while the shuffled-label head stayed at its prior (\cref{fig:mechanism}).
+In a post hoc comparison, both forms of knowledge changed the output less than the seed did: with the same seed, the auxiliary-head and standard runs produced different transcripts for \AFourAuxStd\% of test utterance-layers and the F0-adapter and standard runs for \AFourFzStd\%, while two seeds of standard fine-tuning differed for \AFourSeedStd\% (\cref{app:finetune}); the intervals above describe interventions of this strength.
+On the \FtItems{} confirmation items scored for the fine-tuned models, the F0 adapter changed $w_{\mathrm{F0}}$ relative to standard fine-tuning by \FtWfDiff{} at 10 hours [\FtWfDiffLo, \FtWfDiffHi; items resampled, seeds not] and by \FtWfDiffOneH{} at 1 hour (secondary; \cref{fig:rq3-weights}b).
+
+The knowledge conditions took about as long to train as standard fine-tuning (\cref{fig:costs}).
+A standard run took \RqFourGpuHStd{} hours on the GPU of one Apple M3 Max laptop, with no cloud fees, and the auxiliary-head, F0-adapter, and shuffled-label runs took \RqFourGpuHAux, \RqFourGpuHFz, and \RqFourGpuHShuf{} hours; at \AHundredPrice{} USD per hour for one A100 GPU on Google Cloud, a standard run would cost at most \RqFourCloudStd{} USD.
+The auxiliary head adds \RqFourParamsAux{} parameters during training and none at inference; the F0 adapter adds \RqFourParamsFz{} at both.
+The main extra cost is preparation: forced alignment of the 10-hour subset took \RqFourPrepMfa{} CPU seconds and F0 extraction \RqFourPrepFz{} seconds.
+The real-time factor at inference was \RqFourRtfStd{} for the standard model and \RqFourRtfFz{} for the F0-adapter model including F0 extraction.

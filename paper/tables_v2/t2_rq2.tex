@@ -1,0 +1,21 @@
+% generated table; numbers are macros from numbers_v2.tex. Do not edit by hand.
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Stronger corrector (\texttt{\ModelStrong})} & \multicolumn{3}{c}{Cheaper corrector (\texttt{\ModelCheap})} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Condition & CER (\%) & Corrector & Judge & CER (\%) & Corrector & Judge \\
+\midrule
+No correction & \TabTwoCerNoneStrong & -- & -- & \TabTwoCerNoneCheap & -- & -- \\
+Full correction & \TabTwoCerFullStrong & \TabTwoCostFullGeminiStrong & -- & \TabTwoCerFullCheap & \TabTwoCostFullGeminiCheap & -- \\
+Random, same call rate & \TabTwoCerRandRateStrong & \TabTwoCostRandGeminiStrong & -- & \TabTwoCerRandRateCheap & \TabTwoCostRandGeminiCheap & -- \\
+Random, same total cost & \TabTwoCerRandCostStrong & \TabTwoCostRuleJudgeTotalStrong & -- & \TabTwoCerRandCostCheap & \TabTwoCostRuleJudgeTotalCheap & -- \\
+Log-prob routing & \TabTwoCerLogprobStrong & \TabTwoCostLogprobGeminiStrong & -- & \TabTwoCerLogprobCheap & \TabTwoCostLogprobGeminiCheap & -- \\
+Judge routing & \TabTwoCerJudgeStrong & \TabTwoCostJudgeGeminiStrong & \TabTwoCostJudgeJevStrong & \TabTwoCerJudgeCheap & \TabTwoCostJudgeGeminiCheap & \TabTwoCostJudgeJevCheap \\
+Rule-plus-judge routing & \TabTwoCerRuleJudgeStrong & \TabTwoCostRuleJudgeGeminiStrong & \TabTwoCostRuleJudgeJevStrong & \TabTwoCerRuleJudgeCheap & \TabTwoCostRuleJudgeGeminiCheap & \TabTwoCostRuleJudgeJevCheap \\
+\bottomrule
+\end{tabular}
+\caption{Text-only correction experiment: test CER and API cost pooled over the four layers (\TabTwoNUtts{} utterance-layers). Costs are in USD. Routed conditions send \TabTwoCallRate\% of utterance-layers to the corrector. The random-routing rows give expected CER; the cost of the same-call-rate row is that of one random run, and the same-cost row spends the total cost of rule-plus-judge routing on randomly chosen corrections, capped at correcting every utterance, and its cost column shows that total. Status: post hoc for the random-routing and log-prob comparisons, descriptive for the other values.}
+\label{tab:rq2}
+\end{table*}

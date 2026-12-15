@@ -1,0 +1,33 @@
+# Staging log
+
+- source commit: `8416b74b57aa3f74e6724d2727bffa9684a5f0ae`
+- files copied: 243
+- plan documents at commit: 10
+- files with absolute paths replaced ('.' for repo root, '~' for home): 26
+
+  - `reports/prereg_test_exposure.md`: 2
+  - `results/v2/phase1/summary.json`: 4
+  - `results/v2/stats/old_a_costmatched.json`: 4
+  - `results/v2/stats/old_b_jev_cost.json`: 4
+  - `results/v2/stats/old_c_cheap_router.json`: 4
+  - `results/v2/stats/old_d_whitespace.json`: 4
+  - `results/v2/stats/old_e_tail_guard.json`: 4
+  - `results/v2/stats/old_g_decoding.json`: 4
+  - `results/v2/stats/old_h_pareto.json`: 4
+  - `results/v2/stats/old_i_errtype.json`: 4
+  - `results/v2/stats/old_jkl_reexpress.json`: 4
+  - `results/v2/stats/rq1_rq2_cluster_ci.json`: 4
+  - `results/v2/stats/rq3_fig_effects.json`: 4
+  - `results/v2/stats/rq3_free_decode.json`: 8
+  - `results/v2/stats/rq3_summary.json`: 4
+  - `results/v2/stats/rq4_summary.json`: 4
+  - `scripts/v2/phase1_posthoc.py`: 2
+  - `scripts/v2/phase1_run.py`: 4
+  - `scripts/v2/phase1_smoke.py`: 2
+  - `scripts/v2/phase1_tables.py`: 2
+  - `scripts/v2/prereg_power.py`: 2
+  - `scripts/v2/rq3_split.py`: 2
+  - `scripts/v2/v10_overclaim_inputs.py`: 1
+  - `scripts/v2/v10_staging.py`: 2
+  - `scripts/v2/v10_zip.py`: 1
+  - `scripts/v2/v7_stats.py`: 4

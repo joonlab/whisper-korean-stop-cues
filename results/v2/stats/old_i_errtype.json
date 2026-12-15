@@ -1,0 +1,380 @@
+{
+ "command": "./.venv/bin/python ./scripts/v2/v7_stats.py i",
+ "git_commit": "0b45e2059fd61f3cff82b3438f5687625a39528a",
+ "analysis_status": "post_hoc",
+ "plan_commit": "4840162f70ebc4334d62ea035391f76dbb177cf2",
+ "created": "2026-11-30T05:49:45+0900",
+ "inputs_sha256": {
+  "results/v2/phase1/summary.json": "5fde54baf4cd49a55017bf1746e48f180cb8ddcb057305833f531bca75b6dfd2",
+  "results/stats_a7.json": "a3790e711b35271fd4af48f83707099e821620d5f62123033394e5ad3e53bc9b"
+ },
+ "defined_after_test_seen": true,
+ "cross_kiwi_by_jamo5_C0_test": {
+  "a_nonword": {
+   "series": 20,
+   "coda": 129,
+   "vowel": 157,
+   "other_sub": 279,
+   "insdel_space": 147
+  },
+  "b_realword": {
+   "series": 142,
+   "coda": 682,
+   "vowel": 623,
+   "other_sub": 2426,
+   "insdel_space": 2493
+  },
+  "c_particle": {
+   "series": 1,
+   "coda": 97,
+   "vowel": 136,
+   "other_sub": 170,
+   "insdel_space": 265
+  },
+  "d_spacing": {
+   "series": 0,
+   "coda": 0,
+   "vowel": 0,
+   "other_sub": 0,
+   "insdel_space": 1638
+  },
+  "e_num_prop": {
+   "series": 47,
+   "coda": 220,
+   "vowel": 317,
+   "other_sub": 1577,
+   "insdel_space": 4976
+  },
+  "f_insdel": {
+   "series": 0,
+   "coda": 0,
+   "vowel": 0,
+   "other_sub": 0,
+   "insdel_space": 1943
+  },
+  "none": {
+   "series": 0,
+   "coda": 0,
+   "vowel": 0,
+   "other_sub": 0,
+   "insdel_space": 494
+  }
+ },
+ "sum_equals_D1_total": 18979,
+ "row_totals_kiwi": {
+  "a_nonword": 732,
+  "b_realword": 6366,
+  "c_particle": 669,
+  "d_spacing": 1638,
+  "e_num_prop": 7137,
+  "f_insdel": 1943,
+  "none": 494
+ },
+ "col_totals_jamo5": {
+  "series": 210,
+  "coda": 1128,
+  "vowel": 1233,
+  "other_sub": 4452,
+  "insdel_space": 11956
+ },
+ "jamo5_def": {
+  "series": [
+   "series_onset",
+   "series_onset+coda",
+   "series_onset+vowel"
+  ],
+  "coda": [
+   "coda_diff",
+   "coda_neutral"
+  ],
+  "vowel": [
+   "vowel"
+  ],
+  "other_sub": [
+   "onset_other",
+   "multi",
+   "nonhangul"
+  ],
+  "insdel_space": [
+   "insertion",
+   "deletion",
+   "space_sub",
+   "space_del",
+   "space_ins"
+  ]
+ },
+ "fix_worse_jamo5_test": {
+  "C2|g38f": {
+   "series": {
+    "fixed": 103,
+    "kept": 98,
+    "changed_to_other_error": 9,
+    "new": 5,
+    "new_from_other_error": 4,
+    "fix_rate": 0.49047619047619045,
+    "worse_count": 9
+   },
+   "coda": {
+    "fixed": 677,
+    "kept": 401,
+    "changed_to_other_error": 50,
+    "new": 18,
+    "new_from_other_error": 12,
+    "fix_rate": 0.600177304964539,
+    "worse_count": 30
+   },
+   "vowel": {
+    "fixed": 687,
+    "kept": 503,
+    "changed_to_other_error": 43,
+    "new": 42,
+    "new_from_other_error": 20,
+    "fix_rate": 0.5571776155717761,
+    "worse_count": 62
+   },
+   "other_sub": {
+    "fixed": 1611,
+    "kept": 2745,
+    "changed_to_other_error": 96,
+    "new": 135,
+    "new_from_other_error": 93,
+    "fix_rate": 0.3618598382749326,
+    "worse_count": 228
+   },
+   "insdel_space": {
+    "fixed": 128,
+    "kept": 4255,
+    "changed_to_other_error": 42,
+    "new": 39,
+    "new_from_other_error": 111,
+    "insertion_ops_C0": 4120,
+    "insertion_ops_out": 3954,
+    "fix_rate": 0.028926553672316384,
+    "worse_count": 150
+   }
+  },
+  "C2|g35fl": {
+   "series": {
+    "fixed": 58,
+    "kept": 137,
+    "changed_to_other_error": 15,
+    "new": 22,
+    "new_from_other_error": 14,
+    "fix_rate": 0.2761904761904762,
+    "worse_count": 36
+   },
+   "coda": {
+    "fixed": 350,
+    "kept": 651,
+    "changed_to_other_error": 127,
+    "new": 59,
+    "new_from_other_error": 25,
+    "fix_rate": 0.3102836879432624,
+    "worse_count": 84
+   },
+   "vowel": {
+    "fixed": 342,
+    "kept": 791,
+    "changed_to_other_error": 100,
+    "new": 70,
+    "new_from_other_error": 36,
+    "fix_rate": 0.2773722627737226,
+    "worse_count": 106
+   },
+   "other_sub": {
+    "fixed": 701,
+    "kept": 3566,
+    "changed_to_other_error": 185,
+    "new": 501,
+    "new_from_other_error": 247,
+    "fix_rate": 0.15745732255166217,
+    "worse_count": 748
+   },
+   "insdel_space": {
+    "fixed": 83,
+    "kept": 4256,
+    "changed_to_other_error": 86,
+    "new": 206,
+    "new_from_other_error": 191,
+    "insertion_ops_C0": 4120,
+    "insertion_ops_out": 4245,
+    "fix_rate": 0.018757062146892656,
+    "worse_count": 397
+   }
+  },
+  "C6|g38f": {
+   "series": {
+    "fixed": 95,
+    "kept": 109,
+    "changed_to_other_error": 6,
+    "new": 5,
+    "new_from_other_error": 2,
+    "fix_rate": 0.4523809523809524,
+    "worse_count": 7
+   },
+   "coda": {
+    "fixed": 621,
+    "kept": 473,
+    "changed_to_other_error": 34,
+    "new": 11,
+    "new_from_other_error": 11,
+    "fix_rate": 0.550531914893617,
+    "worse_count": 22
+   },
+   "vowel": {
+    "fixed": 649,
+    "kept": 550,
+    "changed_to_other_error": 34,
+    "new": 34,
+    "new_from_other_error": 18,
+    "fix_rate": 0.5263584752635847,
+    "worse_count": 52
+   },
+   "other_sub": {
+    "fixed": 1487,
+    "kept": 2881,
+    "changed_to_other_error": 84,
+    "new": 85,
+    "new_from_other_error": 73,
+    "fix_rate": 0.3340071877807727,
+    "worse_count": 158
+   },
+   "insdel_space": {
+    "fixed": 124,
+    "kept": 4263,
+    "changed_to_other_error": 38,
+    "new": 33,
+    "new_from_other_error": 92,
+    "insertion_ops_C0": 4120,
+    "insertion_ops_out": 3964,
+    "fix_rate": 0.0280225988700565,
+    "worse_count": 125
+   }
+  },
+  "C6|g35fl": {
+   "series": {
+    "fixed": 56,
+    "kept": 139,
+    "changed_to_other_error": 15,
+    "new": 15,
+    "new_from_other_error": 11,
+    "fix_rate": 0.26666666666666666,
+    "worse_count": 26
+   },
+   "coda": {
+    "fixed": 324,
+    "kept": 690,
+    "changed_to_other_error": 114,
+    "new": 50,
+    "new_from_other_error": 26,
+    "fix_rate": 0.2872340425531915,
+    "worse_count": 76
+   },
+   "vowel": {
+    "fixed": 316,
+    "kept": 834,
+    "changed_to_other_error": 83,
+    "new": 59,
+    "new_from_other_error": 36,
+    "fix_rate": 0.2562854825628548,
+    "worse_count": 95
+   },
+   "other_sub": {
+    "fixed": 657,
+    "kept": 3619,
+    "changed_to_other_error": 176,
+    "new": 439,
+    "new_from_other_error": 214,
+    "fix_rate": 0.14757412398921832,
+    "worse_count": 653
+   },
+   "insdel_space": {
+    "fixed": 73,
+    "kept": 4274,
+    "changed_to_other_error": 78,
+    "new": 185,
+    "new_from_other_error": 179,
+    "insertion_ops_C0": 4120,
+    "insertion_ops_out": 4235,
+    "fix_rate": 0.016497175141242937,
+    "worse_count": 364
+   }
+  }
+ },
+ "kiwi_fix_worse_prespecified_secondary": {
+  "C2": {
+   "a_nonword": {
+    "fix_rate": 0.7683284457478006,
+    "n_utts": 341,
+    "worse_rate": 0.01466275659824047
+   },
+   "b_realword": {
+    "fix_rate": 0.619475138121547,
+    "n_utts": 1448,
+    "worse_rate": 0.013812154696132596
+   },
+   "c_particle": {
+    "fix_rate": 0.22439024390243903,
+    "n_utts": 410,
+    "worse_rate": 0.0024390243902439024
+   },
+   "d_spacing": {
+    "fix_rate": 0.008849557522123894,
+    "n_utts": 1130,
+    "worse_rate": 0.009734513274336283
+   },
+   "e_num_prop": {
+    "fix_rate": 0.3630077787381158,
+    "n_utts": 1157,
+    "worse_rate": 0.018150388936905792
+   },
+   "f_insdel": {
+    "fix_rate": 0.10471204188481675,
+    "n_utts": 191,
+    "worse_rate": 0.015706806282722512
+   },
+   "none": {
+    "break_rate": 0.061084624553039334,
+    "n": 3356
+   }
+  },
+  "C6": {
+   "a_nonword": {
+    "fix_rate": 0.7008797653958945,
+    "n_utts": 341,
+    "worse_rate": 0.002932551319648094
+   },
+   "b_realword": {
+    "fix_rate": 0.5545580110497238,
+    "n_utts": 1448,
+    "worse_rate": 0.011049723756906077
+   },
+   "c_particle": {
+    "fix_rate": 0.17073170731707318,
+    "n_utts": 410,
+    "worse_rate": 0.0
+   },
+   "d_spacing": {
+    "fix_rate": 0.0035398230088495575,
+    "n_utts": 1130,
+    "worse_rate": 0.007964601769911504
+   },
+   "e_num_prop": {
+    "fix_rate": 0.3267070008643042,
+    "n_utts": 1157,
+    "worse_rate": 0.016421780466724288
+   },
+   "f_insdel": {
+    "fix_rate": 0.07329842931937172,
+    "n_utts": 191,
+    "worse_rate": 0.020942408376963352
+   },
+   "none": {
+    "break_rate": 0.04946364719904649,
+    "n": 3356
+   }
+  }
+ },
+ "kiwi_impl_note": "Kiwi «a_nonword» 는 사전 조회가 아니라 hyp 구역 형태소 중 kiwipiepy oov 플래그가 있는 것이다. 유형은 정답↔C0 어절 구역마다 정해지고(src/stats/errtype.py), 우선순위 f>d>e>c>a>b.",
+ "unit_rule": "reports/phase5_plan.md 부록 D"
+}

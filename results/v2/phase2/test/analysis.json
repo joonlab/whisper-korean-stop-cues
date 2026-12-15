@@ -1,0 +1,262 @@
+{
+ "command": ".venv/bin/python scripts/v2/phase2_test_analyze.py",
+ "git_commit": "64293c1d9d9b509bd841c7b207b6f585c545efe7",
+ "mode": "test",
+ "splits": {
+  "test": 8384
+ },
+ "model_sha256": "1158eb1a866c8a95e78776fe4d88f3b5d366b2af3a7513451b3893eb892a6f3b",
+ "n_tokens": 8384,
+ "n_used": 5850,
+ "speaker_118": {
+  "n_tokens": 1721,
+  "n_used": 1084,
+  "n_error_wl3": 5
+ },
+ "q5": {
+  "initial_after_pause": {
+   "n": 337,
+   "accuracy": 0.9021,
+   "balanced_accuracy": 0.6143,
+   "recall": {
+    "lenis": {
+     "recall": 0.968,
+     "n": 281
+    },
+    "aspirated": {
+     "recall": 0.75,
+     "n": 40
+    },
+    "fortis": {
+     "recall": 0.125,
+     "n": 16
+    }
+   }
+  },
+  "other": {
+   "n": 5513,
+   "accuracy": 0.6998,
+   "balanced_accuracy": 0.4719,
+   "recall": {
+    "lenis": {
+     "recall": 0.943,
+     "n": 3613
+    },
+    "aspirated": {
+     "recall": 0.4727,
+     "n": 954
+    },
+    "fortis": {
+     "recall": 0.0,
+     "n": 946
+    }
+   }
+  },
+  "all": {
+   "n": 5850,
+   "accuracy": 0.7115,
+   "balanced_accuracy": 0.4769,
+   "recall": {
+    "lenis": {
+     "recall": 0.9448,
+     "n": 3894
+    },
+    "aspirated": {
+     "recall": 0.4839,
+     "n": 994
+    },
+    "fortis": {
+     "recall": 0.0021,
+     "n": 962
+    }
+   }
+  },
+  "recovery": {
+   "wl3": {
+    "n": 7,
+    "classifier": 0.4286,
+    "baseline_majority": 0.4286,
+    "baseline_prior_random": 0.3813
+   },
+   "wl3t": {
+    "n": 5,
+    "classifier": 0.2,
+    "baseline_majority": 0.4,
+    "baseline_prior_random": 0.363
+   }
+  },
+  "baseline_rule": "다수 범주 = 계수 학습 자료(n_by_class)의 위치 그룹별 최빈 범주, 사전확률 무작위 = 그 그룹의 학습 범주 비율로 무작위 예측했을 때 기대 적중률"
+ },
+ "q4": {
+  "primary_wl3": {
+   "n_error_total": 7,
+   "n_correct_total": 5661,
+   "n_error_used": 7,
+   "strata": {
+    "aspirated|initial_no_pause": {
+     "n_error": 3,
+     "n_correct": 311
+    },
+    "fortis|initial_no_pause": {
+     "n_error": 1,
+     "n_correct": 248
+    },
+    "lenis|initial_no_pause": {
+     "n_error": 3,
+     "n_correct": 1305
+    }
+   },
+   "stratified_auc": 0.5941,
+   "status": "기술만(쓰인 오류 7 < 8, D-V3-4)"
+  },
+  "wl3t_repeat": {
+   "n_error_total": 5,
+   "n_correct_total": 5643,
+   "n_error_used": 5,
+   "strata": {
+    "aspirated|medial": {
+     "n_error": 1,
+     "n_correct": 568
+    },
+    "fortis|medial": {
+     "n_error": 2,
+     "n_correct": 674
+    },
+    "lenis|initial_no_pause": {
+     "n_error": 2,
+     "n_correct": 1305
+    }
+   },
+   "stratified_auc": 0.6986,
+   "status": "기술만(쓰인 오류 5 < 8, D-V3-4)"
+  },
+  "union_wl3_wl3t": {
+   "n_error_total": 9,
+   "n_correct_total": 5592,
+   "n_error_used": 9,
+   "strata": {
+    "aspirated|initial_no_pause": {
+     "n_error": 3,
+     "n_correct": 304
+    },
+    "aspirated|medial": {
+     "n_error": 1,
+     "n_correct": 565
+    },
+    "fortis|initial_no_pause": {
+     "n_error": 1,
+     "n_correct": 244
+    },
+    "fortis|medial": {
+     "n_error": 1,
+     "n_correct": 669
+    },
+    "lenis|initial_no_pause": {
+     "n_error": 3,
+     "n_correct": 1292
+    }
+   },
+   "stratified_auc": 0.6517,
+   "status": "검정",
+   "perm_p_one_sided": 0.06209,
+   "nperm": 10000,
+   "perm_by": "stratum"
+  },
+  "unstratified_auc_wl3": 0.6402,
+  "speaker_stratified_perm_wl3": {
+   "n_error_total": 7,
+   "n_correct_total": 5661,
+   "n_error_used": 7,
+   "strata": {
+    "aspirated|initial_no_pause": {
+     "n_error": 3,
+     "n_correct": 311
+    },
+    "fortis|initial_no_pause": {
+     "n_error": 1,
+     "n_correct": 248
+    },
+    "lenis|initial_no_pause": {
+     "n_error": 3,
+     "n_correct": 1305
+    }
+   },
+   "stratified_auc": 0.5941,
+   "status": "기술만(쓰인 오류 7 < 8, D-V3-4)"
+  },
+  "leave_one_speaker_out_wl3": [
+   {
+    "speaker": "zeroth:104",
+    "stratified_auc": 0.5797,
+    "n_error_used": 6
+   },
+   {
+    "speaker": "zeroth:118",
+    "stratified_auc": 0.7716,
+    "n_error_used": 2
+   },
+   {
+    "speaker": "zeroth:132",
+    "stratified_auc": 0.5422,
+    "n_error_used": 6
+   }
+  ],
+  "without_speaker_118_wl3": {
+   "n_error_total": 2,
+   "n_correct_total": 4609,
+   "n_error_used": 2,
+   "strata": {
+    "aspirated|initial_no_pause": {
+     "n_error": 1,
+     "n_correct": 257
+    },
+    "fortis|initial_no_pause": {
+     "n_error": 1,
+     "n_correct": 202
+    }
+   },
+   "stratified_auc": 0.7716,
+   "status": "기술만(쓰인 오류 2 < 8, D-V3-4)"
+  }
+ },
+ "q6a": {
+  "n": 6,
+  "skipped_no_correct_in_stratum": 0,
+  "median_percentile": 0.2846,
+  "percentiles": [
+   0.0386,
+   0.0552,
+   0.0932,
+   0.4759,
+   0.877,
+   0.9103
+  ],
+  "verdict": "확인 안 됨",
+  "rule": "중앙값 ≤ 0.25 → 확인"
+ },
+ "descriptive_agreement": {
+  "n": 5850,
+  "mae_ms": 14.31,
+  "pearson_r": 0.7291
+ },
+ "descriptive_replication_final": {
+  "E1": "측정기 의존 (A 부분 · AutoVOT 재현)",
+  "E1_depends_on_exclusion": true,
+  "E2": "재현",
+  "E2_depends_on_exclusion": false,
+  "E3": "재현",
+  "E4": "재현"
+ },
+ "replication_same_verdict_as_devtrain": {
+  "devtrain": {
+   "E1": "재현",
+   "E1_depends_on_exclusion": false,
+   "E2": "재현",
+   "E2_depends_on_exclusion": false,
+   "E3": "재현",
+   "E4": "재현"
+  },
+  "same": false,
+  "rule": "E1~E4 판정 문자열이 모두 같으면 «재확인», 하나라도 다르면 «다름»과 그 항목을 쓴다"
+ }
+}

@@ -1,0 +1,431 @@
+\appendix
+
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.05}
+\section{Analysis plans, status of results, and deviations}
+\label{app:plans}
+
+These appendices give method details and the analyses and disclosures that the plans asked for; apart from the $p$ values of the four tested RQ4 contrasts in \cref{tab:rq4sens}, none enters a confirmatory decision.
+The plans for the acoustic test analysis, RQ3, and RQ4 were committed together before the acoustic analysis touched the test set, before the RQ3 confirmation set was scored, and before any RQ4 test output was computed (commit \PlanCommit, \PlanDate).
+Five amendments followed, each committed before the outputs it concerns were computed.
+The post hoc analyses of the correction experiment and the additional checks below were defined in separate documents committed before they were computed (\cref{tab:plans}); committing a definition fixes it, and the results remain post hoc.
+The direction count of \cref{sec:rq1} is the exception: it was computed during revision from stored outputs, without a committed definition.
+
+\paragraph{Status.}
+Confirmatory results come from tests planned before the test-set evaluation.
+Secondary results were defined before the evaluation and are reported with CIs; where a plan asked for a $p$ value we give it without a decision.
+Post hoc results were defined after the relevant outputs had been seen and are reported with point estimates and CIs.
+Descriptive results summarize existing values.
+\Cref{tab:status} lists the status of each result.
+
+\paragraph{Test-set values seen before the plans.}
+Before commit \PlanCommit, we had seen the text error counts of \cref{sec:rq1}, the CERs of the correction experiment, and the share of boundary tensification among surface fortis opportunities, which we saw on development and test data before choosing the spelling-based denominator (the development share alone leads to the same choice).
+The decision rule of \cref{sec:rq1} was written after one development value had been seen, when the series confusions of the correction experiment had not been counted.
+The targeted metrics of RQ4 were chosen after the zero-shot test error rates of large-v3 and large-v3-turbo had been seen.
+
+\paragraph{Deviations.}
+Free transcription (\cref{sec:rq3}) was defined as secondary before any confirmation scoring.
+Its details were committed before it was run, but both took place after the forced-choice scoring.
+For the shuffled-label contrasts of RQ4, which the plan gives weight zero and leaves untested, the analysis code reported a test status and the verdict sentence of another outcome; we follow the plan and report the values as descriptive, and the decisions are unchanged because a hypothesis with weight zero cannot be rejected.
+The seed-wise directions of the RQ4 contrasts, which the plan asked for, were computed from stored rates after the main analysis.
+A union of the error tokens of the two engines in the acoustic test analysis is reported only as a description (\cref{app:measurement}).
+
+\paragraph{Additional post hoc checks.}
+Four analyses were added after the main analyses were complete; their definitions were committed before computation (commit \ReviewPlanCommit, \ReviewPlanDate), they use stored outputs only, and they change no confirmatory decision.
+They are two sets of cue-weight variants (extreme VOT steps dropped; other VOT scales; \cref{tab:posthoc}), the counts of confusions introduced by correction (\cref{sec:rq2}), and the output differences between fine-tuned runs (\cref{app:finetune}).
+
+\paragraph{Not run.}
+The plans also listed analyses that were not run or did not apply: large-v3-turbo fine-tuning with low-rank adapters (optional); counts of added and deleted codas; an F0-attribution check, which applied only if the F0-adapter contrast was rejected; the cross-entropy of the shuffled-label head against the true labels; and an F0 dependence of RQ3 in babble and a layer-wise probe of self-supervised models, which the RQ3 plan ruled out.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}X l l}
+\toprule
+Result & Section & Status \\
+\midrule
+Series confusions: shares, rates per opportunity & \ref{sec:rq1} & secondary \\
+Series confusions by category and position & \ref{sec:rq1} & descriptive \\
+Direction of series confusions & \ref{sec:rq1} & post hoc \\
+Coda-substitution share & \ref{sec:rq1} & post hoc \\
+Confusions fixed by full correction & \ref{sec:rq2} & secondary \\
+Confusions introduced; fixed share by word class & \ref{sec:rq2} & post hoc \\
+Cost-matched and log-prob comparisons & \ref{sec:rq2} & post hoc \\
+Trailing hallucinations, guard, decoding & \ref{sec:rq2}, \ref{app:earlier} & post hoc \\
+CER and cost of the correction conditions & \ref{sec:rq2}, \ref{app:earlier} & descriptive \\
+Measurement agreement, literature patterns & \ref{sec:data-acoustic} & descriptive \\
+Cue weights of the pretrained models & \ref{sec:rq3} & confirmatory \\
+Cue-weight variants & \ref{sec:rq3}, \ref{app:cue} & post hoc \\
+Amendment checks; lexical preferences & \ref{sec:rq3}, \ref{app:cue} & descriptive \\
+Interaction slopes at the mean stimulus & \ref{sec:rq3}, \ref{app:cue} & post hoc \\
+Free transcription; model differences & \ref{sec:rq3}, \ref{app:cue} & secondary \\
+Four tested RQ4 contrasts & \ref{sec:rq4} & confirmatory \\
+RQ4 sensitivity, last checkpoint, CER non-inferiority, $w_{\mathrm{F0}}$ after fine-tuning & \ref{sec:rq4}, \ref{app:finetune} & secondary \\
+Shuffled-label contrasts; seed-wise values & \ref{sec:rq4}, \ref{app:finetune} & descriptive \\
+Output differences between runs & \ref{sec:rq4}, \ref{app:finetune} & post hoc \\
+CER after fine-tuning; costs & \ref{sec:rq4} & descriptive \\
+Acoustic test analysis (not run) & \ref{app:measurement} & descriptive \\
+\bottomrule
+\end{tabularx}
+\caption{Status of the reported results.}
+\label{tab:status}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}X l l}
+\toprule
+Document & Commit & Date \\
+\midrule
+Plans: acoustic test analysis, RQ3, RQ4 & \PlanAcousticCommit & \PlanAcousticDate \\
+RQ3 scoring: which tokens are summed; computation backend & \AmendOneCommit & \AmendOneDate \\
+RQ3 stimuli: measurement range of the manipulation check & \AmendTwoCommit & \AmendTwoDate \\
+RQ3: added descriptive analyses (confirmatory test unchanged) & \AmendThreeCommit & \AmendThreeDate \\
+RQ4: mechanism check and last-checkpoint description added & \AmendFourCommit & \AmendFourDate \\
+RQ4: separate learning rate for the new modules & \AmendFiveCommit & \AmendFiveDate \\
+Post hoc analyses of the correction experiment & \PostHocPlanCommit & \PostHocPlanDate \\
+Additional post hoc checks & \ReviewPlanCommit & \ReviewPlanDate \\
+\bottomrule
+\end{tabularx}
+\caption{Analysis plans and amendments, with the first commit of each document.}
+\label{tab:plans}
+\end{table}
+
+\section{Acoustic measurement}
+\label{app:measurement}
+
+Our main measurer detects the release as the largest 3-ms rise of energy above 2~kHz and the onset of voicing as the start of 20~ms of continuous autocorrelation voicing with low-frequency energy within 15~dB of its maximum.
+Tokens were excluded by rules fixed before measurement: failed alignment or word mapping, no detectable release or onset of voicing, a measurement that moves by more than 5~ms when the analysis window is shifted by 20~ms, a release at the window edge, and aligned stop segments shorter than 20~ms. % num-ok: plan constant, reports/phase2_plan.md 10.4 rule 5 (MFA stop interval < 20 ms)
+
+In \cref{fig:validity}a, AutoVOT was \AgreeBias~ms longer on average.
+The lower edge of the plot comes from AutoVOT's minimum VOT of 15~ms; the upper edge comes from tokens, mostly word-medial lenis stops voiced during closure, for which the main measurer found voicing at the release while AutoVOT, which assumes a voiceless stop, returned a positive value.
+We kept the main measurer as primary because it was fixed before measurement, measures voiced as well as voiceless onsets, and reproduced all four literature patterns on the development and training set; \cref{tab:posthoc} gives the cue weights with an AutoVOT-based scale.
+\Cref{fig:errtype} compares the error classes of the correction experiment, assigned by a rule classifier built on the Kiwi analyzer, with the classes of \cref{sec:rq1}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/v2/v7_F6_measurement_validity.pdf}
+\caption{(a) Difference between the two VOT measurers against their mean for development and training tokens; the solid line is the mean difference and the dashed lines are the 95\% limits of agreement. (b) VOT and (c) onset F0 of lenis, aspirated, and fortis stops and affricates in two of the three position classes, word-initial after a pause and word-medial, with token counts; word-initial tokens without a preceding pause are not shown. Status: descriptive.}
+\label{fig:validity}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/v2/v7_F11_errtype_cross.pdf}
+\caption{Character errors on the test set cross-classified by the rule classes of the correction experiment (rows) and the onset, coda, and vowel classes of \cref{sec:rq1} (columns). Status: post hoc.}
+\label{fig:errtype}
+\end{figure*}
+
+\paragraph{Acoustic test analysis.}
+The planned confirmatory test asked whether the series confusions of large-v3 fall on tokens that a frozen two-cue linear classifier (VOT and F0, fixed on development and training tokens) finds ambiguous, using the AUC of the classifier's confidence for error against correct tokens, stratified by category and position, with a one-sided within-stratum permutation test at level 0.05 and a minimum of 8 error tokens; the plan called it a low-powered test (power \PtPower{} at 8 tokens and a true AUC of 0.595).
+Only \AcuErrUsed{} error tokens were usable (\PtSpkErr{} from one speaker), so the test was not run.
+Descriptively, the stratified AUC was \PtAuc{} (unstratified \PtAucUnstrat), \PtAucNoSpk{} without that speaker (\PtErrNoSpk{} tokens), and \PtLosoLo--\PtLosoHi{} with one of the three speakers with errors left out; for large-v3-turbo it was \PtWltAuc{} (\PtWltErr{} tokens), and for the union of the two engines \PtUnionAuc{} (\PtUnionErr{} tokens, permutation $p$ \PtUnionP).
+The classifier recovered the surface category of the test tokens with an accuracy of \PtQfAcc{} (balanced \PtQfBal; recall \PtQfRecLen{} lenis, \PtQfRecAsp{} aspirated, \PtQfRecFor{} fortis), so the two cues did not separate fortis tokens; for the intended category of error tokens it scored \PtRecWl{} and \PtRecWlt{} against majority baselines of \PtRecMajWl{} and \PtRecMajWlt.
+The median percentile of the \PtQsN{} error tokens classed as acoustic substitutions within their category's distribution was \PtQsMed, so the pre-specified check of a median at or below 0.25 was not met.
+
+\section{Text-only correction experiment}
+\label{app:earlier}
+
+\Cref{tab:names} maps the names in this paper to the labels in the analysis plans and records.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}X l}
+\toprule
+Name in this paper & Label in the records \\
+\midrule
+no correction & C0 \\
+rule edits only & C1 \\
+full correction & C2 \\
+random routing (expected value) & C3 \\
+log-prob routing & C4 \\
+judge routing & C5 \\
+rule-plus-judge routing & C6 \\
+error-count oracle & C7 \\
+stronger corrector (\texttt{\ModelStrong}) & g38f \\
+cheaper corrector (\texttt{\ModelCheap}) & g35fl \\
+large-v3 / large-v3-turbo engine & wl3 / wl3t \\
+\bottomrule
+\end{tabularx}
+\caption{Condition names.}
+\label{tab:names}
+\end{table}
+
+\input{tables_v2/t2_rq2}
+
+\paragraph{Design.}
+The plan of the experiment tested rule-plus-judge routing against random routing at the same call rate, against no correction, and for non-inferiority to full correction.
+The rule flag was selected on development data from a set of Korean text rules: a rule was kept if its mean single-rule area under the ROC curve over the four layers was at least 0.55, or if it raised weighted precision by at least 0.10 over the base rate with at least 20 flagged utterance-layers, and in either case if it flagged fewer than 10\% of normalized development references.
+Only the numeral-and-unit rule passed.
+A guard, chosen on development data, kept the original transcript whenever the corrector changed more than 30\% of its characters.
+
+\paragraph{Non-inferiority.}
+The plan interpreted the non-inferiority test only if full correction lowered CER with a lower confidence limit above \CondGThresh{} percentage points.
+With the stronger corrector the gain was \CondGDeltaStrong{} percentage points (lower limit \CondGLoStrong), so the test was interpretable; with the cheaper corrector it was \CondGDeltaCheap{} (lower limit \CondGLoCheap), so it was not.
+
+\paragraph{Whitespace.}
+With the stronger corrector, the CER difference between rule-plus-judge routing and full correction was \WsMain{} percentage points under the normalization of \cref{sec:data-scoring}, \WsNfcStrip{} under Unicode NFC with leading and trailing spaces removed, and \WsNfcOnly{} under NFC alone, against a non-inferiority margin of \WsMargin.
+The last value differs because Whisper writes a leading space before almost every transcript, which counts as an insertion only in uncorrected outputs.
+
+\paragraph{Trailing hallucinations and the guard.}
+In the large-v3 clean layer the cheaper corrector made a net gain of \GainEditsCheapClean{} characters: \TailEditsCheapClean{} from deleted trailing hallucinations, \TailRestCheapClean{} in the rest of those transcripts, and \TailOutsideCheapClean{} in all other utterances (\cref{fig:tail}).
+The guard blocked a tail deletion in \GuardBlockedCheap{} utterances with the cheaper corrector and \GuardBlockedStrong{} with the stronger one.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/v2/v7_F8_tail_guard.pdf}
+\caption{(a, b) Gain of full correction in each layer, split into deleted trailing hallucination, the rest of the utterances that had such a tail, and all other utterances. In (b), the tail share in the large-v3 clean layer exceeds 100\% because the rest of the tail utterances had a negative net gain. (c) CER without minus with the length guard, with 95\% CIs over \ClusterN{} clusters. Status: post hoc.}
+\label{fig:tail}
+\end{figure*}
+
+\paragraph{Decoding settings.}
+The library's default settings, which add temperature fallback and conditioning on previous text, raised the uncorrected CER on large-v3 clean audio by \DecOneNoCorrLargeClean{} percentage points [\DecOneNoCorrLargeCleanLo, \DecOneNoCorrLargeCleanHi]; in the outputs, trailing hallucinations became repeated sentences, which the corrector did not remove (\cref{tab:decoding,fig:decoding}).
+
+\input{tables_v2/t4_decoding}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/v2/v7_F10_decoding_settings.pdf}
+\caption{Test CER without correction (open markers) and with full correction by the cheaper corrector (filled markers) under three decoding settings; numbers on the right count utterances with a trailing hallucination. Status: post hoc.}
+\label{fig:decoding}
+\end{figure*}
+
+\section{Cue-weight analysis}
+\label{app:cue}
+
+\paragraph{RQ3 stimuli.}
+VOT was shortened by cutting out the middle of the aspiration and lengthened by inserting, in temporal order, 20-ms stretches from different positions within it, with cuts at zero crossings and 2-ms linear cross-fades; in \PqOverlap{} of the \PqStimAll{} stimuli the inserted stretches overlapped in the source.
+F0 was shifted with Praat; the range was set from the productions, in which lenis and aspirated onsets differed in F0 level over the vowel and by \FzContourDiff{} semitones in onset-minus-midpoint F0.
+Items that failed the resynthesis check were removed whole: \PqItemFailZD{} of \PqItemNZD{} Zeroth-Korean development, \PqItemFailZT{} of \PqItemNZT{} training, and \PqItemFailFD{} of \PqItemNFD{} FLEURS items (\cref{tab:stimex}).
+Exclusions for VOT error concentrated at the lowest F0 step, leaving \PqKeptFzM{} stimuli at $-6.5$ semitones against \PqKeptFzZ{} at 0.
+Re-measuring the \PqRemN{} original tokens with a widened pitch range changed VOT by more than 5~ms for \PqRemVot{} and F0 by more than one semitone for \PqRemFz.
+Development stimuli scored on CPU and on the Apple GPU backend differed in $L$ by at most \PqDlSmall, \PqDlLarge, and \PqDlTurbo{} $\times 10^{-3}$ nats; the confirmation set was scored on CPU.
+
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}X r r r}
+\toprule
+Stimuli & Zeroth dev & Zeroth train & FLEURS dev \\
+\midrule
+Resynthesis check failed & \PqExRsZD & \PqExRsZT & \PqExRsFD \\
+VOT off target & \PqExVotZD & \PqExVotZT & \PqExVotFD \\
+F0 off target & \PqExFzZD & \PqExFzZT & \PqExFzFD \\
+Vowel lost voiced frames & \PqExVdZD & \PqExVdZT & \PqExVdFD \\
+Item with fewer than 20 left & \PqExLtZD & \PqExLtZT & \PqExLtFD \\
+Kept & \PqExKeptZD & \PqExKeptZT & \PqExKeptFD \\
+\bottomrule
+\end{tabularx}
+\caption{RQ3 stimuli excluded by the pre-specified checks, by source stratum (development and confirmation items together). Status: descriptive.}
+\label{tab:stimex}
+\end{table}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{l c c c}
+\toprule
+Check & small & large-v3 & large-v3-turbo \\
+\midrule
+Main effects with a VOT $\times$ F0 interaction & \AmIxWSmall{} [\AmIxLoSmall, \AmIxHiSmall] & \AmIxWLarge{} [\AmIxLoLarge, \AmIxHiLarge] & \AmIxWTurbo{} [\AmIxLoTurbo, \AmIxHiTurbo] \\
+Shortening-seam spectral distance as covariate & \AmSeamWSmall{} [\AmSeamLoSmall, \AmSeamHiSmall] & \AmSeamWLarge{} [\AmSeamLoLarge, \AmSeamHiLarge] & \AmSeamWTurbo{} [\AmSeamLoTurbo, \AmSeamHiTurbo] \\
+Zeroth-Korean items only, speaker clusters & \AmZoWSmall{} [\AmZoLoSmall, \AmZoHiSmall] & \AmZoWLarge{} [\AmZoLoLarge, \AmZoHiLarge] & \AmZoWTurbo{} [\AmZoLoTurbo, \AmZoHiTurbo] \\
+Items with a lenis original only & \AmLenOnlyWSmall{} [\AmLenOnlyLoSmall, \AmLenOnlyHiSmall] & \AmLenOnlyWLarge{} [\AmLenOnlyLoLarge, \AmLenOnlyHiLarge] & \AmLenOnlyWTurbo{} [\AmLenOnlyLoTurbo, \AmLenOnlyHiTurbo] \\
+Items with an aspirated original only & \AmAspOnlyWSmall{} [\AmAspOnlyLoSmall, \AmAspOnlyHiSmall] & \AmAspOnlyWLarge{} [\AmAspOnlyLoLarge, \AmAspOnlyHiLarge] & \AmAspOnlyWTurbo{} [\AmAspOnlyLoTurbo, \AmAspOnlyHiTurbo] \\
+\bottomrule
+\end{tabular}
+\caption{F0 weights $w_{\mathrm{F0}}$ in the checks of the third plan amendment, with 95\% bootstrap CIs over items (over Zeroth-Korean speakers in the Zeroth-only row). Status: descriptive.}
+\label{tab:amend3}
+\end{table*}
+
+\paragraph{RQ3 model checks.}
+The third amendment fixed five descriptive checks after the development items had been scored and before the confirmation set was scored (\cref{tab:amend3}).
+The VOT $\times$ F0 interaction coefficient was \AmIxBSmall{} [\AmIxBLoSmall, \AmIxBHiSmall], \AmIxBLarge{} [\AmIxBLoLarge, \AmIxBHiLarge], and \AmIxBTurbo{} [\AmIxBLoTurbo, \AmIxBHiTurbo] log-odds per squared standard deviation for small, large-v3, and large-v3-turbo.
+In that model VOT was scaled but not centred; the weights from its slopes at the mean confirmation stimulus (VOT \PqMeanVot~ms; \PhIxMeanWSmall, \PhIxMeanWLarge, \PhIxMeanWTurbo) were computed after the confirmation results were known.
+In the two pre-specified saturation checks (secondary), the F0 weight on the central part of the grid was \PqSatCenSmall, \PqSatCenLarge, and \PqSatCenTurbo, less than 0.1 above the main values, and a binomial model of $\sigma(L)$ gave \PqSatGlmSmall, \PqSatGlmLarge, and \PqSatGlmTurbo, but \PqSatShareSmall--\PqSatShareLarge\% of stimuli had $\sigma(L)$ below 0.01 or above 0.99, where that model has little information.
+The differences in $w_{\mathrm{F0}}$ were \PqDiffLS{} [\PqDiffLSLo, \PqDiffLSHi] for large-v3 minus small and \PqDiffTL{} [\PqDiffTLLo, \PqDiffTLHi] for large-v3-turbo minus large-v3.
+The 50\% crossing of the per-item boundary was undefined for \PqBndUndefSmall, \PqBndUndefLarge, and \PqBndUndefTurbo{} of \PqBndTotSmall{} (item, F0 step) curves, so we report no boundaries.
+The median item intercept was \PqIcLenSmall, \PqIcLenLarge, and \PqIcLenTurbo{} log-odds for lenis items and \PqIcAspSmall, \PqIcAspLarge, and \PqIcAspTurbo{} for aspirated items.
+The Spearman correlation of item VOT slopes with absolute item intercepts was \PqRhoVSmall, \PqRhoVLarge, and \PqRhoVTurbo; the amendment fixed that a negative correlation of the F0 slopes qualifies the interpretation of $w_{\mathrm{F0}}$, as \cref{sec:rq3-results} does.
+
+\paragraph{Cue-weight variants.}
+\Cref{tab:posthoc} refits the model of \cref{sec:rq3} without the extreme VOT steps and re-expresses the estimates with other VOT scales: AutoVOT on the same tokens, and either measurer on stops only (\PhStopsLenisN{} lenis and \PhStopsAspN{} aspirated), since affricates are \PqAffItems{} of the \RqThreeItems{} items.
+Dropping both extreme steps lowered the estimates by a few hundredths; every alternative scale was smaller than the main one and raised $w_{\mathrm{F0}}$, with ideal-observer weights of \PhScaleAutoIdeal, \PhScaleStopsIdeal, and \PhScaleAutoStopsIdeal.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{l c c c}
+\toprule
+Variant & small & large-v3 & large-v3-turbo \\
+\midrule
+Main analysis (\cref{tab:rq3}) & \WfZeroSmall{} [\WfZeroLoSmall, \WfZeroHiSmall] & \WfZeroLarge{} [\WfZeroLoLarge, \WfZeroHiLarge] & \WfZeroTurbo{} [\WfZeroLoTurbo, \WfZeroHiTurbo] \\
+25~ms step dropped (\PhDropOneN{} stimuli) & \PhDropOneWSmall{} [\PhDropOneLoSmall, \PhDropOneHiSmall] & \PhDropOneWLarge{} [\PhDropOneLoLarge, \PhDropOneHiLarge] & \PhDropOneWTurbo{} [\PhDropOneLoTurbo, \PhDropOneHiTurbo] \\
+25 and 100~ms steps dropped (\PhDropTwoN{} stimuli) & \PhDropTwoWSmall{} [\PhDropTwoLoSmall, \PhDropTwoHiSmall] & \PhDropTwoWLarge{} [\PhDropTwoLoLarge, \PhDropTwoHiLarge] & \PhDropTwoWTurbo{} [\PhDropTwoLoTurbo, \PhDropTwoHiTurbo] \\
+VOT scale from AutoVOT (SD \PhScaleAutoSD~ms) & \PhScaleAutoWSmall{} [\PhScaleAutoLoSmall, \PhScaleAutoHiSmall] & \PhScaleAutoWLarge{} [\PhScaleAutoLoLarge, \PhScaleAutoHiLarge] & \PhScaleAutoWTurbo{} [\PhScaleAutoLoTurbo, \PhScaleAutoHiTurbo] \\
+Main measurer, stops only (SD \PhScaleStopsSD~ms) & \PhScaleStopsWSmall{} [\PhScaleStopsLoSmall, \PhScaleStopsHiSmall] & \PhScaleStopsWLarge{} [\PhScaleStopsLoLarge, \PhScaleStopsHiLarge] & \PhScaleStopsWTurbo{} [\PhScaleStopsLoTurbo, \PhScaleStopsHiTurbo] \\
+AutoVOT, stops only (SD \PhScaleAutoStopsSD~ms) & \PhScaleAutoStopsWSmall{} [\PhScaleAutoStopsLoSmall, \PhScaleAutoStopsHiSmall] & \PhScaleAutoStopsWLarge{} [\PhScaleAutoStopsLoLarge, \PhScaleAutoStopsHiLarge] & \PhScaleAutoStopsWTurbo{} [\PhScaleAutoStopsLoTurbo, \PhScaleAutoStopsHiTurbo] \\
+\bottomrule
+\end{tabular}
+\caption{Variants of the F0 weight $w_{\mathrm{F0}}$ with 95\% item-bootstrap CIs (2,000 resamples). Status: post hoc, except the first row (confirmatory).}
+\label{tab:posthoc}
+\end{table*}
+
+\paragraph{Free transcription.}
+\Cref{fig:free} compares the free and forced choices cell by cell.
+Outputs other than a lenis or aspirated onset were most frequent at the shortest VOT step, where most of the aspiration had been cut out, which suggests an artefact of the resynthesis.
+The free-transcription weights come from a conditional logit, a different model from the forced-choice weights, and we did not test the difference.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/v2/v7_F12_free_vs_forced.pdf}
+\caption{Free transcription of the confirmation stimuli. Top: share of aspirated spellings among lenis or aspirated outputs in each cell of the manipulation grid against the mean forced-choice probability of the aspirated spelling. Bottom: share of other outputs per cell. Status: secondary.}
+\label{fig:free}
+\end{figure*}
+
+\section{Fine-tuning}
+\label{app:finetune}
+
+\paragraph{Training details.}
+The backbone learning rate was 3e-6 with a warm-up of 50 updates and a constant rate after it; each update used \FtEffBatch{} utterances in single precision.
+Development loss was evaluated every 50 steps, and the checkpoint with the lowest loss was used; it had seen \FtSeenUtts{} of the \FtTrainUtts{} utterances of the 10-hour subset.
+The auxiliary-loss weight was 0.1, chosen from 0.1, 0.3, and 1.0.
+
+Development diagnostics before any test output showed that the new modules hardly changed at the shared learning rate, so the fifth amendment gave them a separate learning rate, chosen from 3e-5, 3e-4, and 3e-3 (10, 100, and 1,000 times the backbone rate) with one seed at 1 hour.
+Among values whose checkpoint met a pre-specified mechanism criterion (auxiliary cross-entropy below the class-prior baseline; shuffling F0 changing the greedy output of at least four of 64 development utterances), the value with the lowest development CER was taken.
+Only the highest value met the criterion for either module; with it, shuffling F0 changed the output of \PfFzChanged{} of 64 development utterances.
+The shuffled-label head used the auxiliary head's value.
+Gradient norms were clipped separately for the backbone and the new modules, so the backbone update was the same as in standard fine-tuning.
+
+The cloud price (checked on 2026-11-27) comes from a price table without a region label, although the plan named the us-central1 region; the A100 is faster than the laptop GPU, so the cloud cost is an upper bound.
+The real-time factor was measured once on development data.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/v2/v7_F4_size_gain_cost.pdf}
+\caption{(a) Series confusions per opportunity for each condition after training on 1 and 10 hours (seed means; small markers are single seeds; only two training sizes). (b) Relative reduction against standard fine-tuning versus training time per run. Status: descriptive summary of the confirmatory data.}
+\label{fig:costs}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/v2/v7_F9_mechanism_curves.pdf}
+\caption{(a) Cross-entropy of the auxiliary head on 64 fixed training utterances during training, with the class prior as reference; the dashed curve is a run with the earlier setting (no separate learning rate for the head), which was replaced before the confirmatory runs and is shown for reference only. (b) Frame recall of each category for the auxiliary head at 10 hours. The vertical line marks the checkpoint used for the confirmatory comparison. Status: secondary.}
+\label{fig:mechanism}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l r r r r r r}
+\toprule
+ & \multicolumn{2}{c}{Auxiliary head vs.\ standard} & \multicolumn{2}{c}{F0 adapter vs.\ standard} & \multicolumn{2}{c}{Auxiliary vs.\ shuffled-label head} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & series & coda & series & coda & series & coda \\
+\midrule
+Cluster sign-flip $p$ (one-sided) & \PfKOneSP & \PfKOneCP & \PfKTwoSP & \PfKTwoCP & \PfKThreeSP & \PfKThreeCP \\
+Clean audio only & \PfKOneSClean & \PfKOneCClean & \PfKTwoSClean & \PfKTwoCClean & \PfKThreeSClean & \PfKThreeCClean \\
+Zeroth-Korean only & \PfKOneSZo & \PfKOneCZo & \PfKTwoSZo & \PfKTwoCZo & \PfKThreeSZo & \PfKThreeCZo \\
+FLEURS only & \PfKOneSFl & \PfKOneCFl & \PfKTwoSFl & \PfKTwoCFl & \PfKThreeSFl & \PfKThreeCFl \\
+FLEURS sentence-group clusters & \PfKOneSSent & \PfKOneCSent & \PfKTwoSSent & \PfKTwoCSent & \PfKThreeSSent & \PfKThreeCSent \\
+\quad its $p$ & \PfKOneSSentP & \PfKOneCSentP & \PfKTwoSSentP & \PfKTwoCSentP & \PfKThreeSSentP & \PfKThreeCSentP \\
+One test speaker left out, lowest & \PfKOneSLosoLo & \PfKOneCLosoLo & \PfKTwoSLosoLo & \PfKTwoCLosoLo & \PfKThreeSLosoLo & \PfKThreeCLosoLo \\
+One test speaker left out, highest & \PfKOneSLosoHi & \PfKOneCLosoHi & \PfKTwoSLosoHi & \PfKTwoCLosoHi & \PfKThreeSLosoHi & \PfKThreeCLosoHi \\
+Last checkpoint & \PlKOneS & \PlKOneC & \PlKTwoS & \PlKTwoC & \PlKThreeS & \PlKThreeC \\
+\quad interval, lower & \PlKOneSLo & \PlKOneCLo & \PlKTwoSLo & \PlKTwoCLo & \PlKThreeSLo & \PlKThreeCLo \\
+\quad interval, upper & \PlKOneSHi & \PlKOneCHi & \PlKTwoSHi & \PlKTwoCHi & \PlKThreeSHi & \PlKThreeCHi \\
+\bottomrule
+\end{tabular}
+\caption{RQ4 at 10 hours: one-sided $p$ of the main analysis, pre-specified variants as relative reductions in \% (positive = fewer errors with the first-named condition), and the description at the last checkpoint. The shuffled-label contrasts were not tested (weight zero), so their $p$ is descriptive, and their last-checkpoint values were computed regardless of the auxiliary-head result. The last-checkpoint interval is the wider of a cluster bootstrap and a grouped jackknife. Status: $p$ of the four tested contrasts confirmatory, the rest secondary.}
+\label{tab:rq4sens}
+\end{table*}
+
+\paragraph{RQ4 seed-wise values and sensitivity.}
+For series confusions, the seed-wise relative reductions were \SeedKTwoSOne, \SeedKTwoSTwo, and \SeedKTwoSThree\% for the F0 adapter and \SeedKOneSOne, \SeedKOneSTwo, and \SeedKOneSThree\% for the auxiliary head; for coda substitutions, \SeedKTwoCOne, \SeedKTwoCTwo, and \SeedKTwoCThree\% and \SeedKOneCOne, \SeedKOneCTwo, and \SeedKOneCThree\%.
+In \cref{tab:rq4sens}, the series-confusion estimates of the tested contrasts kept their sign in every variant, and the coda estimates, all close to zero, changed sign in some; in clean audio alone the coda contrast of the F0 adapter was \RqFourKTwoCCleanRel\%.
+About \PfKOneSNoisy\% of events came from the babble layer, and Zeroth-Korean supplied \PfOppZeroth\% of the series opportunities.
+The planned power calculation at the development base rate of large-v3 on clean audio (\PfMdeBaseLow\%) gave a smallest detectable relative reduction (power 0.8) of \PfMdeSerLow\% for series confusions, and \PfMdeSerMid\% at a base rate of 0.5\%, near the rates of the fine-tuned models.
+No run met the pre-specified exclusion rule.
+With the secondary, surface-based denominator, series confusions per opportunity were \PfSurfZs\% for zero-shot whisper-small and \PfSurfStd, \PfSurfAux, \PfSurfFz, and \PfSurfShuf\% for the four conditions at 10 hours.
+CER non-inferiority was not shown at the descriptive margin of 0.10 percentage points either.
+The one-sided bootstrap $p$ of the 10-hour difference in $w_{\mathrm{F0}}$ after fine-tuning was \PqFtLinkP, the smallest possible with \PqFtB{} replicates, outside the Holm family and without a decision threshold.
+
+\paragraph{RQ4 mechanism and tuning.}
+At 1 hour the auxiliary head reached a cross-entropy of \PmAuxOneCe{} nats against a class prior of \PmAuxOnePrior{} and a frame accuracy of \PmAuxOneAcc{} against \PmAuxOneMaj{} for the majority class (10 hours: \PmAuxTenCe, \PmAuxTenPrior, \PmAuxTenAcc, \PmAuxTenMaj).
+The shuffled-label head stayed at \PmShufOneCe{} against \PmShufOnePrior{} (accuracy \PmShufOneAcc{} against \PmShufOneMaj) at 1 hour and \PmShufTenCe{} against \PmShufTenPrior{} at 10 hours, on its shuffled labels.
+The selected F0-adapter value contributed \PfFzRatio\% of the layer-0 hidden state and was taken although its development CER (\PfFzCerSel\%) was higher than that of a value that failed the mechanism criterion (\PfFzCerLow\%), as the selection rule specifies.
+\Cref{tab:tuning} lists the development tuning runs; the development values of the knowledge conditions are optimistic because they were selected on the same data, and the test comparisons do not use them.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\columnwidth}{l r >{\raggedright\arraybackslash}X}
+\toprule
+Condition & Runs & What was tuned \\
+\midrule
+Standard & \PfTuneStd & backbone learning rate \\
+Auxiliary head & \PfTuneAux & loss weight; new-module learning rate \\
+F0 adapter & \PfTuneFz & new-module learning rate \\
+Shuffled-label head & 0 & takes the auxiliary head's values \\
+\bottomrule
+\end{tabularx}
+\caption{Development tuning runs per RQ4 condition (1 hour, seed 0); the other conditions inherit the backbone settings from the standard runs. Status: descriptive.}
+\label{tab:tuning}
+\end{table}
+
+\paragraph{Output differences between fine-tuned runs.}
+Over the test utterances in both layers, the transcripts of same-seed auxiliary-head and standard runs differed for \AFourAuxStd\% of utterance-layers and those of F0-adapter and standard runs for \AFourFzStd\%.
+Between two seeds of the same condition they differed for \AFourSeedStd\% (standard), \AFourSeedAux\% (auxiliary head), and \AFourSeedFz\% (F0 adapter), averaged over the three seed pairs.
+
+\FloatBarrier
+\section{Software, models, and prompts}
+\label{app:prompts}
+
+\paragraph{Versions.}
+Recognition used mlx-whisper 0.4.3 with the community conversions \nolinkurl{mlx-community/whisper-large-v3-mlx} and \nolinkurl{mlx-community/whisper-large-v3-turbo}; RQ3 and RQ4 used \nolinkurl{openai/whisper-small} at revision \texttt{973afd2}.
+Alignment used the Montreal Forced Aligner 3.4.5 with its Korean acoustic model 3.0 and dictionary; acoustic measurement used Parselmouth 0.4.7 and AutoVOT 0.94.1; fine-tuning used PyTorch 2.14.1 and Transformers 5.24.1.
+
+\paragraph{Correction prompt.}
+All correction conditions used the same prompt; the transcript is inserted at \texttt{\{transcript\}}.
+An English translation follows the prompt.
+
+\begin{promptquote}
+\kr{다음은 한국어 음성을 자동 음성 인식으로 받아 적은 전사 한 줄입니다. 오디오는 없습니다.}\\[2pt]
+\kr{할 일: 소리를 잘못 알아들어 생긴 것으로 보이는 인식 오류만 최소한으로 고치세요.}\\
+\kr{- 고칠 곳이 없거나 확신이 없으면 전사를 바꾸지 말고 그대로 출력하세요.}\\
+\kr{- 새 내용을 더하지 말고, 문장을 다듬거나 어순·말투를 바꾸지 마세요.}\\
+\kr{- 인식 오류가 아닌 표기 차이(숫자 표기 방식, 띄어쓰기, 문장부호)는 고치지 마세요.}\\
+\kr{- 출력은 고친 전사 한 줄뿐입니다. 설명, 따옴표, 머리말을 붙이지 마세요.}\\[2pt]
+\kr{전사:}\\
+\texttt{\{transcript\}}
+\end{promptquote}
+
+\begin{promptquote}
+The following is one line of a transcript of Korean speech produced by automatic speech recognition. There is no audio.\\[2pt]
+Task: correct, minimally, only the recognition errors that appear to come from mishearing.\\
+- If there is nothing to correct or you are not sure, output the transcript unchanged.\\
+- Do not add content, and do not polish the sentence or change word order or style.\\
+- Do not correct differences of notation that are not recognition errors (number format, spacing, punctuation).\\
+- Output only the corrected transcript as one line, without explanations, quotation marks, or a preamble.\\[2pt]
+Transcript:\\
+\texttt{\{transcript\}}
+\end{promptquote}
+
+\paragraph{Judge questions.}
+The judge model answered binary questions about each transcript; the routers used the first four.
+Rule-plus-judge routing added a line with the positions flagged by the rule.
+English translations follow the questions.
+
+\noindent\begin{minipage}{\columnwidth}
+\begin{promptquote}
+\kr{전사: «…»}\\[2pt]
+\kr{이 전사의 어절 가운데 한국어 단어로 성립하지 않거나 형태가 어색한 것이 있는가?} (\kr{있음} / \kr{없음})\\
+\kr{이 전사의 조사·어미 호응과 어순이 한국어 문장으로 자연스러운가?} (\kr{어색함} / \kr{자연스러움})\\
+\kr{이 전사에 문맥상 뜻이 통하지 않거나 주변 단어와 어울리지 않는 단어가 있는가?} (\kr{있음} / \kr{없음})\\
+\kr{이 전사의 고유명사·숫자·단위 표기 가운데 소리를 잘못 받아 적은 것으로 보이는 것이 있는가?} (\kr{있음} / \kr{없음})\\
+\kr{이 전사에, 한국어에 실제로 있는 단어이지만 발음이 비슷한 다른 단어를 받아 적은 것으로 보이는 어절이 있는가?} (\kr{있음} / \kr{없음})
+\end{promptquote}
+\end{minipage}
+
+\begin{promptquote}
+Transcript: «…»\\[2pt]
+(1) Does any word of this transcript fail to be a Korean word, or have an awkward form? (yes / no)\\
+(2) Are the agreement of particles and endings and the word order of this transcript natural for a Korean sentence? (awkward / natural)\\
+(3) Does this transcript contain a word that makes no sense in context or does not fit the surrounding words? (yes / no)\\
+(4) Does any proper noun, number, or unit in this transcript appear to be a mishearing? (yes / no)\\
+(5) Does this transcript contain a word that is a real Korean word but appears to have been written in place of a different, similar-sounding word? (yes / no)
+\end{promptquote}

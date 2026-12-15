@@ -1,0 +1,581 @@
+{
+ "run": "aux_shuf__10h__s1",
+ "condition": "aux_shuf",
+ "size": "10h",
+ "seed": 1,
+ "lr": 3e-06,
+ "lr_new": 0.003,
+ "device": "mps",
+ "max_dev": 0,
+ "clip_rule": "묶음마다 노름 1.0(백본·새 모듈 따로, prereg/v2_amend_5.md · D-V6-23)",
+ "lam": 0.1,
+ "max_steps": 250,
+ "patience": 2,
+ "warmup": 50,
+ "batch": 4,
+ "accum": 4,
+ "eff_batch": 16,
+ "optimizer": "AdamW(betas 0.9/0.999, eps 1e-8, wd 0)",
+ "schedule": "선형 워밍업 50 스텝 뒤 상수",
+ "clip": 1.0,
+ "precision": "fp32",
+ "grad_ckpt": true,
+ "dev_batch": 8,
+ "empty_cache_every": 1,
+ "eval_every": 50,
+ "decode_every": 0,
+ "input": "30 s 패딩",
+ "model": "openai/whisper-small",
+ "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+ "cer_definition": "D1 ÷ N ×100, textnorm(M3, sha e0d4fb15…) 정규화, 공백 포함 Levenshtein = rq4_stats.py count 의 D1·N",
+ "decoding": "greedy beam1, ko, transcribe, no timestamps, no prev context, max_new_tokens 200",
+ "torch": "2.14.1",
+ "transformers": "5.24.1",
+ "command": "bash tools/mps_guard/mps_run.sh <guard> -- .venv/bin/python scripts/v2/rq4_train.py --condition aux_shuf --size 10h --seed 1 --lr 3e-06 --max-steps 250 --patience 2 --run-to-max --last-no-opt --eval-every 50 --extra-eval  --save-at  --run aux_shuf__10h__s1 --out-dir results/v2/finetune/runs/aux_shuf__10h__s1/train --curve results/v2/finetune/runs/aux_shuf__10h__s1/curve.json --lam 0.1 --aux-labels data/cache/v2_rq4_aux/10h/labels --aux-perm results/v2/phase5_pilot/aux_labels_10h/aux_shuf_perm.json --lr-new 0.003 --batch 4 --accum 4",
+ "git_commit": "5886050c399e31cd333c612c8ac0b38c5ecd7ead",
+ "started": "2026-11-29T05:29:50",
+ "wired_start_gb": 12.33,
+ "evals": [
+  {
+   "step": 50,
+   "dev_loss": 0.457435,
+   "dev_loss_sec": 60.0,
+   "decode_sec": 85.7,
+   "dev_hyp": "results/v2/finetune/runs/aux_shuf__10h__s1/train/aux_shuf__10h__s1/dev_hyp/dev_step50.jsonl",
+   "dev_cer_all": 9.1482,
+   "dev_D1_all": 2205,
+   "dev_N_all": 24103,
+   "dev_cer_zeroth": 9.2777,
+   "dev_D1_zeroth": 980,
+   "dev_N_zeroth": 10563,
+   "dev_cer_fleurs": 9.0473,
+   "dev_D1_fleurs": 1225,
+   "dev_N_fleurs": 13540,
+   "aux_eval": {
+    "n_utts": 64,
+    "target": {
+     "ce": 0.47917,
+     "prior_entropy_ce": 0.4504,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.0,
+      "aspirated": 0.0,
+      "fortis": 0.0,
+      "none": 0.996
+     },
+     "acc": 0.8731,
+     "majority_acc": 0.8766,
+     "n_frames": 25586,
+     "class_frames": [
+      2429,
+      647,
+      82,
+      22428
+     ]
+    },
+    "true_labels": {
+     "ce": 0.53108,
+     "prior_entropy_ce": 0.49245,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.0,
+      "aspirated": 0.0,
+      "fortis": 0.0,
+      "none": 0.9955
+     },
+     "acc": 0.8543,
+     "majority_acc": 0.8581,
+     "n_frames": 25586,
+     "class_frames": [
+      2882,
+      645,
+      104,
+      21955
+     ]
+    },
+    "note": "target = 학습 표적(aux_shuf 는 섞은 라벨), true_labels = 그 발화의 참 라벨. 학습 자료 안(in-sample)"
+   },
+   "wired_gb": 13.88,
+   "save_sec": {
+    "best": 0.84
+   },
+   "best_so_far": {
+    "step": 50,
+    "dev_loss": 0.457435
+   }
+  },
+  {
+   "step": 100,
+   "dev_loss": 0.442584,
+   "dev_loss_sec": 59.5,
+   "decode_sec": 90.3,
+   "dev_hyp": "results/v2/finetune/runs/aux_shuf__10h__s1/train/aux_shuf__10h__s1/dev_hyp/dev_step100.jsonl",
+   "dev_cer_all": 9.3515,
+   "dev_D1_all": 2254,
+   "dev_N_all": 24103,
+   "dev_cer_zeroth": 8.9937,
+   "dev_D1_zeroth": 950,
+   "dev_N_zeroth": 10563,
+   "dev_cer_fleurs": 9.6307,
+   "dev_D1_fleurs": 1304,
+   "dev_N_fleurs": 13540,
+   "aux_eval": {
+    "n_utts": 64,
+    "target": {
+     "ce": 0.45147,
+     "prior_entropy_ce": 0.4504,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.0,
+      "aspirated": 0.0,
+      "fortis": 0.0,
+      "none": 0.9984
+     },
+     "acc": 0.8752,
+     "majority_acc": 0.8766,
+     "n_frames": 25586,
+     "class_frames": [
+      2429,
+      647,
+      82,
+      22428
+     ]
+    },
+    "true_labels": {
+     "ce": 0.49681,
+     "prior_entropy_ce": 0.49245,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.0,
+      "aspirated": 0.0,
+      "fortis": 0.0,
+      "none": 0.9981
+     },
+     "acc": 0.8565,
+     "majority_acc": 0.8581,
+     "n_frames": 25586,
+     "class_frames": [
+      2882,
+      645,
+      104,
+      21955
+     ]
+    },
+    "note": "target = 학습 표적(aux_shuf 는 섞은 라벨), true_labels = 그 발화의 참 라벨. 학습 자료 안(in-sample)"
+   },
+   "wired_gb": 15.56,
+   "save_sec": {
+    "best": 1.06
+   },
+   "best_so_far": {
+    "step": 100,
+    "dev_loss": 0.442584
+   }
+  },
+  {
+   "step": 150,
+   "dev_loss": 0.448818,
+   "dev_loss_sec": 59.9,
+   "decode_sec": 98.3,
+   "dev_hyp": "results/v2/finetune/runs/aux_shuf__10h__s1/train/aux_shuf__10h__s1/dev_hyp/dev_step150.jsonl",
+   "dev_cer_all": 9.3142,
+   "dev_D1_all": 2245,
+   "dev_N_all": 24103,
+   "dev_cer_zeroth": 8.454,
+   "dev_D1_zeroth": 893,
+   "dev_N_zeroth": 10563,
+   "dev_cer_fleurs": 9.9852,
+   "dev_D1_fleurs": 1352,
+   "dev_N_fleurs": 13540,
+   "aux_eval": {
+    "n_utts": 64,
+    "target": {
+     "ce": 0.44516,
+     "prior_entropy_ce": 0.4504,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.0,
+      "aspirated": 0.0,
+      "fortis": 0.0,
+      "none": 0.9988
+     },
+     "acc": 0.8755,
+     "majority_acc": 0.8766,
+     "n_frames": 25586,
+     "class_frames": [
+      2429,
+      647,
+      82,
+      22428
+     ]
+    },
+    "true_labels": {
+     "ce": 0.51216,
+     "prior_entropy_ce": 0.49245,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.0,
+      "aspirated": 0.0,
+      "fortis": 0.0,
+      "none": 0.9986
+     },
+     "acc": 0.8569,
+     "majority_acc": 0.8581,
+     "n_frames": 25586,
+     "class_frames": [
+      2882,
+      645,
+      104,
+      21955
+     ]
+    },
+    "note": "target = 학습 표적(aux_shuf 는 섞은 라벨), true_labels = 그 발화의 참 라벨. 학습 자료 안(in-sample)"
+   },
+   "wired_gb": 15.51,
+   "save_sec": {},
+   "best_so_far": {
+    "step": 100,
+    "dev_loss": 0.442584
+   }
+  },
+  {
+   "step": 200,
+   "dev_loss": 0.45679,
+   "dev_loss_sec": 60.6,
+   "decode_sec": 95.3,
+   "dev_hyp": "results/v2/finetune/runs/aux_shuf__10h__s1/train/aux_shuf__10h__s1/dev_hyp/dev_step200.jsonl",
+   "dev_cer_all": 9.1399,
+   "dev_D1_all": 2203,
+   "dev_N_all": 24103,
+   "dev_cer_zeroth": 8.2458,
+   "dev_D1_zeroth": 871,
+   "dev_N_zeroth": 10563,
+   "dev_cer_fleurs": 9.8375,
+   "dev_D1_fleurs": 1332,
+   "dev_N_fleurs": 13540,
+   "aux_eval": {
+    "n_utts": 64,
+    "target": {
+     "ce": 0.44735,
+     "prior_entropy_ce": 0.4504,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.0,
+      "aspirated": 0.0,
+      "fortis": 0.0,
+      "none": 0.9991
+     },
+     "acc": 0.8758,
+     "majority_acc": 0.8766,
+     "n_frames": 25586,
+     "class_frames": [
+      2429,
+      647,
+      82,
+      22428
+     ]
+    },
+    "true_labels": {
+     "ce": 0.49929,
+     "prior_entropy_ce": 0.49245,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.0,
+      "aspirated": 0.0,
+      "fortis": 0.0,
+      "none": 0.999
+     },
+     "acc": 0.8572,
+     "majority_acc": 0.8581,
+     "n_frames": 25586,
+     "class_frames": [
+      2882,
+      645,
+      104,
+      21955
+     ]
+    },
+    "note": "target = 학습 표적(aux_shuf 는 섞은 라벨), true_labels = 그 발화의 참 라벨. 학습 자료 안(in-sample)"
+   },
+   "wired_gb": 14.41,
+   "save_sec": {},
+   "best_so_far": {
+    "step": 100,
+    "dev_loss": 0.442584
+   }
+  },
+  {
+   "step": 250,
+   "dev_loss": 0.459129,
+   "dev_loss_sec": 62.0,
+   "decode_sec": 101.1,
+   "dev_hyp": "results/v2/finetune/runs/aux_shuf__10h__s1/train/aux_shuf__10h__s1/dev_hyp/dev_step250.jsonl",
+   "dev_cer_all": 9.1773,
+   "dev_D1_all": 2212,
+   "dev_N_all": 24103,
+   "dev_cer_zeroth": 8.1038,
+   "dev_D1_zeroth": 856,
+   "dev_N_zeroth": 10563,
+   "dev_cer_fleurs": 10.0148,
+   "dev_D1_fleurs": 1356,
+   "dev_N_fleurs": 13540,
+   "aux_eval": {
+    "n_utts": 64,
+    "target": {
+     "ce": 0.44715,
+     "prior_entropy_ce": 0.4504,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.0004,
+      "aspirated": 0.0,
+      "fortis": 0.0,
+      "none": 0.9995
+     },
+     "acc": 0.8762,
+     "majority_acc": 0.8766,
+     "n_frames": 25586,
+     "class_frames": [
+      2429,
+      647,
+      82,
+      22428
+     ]
+    },
+    "true_labels": {
+     "ce": 0.50282,
+     "prior_entropy_ce": 0.49245,
+     "uniform_ce": 1.38629,
+     "recall": {
+      "lenis": 0.0,
+      "aspirated": 0.0,
+      "fortis": 0.0,
+      "none": 0.9995
+     },
+     "acc": 0.8576,
+     "majority_acc": 0.8581,
+     "n_frames": 25586,
+     "class_frames": [
+      2882,
+      645,
+      104,
+      21955
+     ]
+    },
+    "note": "target = 학습 표적(aux_shuf 는 섞은 라벨), true_labels = 그 발화의 참 라벨. 학습 자료 안(in-sample)"
+   },
+   "wired_gb": 14.44,
+   "save_sec": {},
+   "best_so_far": {
+    "step": 100,
+    "dev_loss": 0.442584
+   }
+  }
+ ],
+ "intervals": [
+  {
+   "to_step": 50,
+   "n_steps": 50,
+   "sec_per_step": 9.201,
+   "sec_per_step_max": 20.02,
+   "train_loss_mean": 0.523,
+   "train_aux_loss_mean": 0.72144,
+   "grad_norm_last": 5.183,
+   "lr": 3e-06,
+   "lr_new": 0.003,
+   "clip_preclip_norm_mean": {
+    "backbone": 8.0953,
+    "new_module": 0.3884
+   },
+   "clip_preclip_norm_max": {
+    "backbone": 12.2791,
+    "new_module": 1.2723
+   },
+   "clip_clipped_share": {
+    "backbone": 1.0,
+    "new_module": 0.16
+   },
+   "wired_max_gb": 20.46,
+   "mps_driver_gb": 6.39
+  },
+  {
+   "to_step": 100,
+   "n_steps": 50,
+   "sec_per_step": 9.412,
+   "sec_per_step_max": 19.33,
+   "train_loss_mean": 0.2414,
+   "train_aux_loss_mean": 0.45797,
+   "grad_norm_last": 5.581,
+   "lr": 3e-06,
+   "lr_new": 0.003,
+   "clip_preclip_norm_mean": {
+    "backbone": 5.3367,
+    "new_module": 0.0591
+   },
+   "clip_preclip_norm_max": {
+    "backbone": 8.1757,
+    "new_module": 0.1054
+   },
+   "clip_clipped_share": {
+    "backbone": 1.0,
+    "new_module": 0.0
+   },
+   "wired_max_gb": 20.92,
+   "mps_driver_gb": 6.39
+  },
+  {
+   "to_step": 150,
+   "n_steps": 50,
+   "sec_per_step": 9.482,
+   "sec_per_step_max": 15.59,
+   "train_loss_mean": 0.2112,
+   "train_aux_loss_mean": 0.45073,
+   "grad_norm_last": 4.464,
+   "lr": 3e-06,
+   "lr_new": 0.003,
+   "clip_preclip_norm_mean": {
+    "backbone": 4.9877,
+    "new_module": 0.0505
+   },
+   "clip_preclip_norm_max": {
+    "backbone": 6.3165,
+    "new_module": 0.0775
+   },
+   "clip_clipped_share": {
+    "backbone": 1.0,
+    "new_module": 0.0
+   },
+   "wired_max_gb": 20.19,
+   "mps_driver_gb": 7.39
+  },
+  {
+   "to_step": 200,
+   "n_steps": 50,
+   "sec_per_step": 9.213,
+   "sec_per_step_max": 19.61,
+   "train_loss_mean": 0.1898,
+   "train_aux_loss_mean": 0.44284,
+   "grad_norm_last": 4.908,
+   "lr": 3e-06,
+   "lr_new": 0.003,
+   "clip_preclip_norm_mean": {
+    "backbone": 4.6759,
+    "new_module": 0.0554
+   },
+   "clip_preclip_norm_max": {
+    "backbone": 7.4916,
+    "new_module": 0.1035
+   },
+   "clip_clipped_share": {
+    "backbone": 1.0,
+    "new_module": 0.0
+   },
+   "wired_max_gb": 19.66,
+   "mps_driver_gb": 6.39
+  },
+  {
+   "to_step": 250,
+   "n_steps": 50,
+   "sec_per_step": 9.181,
+   "sec_per_step_max": 19.04,
+   "train_loss_mean": 0.1882,
+   "train_aux_loss_mean": 0.44449,
+   "grad_norm_last": 4.954,
+   "lr": 3e-06,
+   "lr_new": 0.003,
+   "clip_preclip_norm_mean": {
+    "backbone": 4.6847,
+    "new_module": 0.0515
+   },
+   "clip_preclip_norm_max": {
+    "backbone": 5.9207,
+    "new_module": 0.0824
+   },
+   "clip_clipped_share": {
+    "backbone": 1.0,
+    "new_module": 0.0
+   },
+   "wired_max_gb": 19.14,
+   "mps_driver_gb": 6.39
+  }
+ ],
+ "status": "ok",
+ "added_params": 3076,
+ "n_train_utts": 4415,
+ "train_hours": 10.3523,
+ "load_data_sec": 7.3,
+ "aux_perm": {
+  "file": "results/v2/phase5_pilot/aux_labels_10h/aux_shuf_perm.json",
+  "map_sha256": "3212f0b1199d448fe6583257f021908798a34fd3fb9a0655351319d7b302323e"
+ },
+ "aux_labels": "data/cache/v2_rq4_aux/10h/labels",
+ "aux_eval_step0": {
+  "n_utts": 64,
+  "target": {
+   "ce": 1.45788,
+   "prior_entropy_ce": 0.4504,
+   "uniform_ce": 1.38629,
+   "recall": {
+    "lenis": 0.2511,
+    "aspirated": 0.1855,
+    "fortis": 0.2439,
+    "none": 0.331
+   },
+   "acc": 0.3195,
+   "majority_acc": 0.8766,
+   "n_frames": 25586,
+   "class_frames": [
+    2429,
+    647,
+    82,
+    22428
+   ]
+  },
+  "true_labels": {
+   "ce": 1.49861,
+   "prior_entropy_ce": 0.49245,
+   "uniform_ce": 1.38629,
+   "recall": {
+    "lenis": 0.1634,
+    "aspirated": 0.245,
+    "fortis": 0.3846,
+    "none": 0.3229
+   },
+   "acc": 0.3032,
+   "majority_acc": 0.8581,
+   "n_frames": 25586,
+   "class_frames": [
+    2882,
+    645,
+    104,
+    21955
+   ]
+  },
+  "note": "target = 학습 표적(aux_shuf 는 섞은 라벨), true_labels = 그 발화의 참 라벨. 학습 자료 안(in-sample)"
+ },
+ "selected": {
+  "step": 100,
+  "dev_loss": 0.442584,
+  "patience_stop_step": 200,
+  "file": "ckpt/aux_shuf__10h__s1/best.pt",
+  "rule": "§4: 인내가 다 찬 시점까지 dev 손실 최저. 그 뒤 best.pt 는 갱신하지 않는다"
+ },
+ "final_param_sha256": {
+  "backbone": "41215a631498bf0485e28fcc2a03fef99c3df7ddfe7b4fe177390964062b94f4",
+  "new_module": "d1c881d86076bb3aa46be4c66271c1a05e388cf202b1dadec2f2feae1a038e4d"
+ },
+ "run_to_max": true,
+ "last_save_sec": 1.32,
+ "last_ckpt": "ckpt/aux_shuf__10h__s1/last.pt",
+ "stopped_early_at": 200,
+ "final_step": 250,
+ "best": {
+  "step": 100,
+  "dev_loss": 0.442584
+ },
+ "sec_per_step_first_vs_last_interval": {
+  "first": 9.201,
+  "last": 9.181,
+  "change_pct": -0.2
+ },
+ "ended": "2026-11-29T06:22:22"
+}

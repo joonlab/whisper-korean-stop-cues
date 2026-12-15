@@ -1,0 +1,18 @@
+% generated table; numbers are macros from numbers_v2.tex. Do not edit by hand.
+\begin{table*}[t]
+\centering\small
+% (table* : wide enough for the CI columns)
+\begin{tabular}{lrr}
+\toprule
+Layer & Library default & VAD trim \\
+\midrule
+large-v3, clean & \TabFourDecOneWlThreeClean{} [\TabFourDecOneLoWlThreeClean, \TabFourDecOneHiWlThreeClean] & \TabFourDecTwoWlThreeClean{} [\TabFourDecTwoLoWlThreeClean, \TabFourDecTwoHiWlThreeClean] \\
+large-v3, babble & \TabFourDecOneWlThreeNoisy{} [\TabFourDecOneLoWlThreeNoisy, \TabFourDecOneHiWlThreeNoisy] & \TabFourDecTwoWlThreeNoisy{} [\TabFourDecTwoLoWlThreeNoisy, \TabFourDecTwoHiWlThreeNoisy] \\
+large-v3-turbo, clean & \TabFourDecOneWlThreeTurboClean{} [\TabFourDecOneLoWlThreeTurboClean, \TabFourDecOneHiWlThreeTurboClean] & \TabFourDecTwoWlThreeTurboClean{} [\TabFourDecTwoLoWlThreeTurboClean, \TabFourDecTwoHiWlThreeTurboClean] \\
+large-v3-turbo, babble & \TabFourDecOneWlThreeTurboNoisy{} [\TabFourDecOneLoWlThreeTurboNoisy, \TabFourDecOneHiWlThreeTurboNoisy] & \TabFourDecTwoWlThreeTurboNoisy{} [\TabFourDecTwoLoWlThreeTurboNoisy, \TabFourDecTwoHiWlThreeTurboNoisy] \\
+Pooled & \DecOneGainDiff{} [\DecOneGainLo, \DecOneGainHi] & \DecTwoGainDiff{} [\DecTwoGainLo, \DecTwoGainHi] \\
+\bottomrule
+\end{tabular}
+\caption{Change in the CER gain of full correction with the cheaper corrector when the test set is re-decoded, relative to the original greedy decoding (percentage points; positive values mean a larger gain). Brackets: 95\% CIs over 280 clusters. No equivalence test was run. Status: post hoc.} % num-ok: CI level and cluster count (same as main text)
+\label{tab:decoding}
+\end{table*}

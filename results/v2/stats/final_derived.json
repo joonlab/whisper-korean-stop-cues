@@ -1,0 +1,51 @@
+{
+ "command": "/usr/bin/python3 scripts/v2/final_derived.py",
+ "git_commit": "dcee760240318e1f9e48fc72fc1c508ad3e6cdbc",
+ "analysis_status": "desc",
+ "created_by": "scripts/v2/final_derived.py",
+ "note": "건휘 최종본(12-15) 새 숫자: 인용값과 그 비율. 원자료 읽기만, 새 추정 없음.",
+ "inputs_sha256": {
+  "results/v2/stats/v9_review_values.json": "e2f71ec684a8e20c2c9930778f99c8d468b26ea0321ca2c1814b253ce915961f",
+  "results/v2/phase5_pilot/lambda_search.json": "acdac9b135e3539be7c30e6d64f85abcd8bb8418016ce0c86e6b82a16b6f182e"
+ },
+ "cited_checked_against_source_text": {
+  "file": "research/lit/api_cache/e2_public/whisper_2212.04356.txt (git-ignored)",
+  "checked": true
+ },
+ "cited": {
+  "whisper_total_hours": 680000,
+  "whisper_en_asr_hours": 438218,
+  "whisper_large_v2_wer_switchboard": 13.8,
+  "whisper_large_v2_wer_callhome": 17.6,
+  "whisper_large_v2_wer_ami_ihm": 16.9,
+  "whisper_large_v2_wer_librispeech_clean": 2.7,
+  "yoon2026_phon_motivated_lo_pct": 23,
+  "yoon2026_phon_motivated_hi_pct": 41,
+  "source": "Radford et al. 2023 (radford2023robust) arXiv v1: Sec.1 'Of those 680,000 hours of audio', App. E figure '65% English Speech Recognition (438,218 hours)', Table 2 (Whisper Large V2 WER after normalizer); Yoon et al. 2026 abstract (23%-41%). Checked 2026-12-15 (CLAUDE_CODE_FINAL.md §3.1-3.2)."
+ },
+ "whisper_ko_share": {
+  "value": 0.011754411764705883,
+  "op": "v9_review_values.cited.whisper_korean_asr_hours / cited.whisper_total_hours",
+  "inputs": [
+   7993,
+   680000
+  ]
+ },
+ "aux_shared_lr_ce": {
+  "value": 1.07676,
+  "op": "lambda_search.json runs['0.1'] aux_learning.at_chosen.ce (lambda 0.1, shared lr 3e-6, aux 1h seed 0, chosen step 50; dev aux_eval frames)",
+  "chosen_step": 50
+ },
+ "aux_shared_lr_prior": {
+  "value": 0.49177,
+  "op": "lambda_search.json runs['0.1'] aux_learning.at_chosen.prior_entropy_ce (class-prior entropy, same frames)"
+ },
+ "whisper_en_asr_share": {
+  "value": 0.6444382352941177,
+  "op": "cited.whisper_en_asr_hours / cited.whisper_total_hours",
+  "inputs": [
+   438218,
+   680000
+  ]
+ }
+}

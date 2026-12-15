@@ -1,0 +1,65 @@
+\section{Discussion}
+\label{sec:discussion}
+
+Three results bear on the value of the knowledge.
+The confusions it targets are rare (RQ1), the pretrained models already weight F0 above VOT (RQ3), and supplying the category or F0 during fine-tuning did not detectably lower the targeted error rates, with relative reductions above \RqFourKTwoCHi\% excluded for these runs (RQ4).
+These results are consistent with one account: the models already weight the cue that the knowledge describes, so the knowledge had little left to add.
+Text alone fixed about half of the confusions (RQ2); the knowledge would have to act on the rest.
+Three alternatives also fit the fine-tuning comparison.
+First, the training was short: the selected checkpoint had seen \FtSeenShare\% of the 10-hour subset.
+Second, in point estimates, fine-tuning lowered CER but not the series-confusion rate (\cref{sec:rq4-results}), so the knowledge was added to a recipe that did not improve the targeted errors.
+The training pool repeats its sentences (\PoolSents{} distinct sentences, \PoolReadings{} readings each on average), and fine-tuning may have fit the sentence text; training only the encoder, or on more varied text, would test this explanation.
+Third, the remaining confusions may not depend on the cues: most of them wrote the most frequent category, lenis (post hoc; \cref{sec:rq1}), and the planned test of whether they fall on acoustically ambiguous tokens had too few error tokens to run.
+
+The model weights were below the ideal-observer weight (\WfZeroSmall--\WfZeroTurbo{} against \WfZeroIdeal).
+If this untested difference holds, the models gave VOT a larger share than the separability of the productions alone suggests, and three explanations are open.
+First, for a model fitted to Whisper's training data, VOT stays informative: about two thirds of the original data are English, in which VOT separates the stop categories \citep{lisker1964cross}, and in Korean the shift from VOT to F0 is more advanced in younger speakers \citep{bang2018emergence,choi2020apparent} and differs across dialects \citep{lee2013speakers}.
+Second, the two weights rest on different data: the ideal observer describes natural productions, in which VOT and F0 covary with each other and with burst and closure properties, while the stimuli vary VOT and F0 independently against the burst and closure of the original item.
+Third, lexical preferences may flatten the F0 slopes more than the VOT slopes: in large-v3 and large-v3-turbo, items with larger preferences had smaller F0 slopes, and the VOT slopes showed no consistent relation (\cref{app:cue}).
+Korean speech with speaker age and dialect labels would separate the Korean part of the first explanation from the other two.
+
+Forced-choice scoring of resynthesized speech applies the design of phonetic perception experiments to a recognizer.
+It requires no training and no listeners, and its cue weights agreed in direction with perception studies of Seoul listeners and, in point estimates, with the models' free transcriptions, whose intervals reached 0.5 for two models.
+It measures the preference between two spellings, which includes the lexical preferences of the items.
+It can compare cue use across models and training conditions without new recordings, and across speech varieties given recordings of each, such as Seoul and Kyungsang Korean.
+Applied before fine-tuning, it measures how much weight a recognizer already gives the cue that the knowledge would supply.
+
+The tested setting is whisper-small, up to 10 hours of fine-tuning, three runs per condition, and read speech.
+Articulatory knowledge gave the largest gains when target data were scarce \citep{lee2023embedding,attia2025articulatory}; here the pretrained model had \WhisperKoHours{} hours of Korean data and already weighted the cue in the expected direction.
+
+These results do not predict the value of the knowledge for conversational speech, where recognition has more room to improve: Whisper large-v2 had word error rates of 13.8--17.6\% on three English conversation test sets, against 2.7\% on read audiobooks \citep{radford2023robust}. % num-ok: cited values, Radford et al. 2023 Table 2 large-v2 WER (final_derived.json cited)
+Three conditions behind the present results may change there.
+Errors that phonetic knowledge targets may be more frequent: in spontaneous Korean speech, 23--41\% of Whisper's coda errors were phonologically motivated, and the errors differed by dialect \citep{yoon2026whisper}. % num-ok: cited value, Yoon et al. 2026 abstract (final_derived.json cited)
+A text-only corrector may fix a smaller share of them, because transcripts of conversation contain fragments and self-repairs that give less sentence context than read sentences.
+The cue weights may also differ: the cue that carries the lenis--aspirated contrast depends on prosodic position and on the speaker's age and dialect (\cref{sec:bg-phonetics}), and the weights measured here on resynthesized read sentences need not hold for the positions and speakers of conversation.
+The confusion counts of \cref{sec:rq1}, the corrector of \cref{sec:rq2}, and the forced-choice scoring of \cref{sec:rq3} can test each condition on conversational recordings before knowledge is added.
+
+\section*{Limitations}
+
+\paragraph{Fine-tuning.}
+The comparison covers one model size, one confirmatory size of 10 hours, a checkpoint at step \FtSelStep{} of \FtMaxSteps, one auxiliary-loss weight, and three seeds, which also differ by nondeterminism of the GPU backend.
+The auxiliary-loss weight was chosen under an earlier shared learning rate, when the head hardly learned (auxiliary cross-entropy \AuxSharedCe{} against a class prior of \AuxSharedPrior{} nats at the selected checkpoint), so another weight may have suited the final schedule; the separate learning rate of the new modules was the highest value of its grid, which may favour the null result.
+The intervals treat the three runs per condition as fixed; a seed-level interval would rest on two degrees of freedom, so we report seed-wise values instead (\cref{app:finetune}).
+The shuffled-label head took the auxiliary head's learning rate, which limits that comparison.
+The babble noise was built from speakers who have other utterances in the fine-tuning pool; this affects both arms of comparisons between fine-tuned models, but only one arm of comparisons with the zero-shot model.
+Most series-confusion events in the F0-adapter comparison came from the babble layer (\RqFourKTwoSNoisyShare\%); in clean audio alone the relative reduction was similar (\PfKTwoSClean\%; \cref{tab:rq4sens}).
+
+\paragraph{Data and measurement.}
+All speech is prompted reading; for Zeroth-Korean we infer this from its repeated prompt sentences.
+The Zeroth-Korean test set has ten speakers, and FLEURS utterances have no speaker labels, which can make the intervals too narrow.
+We do not know whether the pretrained models saw Zeroth-Korean or FLEURS audio in training; \PqItemsZT{} of the \RqThreeItems{} cue-weight items come from Zeroth-Korean training speakers, and memorized transcripts would enlarge the item intercepts and could flatten the cue slopes.
+The items scored for the fine-tuned models come from utterances also used for checkpoint selection and, for the F0 adapter, for learning-rate selection.
+The planned test of whether Whisper's confusions fall on acoustically ambiguous tokens had \AcuErrUsed{} error tokens, below its pre-specified minimum, and was not run.
+The measurements were checked automatically, without human labels, and the 95\% limits of agreement spanned about three VOT standard deviations (\cref{sec:data-acoustic}). % num-ok: definition, Bland-Altman 95% limits
+Onset F0 covers a few glottal periods, and word-medial fortis onsets had a lower onset F0 than word-medial lenis onsets (\MedFortisFzZ{} against \MedLenisFzZ{} speaker-standardized units), which may reflect irregular voicing or tracking errors; we did not inspect pitch tracks.
+The resynthesis shifted F0 over the whole vowel, which also changes the intonation of the syllable, and large pitch-synchronous shifts can distort the spectrum.
+Spectral distance was measured only at the shortening seams, and as a covariate it left every F0-weight interval above 0.5 (\cref{tab:amend3}); at the shortest VOT step, where most of the aspiration had been cut out, \FreeOtherLoTwentyFive--\FreeOtherHiTwentyFive\% of free transcriptions per cell had neither a lenis nor an aspirated onset.
+
+\paragraph{Correction experiment.}
+The correctors and the judge are closed services whose version strings carry no release date; the calls were made on one day and cannot be repeated exactly.
+
+\section*{Ethical considerations}
+
+We used two public corpora released under CC BY 4.0 and made no recordings; no human participants were involved.
+We do not reproduce corpus transcripts or references; the Korean examples are dictionary words.
+The correction experiment sent corpus transcripts to commercial APIs, which the licences allow.

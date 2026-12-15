@@ -1,0 +1,17 @@
+% generated table; numbers are macros from numbers_v2.tex. Do not edit by hand.
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Engine & Audio & Confusions / errors & Share (\%) & Per opportunity (\%) & Coda subst.\ (\%) & Ceiling (pp) \\
+\midrule
+large-v3 & clean & \RqOneConfNWlThreeClean{} / \RqOneCharErrNWlThreeClean & \RqOneShareWlThreeClean{} [\TabOneShareLoWlThreeClean, \RqOneShareHiWlThreeClean] & \RqOneOppWlThreeClean{} [\TabOneOppLoWlThreeClean, \TabOneOppHiWlThreeClean] & \RqOneCodaSubWlThreeClean & \RqOneCeilingWlThreeClean \\
+large-v3 & babble & \RqOneConfNWlThreeNoisy{} / \RqOneCharErrNWlThreeNoisy & \RqOneShareWlThreeNoisy{} [\TabOneShareLoWlThreeNoisy, \RqOneShareHiWlThreeNoisy] & \RqOneOppWlThreeNoisy{} [\TabOneOppLoWlThreeNoisy, \TabOneOppHiWlThreeNoisy] & \RqOneCodaSubWlThreeNoisy & \RqOneCeilingWlThreeNoisy \\
+large-v3-turbo & clean & \RqOneConfNWlThreeTurboClean{} / \RqOneCharErrNWlThreeTurboClean & \RqOneShareWlThreeTurboClean{} [\TabOneShareLoWlThreeTurboClean, \RqOneShareHiWlThreeTurboClean] & \RqOneOppWlThreeTurboClean{} [\TabOneOppLoWlThreeTurboClean, \TabOneOppHiWlThreeTurboClean] & \RqOneCodaSubWlThreeTurboClean & \RqOneCeilingWlThreeTurboClean \\
+large-v3-turbo & babble & \RqOneConfNWlThreeTurboNoisy{} / \RqOneCharErrNWlThreeTurboNoisy & \RqOneShareWlThreeTurboNoisy{} [\TabOneShareLoWlThreeTurboNoisy, \RqOneShareHiWlThreeTurboNoisy] & \RqOneOppWlThreeTurboNoisy{} [\TabOneOppLoWlThreeTurboNoisy, \TabOneOppHiWlThreeTurboNoisy] & \RqOneCodaSubWlThreeTurboNoisy & \RqOneCeilingWlThreeTurboNoisy \\
+\bottomrule
+\end{tabular}
+\caption{Lenis--aspirated--fortis series confusions in Whisper output on the test set (\ZerothTestUtts{} Zeroth-Korean and \FleursTestUtts{} FLEURS utterances per layer). A series confusion is an onset replaced by another member of the same series with the vowel unchanged. Share: confusions divided by all character edits of the CER alignment. Per opportunity: confusions divided by reference onsets of the series. Coda subst.: coda substitutions (both sides have a coda with a different representative sound) as a share of character edits. Ceiling: CER reduction if every series confusion were corrected. Brackets: 95\% CIs over \ClusterN{} clusters. Status: secondary, except coda substitutions (post hoc).} % num-ok: 95% is the CI level
+\label{tab:rq1}
+\end{table*}

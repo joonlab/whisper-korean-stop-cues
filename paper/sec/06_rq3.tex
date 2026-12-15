@@ -1,0 +1,61 @@
+\section{RQ3: How do Whisper models weight VOT and F0?}
+\label{sec:rq3}
+
+\subsection{Method}
+\label{sec:rq3-method}
+
+We treat each model as a listener in a forced-choice task.
+Source items are word-initial lenis and aspirated stops and affricates after a pause (\PqAffItems{} of the \RqThreeItems{} confirmation items are affricates), taken from Zeroth-Korean training and development utterances and FLEURS development utterances; no test utterance is used.
+In each item we changed only the target syllable.
+VOT was set to seven values from 25 to 100~ms by cutting out or inserting stretches of the aspiration (or frication noise), and the F0 of the whole following vowel was shifted by $-6.5$, $-3.25$, 0, $+3.25$, or $+6.5$ semitones with pitch-synchronous resynthesis \citep{moulines1990pitch}.
+Remeasured over \StimAll{} stimuli, the median absolute deviation from the target was \StimVotErr~ms for VOT and \StimFzErr{} semitones for F0; stimuli that failed the checks were excluded (\cref{app:cue}).
+Items were split into a development set, used to test the pipeline, and a confirmation set of \RqThreeItems{} items (\ConfirmLenisItems{} with a lenis and \ConfirmAspItems{} with an aspirated original onset), which was scored once with \RqThreeStimuli{} stimuli per model.
+
+For each stimulus we computed, by teacher forcing, the log-probability of the original transcript and of the transcript with only the target onset switched between lenis and aspirated (for example \kr{기} \ipa{/ki/} \rom{ki} `energy' versus \kr{키} \ipa{/kʰi/} \rom{khi} `height').
+The outcome is $L = \log P(\text{aspirated spelling}) - \log P(\text{lenis spelling})$.
+Because $L$ is a log-odds, we fitted it directly with a linear mixed model with item intercepts, which absorb lexical preferences such as an alternative that is not a word; the planned by-item slopes did not converge for large-v3 and large-v3-turbo, so all models were fitted with intercepts only, following the fallback order of the plan.
+The cues were scaled by their pooled within-category standard deviations in post-pausal word-initial lenis and aspirated productions of the development and training set (\ScaleLenisN{} and \ScaleAspN{} tokens): \VotScaleSD~ms for VOT and \FzScaleSD{} semitones for F0.
+The F0 weight is $w_{\mathrm{F0}} = |\beta_{\mathrm{F0}}|/(|\beta_{\mathrm{VOT}}| + |\beta_{\mathrm{F0}}|)$.
+The confirmatory test for each model was one-sided, $w_{\mathrm{F0}} > 0.5$, Holm-adjusted over the three models, and required a positive F0 coefficient with an interval above zero.
+Intervals come from 2,000 bootstrap resamples of the items, conditional on their talkers.
+As a baseline, an ideal observer of the same productions has $w_{\mathrm{ideal}} = d'_{\mathrm{F0}}/(d'_{\mathrm{F0}}+d'_{\mathrm{VOT}})$, where $d'$ is the difference of the category medians over the pooled within-category standard deviation; this index measures how well each cue separates the productions.
+
+\input{tables_v2/t3_rq3}
+
+\subsection{Results}
+\label{sec:rq3-results}
+
+All three pretrained models gave F0 more weight than VOT: $w_{\mathrm{F0}}$ was \WfZeroSmall{} for small, \WfZeroLarge{} for large-v3, and \WfZeroTurbo{} for large-v3-turbo, and the test of $w_{\mathrm{F0}} > 0.5$ rejected for each model after Holm adjustment (\cref{tab:rq3,fig:rq3-weights}).
+Both cue coefficients were positive in every model, with intervals above zero.
+At a VOT of 60~ms, shifting F0 from $-6.5$ to $+6.5$ semitones changed the item-centred log-odds by \FzEffectSmall, \FzEffectLarge, and \FzEffectTurbo{} nats; at the original F0, moving VOT from 25 to 100~ms changed them by \VotEffectSmall, \VotEffectLarge, and \VotEffectTurbo{} nats (\cref{fig:rq3-boundary}).
+In five post hoc variants, dropping the extreme VOT steps or rescaling VOT with the second measurer or with stops only, every interval stayed above 0.5 (lowest lower limit \PhDropTwoLoLarge; \cref{tab:posthoc}).
+Fitted to lenis-original or aspirated-original items alone, the model gave \AmLenOnlyWLarge--\AmLenOnlyWTurbo{} and \AmAspOnlyWSmall--\AmAspOnlyWTurbo, with every interval above 0.5 (\cref{tab:amend3}).
+The order of the weights agrees in direction with perception studies of Seoul listeners (\cref{sec:bg-phonetics}).
+All model weights were below the ideal-observer weight of \WfZeroIdeal, a difference we did not test.
+
+The weights describe how the cues shift a model's preference between two spellings, and the preference also depends on the item.
+Because most items had a lenis original and the item intercepts were large (median \PqIcLenLarge{} log-odds for lenis items and \PqIcAspLarge{} for aspirated items in large-v3), the mean probability of the aspirated spelling stayed below one half in every cell (at most \MaxPAspSmall, \MaxPAspLarge, and \MaxPAspTurbo).
+At the grid corner opposite to its original category, $L$ changed sign for \PqFlipLenSmall, \PqFlipLenLarge, and \PqFlipLenTurbo\% of lenis items and \PqFlipAspSmall, \PqFlipAspLarge, and \PqFlipAspTurbo\% of aspirated items.
+The source token also shaped the free transcriptions of whisper-small on an English VOT continuum \citep{jang2026testing}; here the item intercepts absorb such constant effects of the source, and the slopes estimate the effects of the manipulated cues.
+In large-v3 and large-v3-turbo, items with larger lexical preferences had smaller F0 slopes (Spearman $\rho$ \PqRhoFLarge{} and \PqRhoFTurbo, uncorrected $p$ \PqRhoFPLarge{} and \PqRhoFPTurbo; small: \PqRhoFSmall, $p$ \PqRhoFPSmall), so $w_{\mathrm{F0}}$ is a weight for real-word items with their lexical preferences.
+A model with a VOT $\times$ F0 interaction gave a positive interaction in all three models; its main effects, the slopes at a VOT of 0~ms outside the stimulus range, gave F0 weights of \AmIxWSmall--\AmIxWTurbo, with an interval that included 0.5 for whisper-small, and its slopes at the mean stimulus, a post hoc variant, gave \PhIxMeanWLarge--\PhIxMeanWTurbo{} (\cref{app:cue}).
+The stimuli kept the burst and aspiration energy, closure duration, and sentence context of the original onset; the item intercepts absorb their constant effect, and the slopes include their interaction with the manipulated cues.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/v2/v7_F2_cue_weights.pdf}
+\caption{F0 weights $w_{\mathrm{F0}}$ with 95\% CIs. (a) Pretrained models on the \RqThreeItems{} confirmation items; vertical lines mark equal weight and the ideal-observer value. (b) whisper-small before and after fine-tuning (\cref{sec:rq4}) on the items scored for the fine-tuned models; fine-tuned points are means of three seeds. Status: (a) confirmatory, (b) secondary.}
+\label{fig:rq3-weights}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/v2/v7_F3_category_boundary.pdf}
+\caption{Aspirated spelling on the confirmation stimuli, lenis-original and aspirated-original items pooled. Top: mean item-centred log-odds in each cell of the VOT $\times$ F0 grid. Bottom: mean probability against VOT for each F0 shift; no cell reaches one half because \ConfirmLenisItems{} of the \RqThreeItems{} items have a lenis original. Status: descriptive.}
+\label{fig:rq3-boundary}
+\end{figure*}
+
+\paragraph{Free transcription.}
+To see what the models write on their own, we also transcribed the confirmation stimuli without forcing (secondary; its details were fixed after the forced-choice scoring, \cref{app:plans}).
+The aspirated spelling appeared in \FreeAspSmall, \FreeAspLarge, and \FreeAspTurbo\% of the outputs.
+Among outputs with a lenis or aspirated onset, the free choice agreed with the forced choice for \FreeAgreeSmall, \FreeAgreeLarge, and \FreeAgreeTurbo\% of stimuli, and a conditional logit over the \FreeItems{} items with both responses gave F0 weights of \WfZeroFreeSmall{} [\WfZeroFreeLoSmall, \WfZeroFreeHiSmall], \WfZeroFreeLarge{} [\WfZeroFreeLoLarge, \WfZeroFreeHiLarge], and \WfZeroFreeTurbo{} [\WfZeroFreeLoTurbo, \WfZeroFreeHiTurbo] (\cref{app:cue}).

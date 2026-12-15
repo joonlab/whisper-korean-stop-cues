@@ -1,0 +1,58 @@
+\section{Data and measurement}
+\label{sec:data}
+
+\subsection{Corpora and test set}
+\label{sec:data-corpora}
+
+We use two public Korean corpora.
+Zeroth-Korean \citep{zeroth2018openslr} has 51.6 hours of training speech (22,263 utterances, 105 speakers, 3,000 sentences) and 1.2 hours of test speech (457 utterances, 10 speakers), under CC BY 4.0.
+FLEURS \citep{conneau2022fleurs} provides Korean translations of FLoRes-101 sentences, which come from English Wikipedia; the LLMs of \cref{sec:rq2} may have seen them in training.
+The test set consists of the \ZerothTestUtts{} Zeroth-Korean and \FleursTestUtts{} FLEURS test utterances.
+
+Zeroth-Korean reuses its prompt sentences across speakers: \ZerothTestOverlap{} of the \ZerothTestUtts{} test utterances have a sentence that also occurs in the training portion.
+Before fine-tuning (\cref{sec:rq4}), we therefore removed \TrainExcludedN{} training utterances: all utterances with a test sentence, those of development speakers and sentences, and those used to build the babble noise.
+The remaining pool has \PoolUtts{} utterances from \PoolSpk{} speakers (\PoolHours{} hours) and \PoolSents{} distinct sentences, each read \PoolReadings{} times on average.
+No FLEURS test sentence occurs in the Zeroth-Korean training portion.
+Development data are FLEURS development utterances and Zeroth-Korean training utterances outside the test speakers and sentences; all tuning and selection used development data only.
+
+Each test utterance is recognized in four layers: two engines (large-v3, large-v3-turbo) crossed with two audio conditions (clean; babble at a signal-to-noise ratio of 5~dB over speech frames).
+An utterance-layer is one utterance in one layer.
+Each babble mix overlays four Zeroth-Korean training speakers whose texts share no exact match or character 8-gram with any development or test reference.
+
+\subsection{Recognition, correction, and scoring}
+\label{sec:data-systems}
+\label{sec:data-scoring}
+
+The engines are the MLX conversions of Whisper large-v3 and large-v3-turbo \citep{radford2023robust}, with greedy decoding at temperature zero, no fallback or rejection thresholds, no conditioning on previous text, and the language set to Korean; \cref{sec:rq2} reports the effect of other settings.
+RQ3 and RQ4 also use whisper-small.
+The text-only correctors are \texttt{\ModelStrong} (low thinking level; the stronger corrector) and \texttt{\ModelCheap} (the cheaper corrector), at temperature zero, and the judge model is \texttt{\ModelJudge}; all calls were made on \CallDate.
+
+References and outputs are normalized by one function: Unicode NFC, lower-casing of Latin letters, removal of punctuation and symbols except a period or comma between digits, and collapsing of whitespace with leading and trailing whitespace removed.
+The last step matters, because Whisper writes a leading space before almost every transcript (\cref{app:earlier}).
+CER is the total Levenshtein distance divided by the total number of reference characters, spaces included.
+
+\subsection{Alignment and acoustic measurement}
+\label{sec:data-acoustic}
+
+We aligned the clean audio with the Montreal Forced Aligner \citep{mcauliffe2017montreal} and its Korean model and dictionary, and took every stop or affricate onset before a vowel as a token, labelled lenis, aspirated, or fortis by its surface pronunciation.
+Babble contains the F0 of other talkers, so only clean audio was measured.
+The development and training measurement set has \MeasDevTrainUtts{} utterances from \AgreeDevSpeakers{} speakers; the test set has \MeasTestTokens{} tokens from the Zeroth-Korean test speakers (FLEURS has no speaker labels, which F0 normalization requires).
+
+VOT is the interval from the release to the onset of voicing.
+Our main measurer detects both from band energies and periodicity and does not measure voicing lead, so a token voiced through the closure gets a VOT near 0~ms (\cref{app:measurement}).
+The second measurer is AutoVOT \citep{sonderegger2012automatic}, which measures the VOT of voiceless stops.
+F0 is the median over 10--30~ms after voicing onset, measured with Parselmouth \citep{jadoul2018parselmouth,boersma2021praat}, converted to semitones re 100~Hz, and standardized within speaker by the mean and standard deviation of vowel-midpoint F0.
+
+No human labels were used; we checked the measurements in two automatic ways.
+First, the two measurers agreed with a mean absolute difference of \AgreeDevMae~ms and a Pearson correlation of \AgreeDevR{} on \AgreeDevN{} development and training tokens (\AgreeTestMae~ms and \AgreeTestR{} on \AgreeTestN{} test tokens); the 95\% limits of agreement ran from \AgreeLoaLo{} to \AgreeLoaHi~ms (\cref{fig:validity}a), a span about three times the VOT standard deviation that scales the cue weights of \cref{sec:rq3} (\VotScaleSD~ms).
+Second, the measurements reproduced four patterns reported in the phonetic literature: after a pause, shorter VOT for fortis than lenis stops, overlapping VOT for lenis and aspirated stops, and separation of lenis and aspirated stops by onset F0; and closure voicing of lenis stops between voiced sounds.
+All four held on the development and training set, and three held on the test set, where the shorter fortis VOT held with AutoVOT but only partly with the main measurer.
+
+\subsection{Statistics and analysis status}
+\label{sec:data-stats}
+
+Unless stated otherwise, confidence intervals (CIs) come from a percentile bootstrap \citep{bisani2004bootstrap} that resamples \ClusterN{} clusters, the Zeroth-Korean test speakers and the FLEURS sentence groups, without stratifying by corpus, so that the utterances of one speaker are resampled together.
+Differences are condition minus comparator; for RQ4, relative reductions are positive when the knowledge condition has fewer errors.
+The three cue-weight tests of RQ3 are Holm-adjusted \citep{holm1979simple}, and the six RQ4 hypotheses form a family tested with a weighted graphical procedure \citep{bretz2009graphical} at a family-wise level of 0.05.
+Each result is confirmatory (plan committed before the test-set evaluation), secondary (defined before the evaluation, no decision), post hoc (defined after the relevant outputs were seen), or descriptive.
+Captions give the status, and \cref{tab:status} in \cref{app:plans} lists the status of every result and the test-set values seen before the plans were committed.

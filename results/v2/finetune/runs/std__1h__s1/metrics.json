@@ -1,0 +1,64 @@
+{
+ "run": "std__1h__s1",
+ "split": "test",
+ "strata": "clean+noisy",
+ "checkpoint": "confirm(best.pt = ckpt/std__1h__s1/best.pt)",
+ "cer": 0.1737792282905065,
+ "confusion_rate": 0.00672972972972973,
+ "coda_error_rate": 0.017143025170548106,
+ "surface_confusion_rate": 0.005264748853846542,
+ "counts": {
+  "ser": 249,
+  "opp_sp": 37000,
+  "ser_ac": 209,
+  "opp_sf": 39698,
+  "coda_sub": 583,
+  "opp_coda": 34008,
+  "D1": 16826,
+  "N": 96824
+ },
+ "n_utts_both_layers": 1678,
+ "by_layer": {
+  "clean": {
+   "ser": 76,
+   "opp_sp": 18500,
+   "ser_ac": 60,
+   "opp_sf": 19849,
+   "coda_sub": 156,
+   "opp_coda": 17004,
+   "D1": 4529,
+   "N": 48412,
+   "n_utts": 839,
+   "cer": 0.09355118565644882,
+   "confusion_rate": 0.0041081081081081085,
+   "coda_error_rate": 0.009174311926605505,
+   "surface_confusion_rate": 0.003022822308428636
+  },
+  "noisy": {
+   "ser": 173,
+   "opp_sp": 18500,
+   "ser_ac": 149,
+   "opp_sf": 19849,
+   "coda_sub": 427,
+   "opp_coda": 17004,
+   "D1": 12297,
+   "N": 48412,
+   "n_utts": 839,
+   "cer": 0.25400727092456415,
+   "confusion_rate": 0.009351351351351352,
+   "coda_error_rate": 0.025111738414490707,
+   "surface_confusion_rate": 0.007506675399264447
+  }
+ },
+ "gpu_hours": 0.72,
+ "wired_peak_gb": 20.17,
+ "definition": "D-V6-2: cer = ΣD1/ΣN, confusion_rate = M_s = Σser/Σopp_sp, coda_error_rate = M_c = Σcoda_sub/Σopp_coda, 두 층 합산(rq4_stats.py count)",
+ "units": "비율(0~1). 백분율 아님",
+ "count_files": {
+  "clean": "results/v2/finetune/test/counts/std__1h__s1__clean.jsonl",
+  "noisy": "results/v2/finetune/test/counts/std__1h__s1__noisy.jsonl"
+ },
+ "command": "scripts/v2/rq4_metrics.py",
+ "git_commit": "9e4d0edbd8c94acf30a9aca1c3cafe911d2f0878",
+ "made": "2026-11-29 16:37:52"
+}

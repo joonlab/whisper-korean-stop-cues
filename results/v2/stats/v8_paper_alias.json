@@ -1,0 +1,194 @@
+{
+ "command": ".venv/bin/python scripts/v2/v8_numbers.py",
+ "git_commit": "dcee760240318e1f9e48fc72fc1c508ad3e6cdbc",
+ "analysis_status": "reexpression",
+ "created_by": "scripts/v2/v8_numbers.py build_alias",
+ "note": "판정기가 '.' 으로 키를 나누기 때문에 원 키에 '.' 이 든 값과 여러 키의 합만 옮긴다. 모든 값은 이 스크립트가 원자료에서 다시 계산하고 assert 한다. 새 추정은 없다.",
+ "inputs_sha256": {
+  "results/v2/stats/rq1_rq2_cluster_ci.json": "bfc46eef8154bdc2de6e6f1c26dcdaed51182f94ba99d4b0f1e40921e51120cd",
+  "results/v2/stats/old_jkl_reexpress.json": "ef989806dfc6fcfaa92a6838fa8472bbcdaa9eb81fd86924691cae278cbfb60d",
+  "reports/prereg_v2_hashes.md": "3f7bdf4f2210ec1a09420e564f2e1c8c19a2e200f192ff12725787d383cdbd2c"
+ },
+ "rq2_series_fixed_full_strong": {
+  "value": 81,
+  "op": "sum",
+  "orig_source": "results/v2/stats/rq1_rq2_cluster_ci.json",
+  "orig_keys": [
+   "rq2_series.wl3|clean|C2|g38f.fixed",
+   "rq2_series.wl3|noisy|C2|g38f.fixed",
+   "rq2_series.wl3t|clean|C2|g38f.fixed",
+   "rq2_series.wl3t|noisy|C2|g38f.fixed"
+  ]
+ },
+ "rq2_series_total": {
+  "value": 157,
+  "op": "sum (= sum of rq1.<layer>|test.share_of_char_errors.num, asserted)",
+  "orig_source": "results/v2/stats/rq1_rq2_cluster_ci.json",
+  "orig_keys": [
+   "rq2_series.wl3|clean|C2|g38f.series_C0",
+   "rq2_series.wl3|noisy|C2|g38f.series_C0",
+   "rq2_series.wl3t|clean|C2|g38f.series_C0",
+   "rq2_series.wl3t|noisy|C2|g38f.series_C0"
+  ]
+ },
+ "model_strong": {
+  "value": "gemini-3.8-flash",
+  "op": "key name after provider",
+  "orig_source": "results/v2/stats/old_jkl_reexpress.json",
+  "orig_keys": [
+   "k_model_versions['gemini|gemini-3.8-flash']"
+  ]
+ },
+ "model_cheap": {
+  "value": "gemini-3.5-flash-lite",
+  "op": "key name after provider",
+  "orig_source": "results/v2/stats/old_jkl_reexpress.json",
+  "orig_keys": [
+   "k_model_versions['gemini|gemini-3.5-flash-lite']"
+  ]
+ },
+ "model_judge": {
+  "value": "typesafe/jev-1.14-20261014",
+  "op": "key name after provider",
+  "orig_source": "results/v2/stats/old_jkl_reexpress.json",
+  "orig_keys": [
+   "k_model_versions['openrouter|typesafe/jev-1.14-20261014']"
+  ]
+ },
+ "call_date": {
+  "value": "2026-10-26",
+  "op": "single date of all calls",
+  "orig_source": "results/v2/stats/old_jkl_reexpress.json",
+  "orig_keys": [
+   "k_model_versions[*].dates"
+  ]
+ },
+ "plan_commit_short": {
+  "value": "f358ebc",
+  "op": "first commit of prereg/v2_phase3.md and v2_phase4.md (equal, asserted; listed in reports/prereg_v2_hashes.md)",
+  "orig_source": "git",
+  "orig_keys": [
+   "f358ebc472aea1f30349b5a771fe2cb7b504247c"
+  ]
+ },
+ "posthoc_plan_commit_short": {
+  "value": "4840162",
+  "op": "first commit of reports/phase5_plan.md (post hoc analysis plan; listed in reports/prereg_v2_hashes.md)",
+  "orig_source": "git",
+  "orig_keys": [
+   "4840162f70ebc4334d62ea035391f76dbb177cf2"
+  ]
+ },
+ "posthoc_plan_commit_date": {
+  "value": "2026-11-29",
+  "op": "commit date (+09:00)",
+  "orig_source": "git",
+  "orig_keys": [
+   "4840162f70ebc4334d62ea035391f76dbb177cf2"
+  ]
+ },
+ "plan_acoustic_commit": {
+  "value": "f358ebc",
+  "op": "first commit of prereg/v2_phase2_test.md",
+  "orig_source": "git",
+  "orig_keys": [
+   "f358ebc472aea1f30349b5a771fe2cb7b504247c"
+  ]
+ },
+ "plan_acoustic_date": {
+  "value": "2026-11-26",
+  "op": "commit date of prereg/v2_phase2_test.md",
+  "orig_source": "git",
+  "orig_keys": [
+   "f358ebc472aea1f30349b5a771fe2cb7b504247c"
+  ]
+ },
+ "amend_one_commit": {
+  "value": "e4a2af4",
+  "op": "first commit of prereg/v2_amend_1.md",
+  "orig_source": "git",
+  "orig_keys": [
+   "e4a2af41d5d8be13a0ea4186d3c44d91d31d6ad6"
+  ]
+ },
+ "amend_one_date": {
+  "value": "2026-11-26",
+  "op": "commit date of prereg/v2_amend_1.md",
+  "orig_source": "git",
+  "orig_keys": [
+   "e4a2af41d5d8be13a0ea4186d3c44d91d31d6ad6"
+  ]
+ },
+ "amend_two_commit": {
+  "value": "9d6165f",
+  "op": "first commit of prereg/v2_amend_2.md",
+  "orig_source": "git",
+  "orig_keys": [
+   "9d6165f284de6c7c971d710549f51f226e63f6b0"
+  ]
+ },
+ "amend_two_date": {
+  "value": "2026-11-26",
+  "op": "commit date of prereg/v2_amend_2.md",
+  "orig_source": "git",
+  "orig_keys": [
+   "9d6165f284de6c7c971d710549f51f226e63f6b0"
+  ]
+ },
+ "amend_three_commit": {
+  "value": "5caa706",
+  "op": "first commit of prereg/v2_amend_3.md",
+  "orig_source": "git",
+  "orig_keys": [
+   "5caa706d9437feb62d39563b062887a7cf6723a7"
+  ]
+ },
+ "amend_three_date": {
+  "value": "2026-11-27",
+  "op": "commit date of prereg/v2_amend_3.md",
+  "orig_source": "git",
+  "orig_keys": [
+   "5caa706d9437feb62d39563b062887a7cf6723a7"
+  ]
+ },
+ "amend_four_commit": {
+  "value": "0e60432",
+  "op": "first commit of prereg/v2_amend_4.md",
+  "orig_source": "git",
+  "orig_keys": [
+   "0e6043208b35355e94d2ce2047089ecbadd0e3c5"
+  ]
+ },
+ "amend_four_date": {
+  "value": "2026-11-28",
+  "op": "commit date of prereg/v2_amend_4.md",
+  "orig_source": "git",
+  "orig_keys": [
+   "0e6043208b35355e94d2ce2047089ecbadd0e3c5"
+  ]
+ },
+ "amend_five_commit": {
+  "value": "5c2e39b",
+  "op": "first commit of prereg/v2_amend_5.md",
+  "orig_source": "git",
+  "orig_keys": [
+   "5c2e39bcbbd5862a243d66557b380d6970cc0594"
+  ]
+ },
+ "amend_five_date": {
+  "value": "2026-11-28",
+  "op": "commit date of prereg/v2_amend_5.md",
+  "orig_source": "git",
+  "orig_keys": [
+   "5c2e39bcbbd5862a243d66557b380d6970cc0594"
+  ]
+ },
+ "plan_commit_date": {
+  "value": "2026-11-26",
+  "op": "commit date (+09:00)",
+  "orig_source": "git",
+  "orig_keys": [
+   "f358ebc472aea1f30349b5a771fe2cb7b504247c"
+  ]
+ }
+}
